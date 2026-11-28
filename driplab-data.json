@@ -242,54 +242,54 @@
       "altitude": null,
       "scaScore": null,
       "roastLevel": "medium",
-      "roastLabel": "Średnie (intensywność 2/5 — wypał marketowy)",
+      "roastLabel": "Średnie (marketowe 2/5)",
       "tastingNotes": [
-        "orzechy",
-        "mleczna czekolada",
+        "czekolada",
         "karmel",
-        "zrównoważony profil"
+        "orzech",
+        "delikatne owoce"
       ],
-      "caffeineMgPerGram": null,
-      "caffeineMgPer15g": null,
-      "strategySummary": "Mimo oznaczenia 2/5 na etykiecie to średnio palona kawa marketowa o wysokiej rozpuszczalności i skłonności do pylenia. Niższa temperatura (88 °C), grubsze mielenie i dwa spokojne zalania pozwolą uzyskać czysty, orzechowo-czekoladowy napar bez gorzkiego finiszu.",
+      "caffeineMgPerGram": 10.5,
+      "caffeineMgPer15g": 158,
+      "strategySummary": "Marketowa kolumbijska 100% Arabica o intensywności 2/5 odpowiada w praktyce średniemu paleniu o podwyższonej rozpuszczalności. Obniżona temperatura (89 °C), grubsze mielenie (830 µm), krótsze ratio (1:15.4) i dwa spokojne zalania wydobędą karmelowo-czekoladową słodycz oraz subtelną owocowość bez cierpkiej goryczy.",
       "verificationStatus": "web_verified",
-      "verificationNote": "Zweryfikowano w bazie Open Food Facts (EAN 4056489639152), wykazach ofert Lidla (w tym odpowiednik ziarnisty 250 g), opisie linii Bellarom 100% Colombia (Lidl) oraz w polskich recenzjach i poradnikach kawowych (AudioHUB, CoDobrego). Skorygowano etykietowe 2/5 do realnego średniego palenia; producent nie ujawnia obróbki, odmiany ani wysokości upraw.",
+      "verificationNote": "Potwierdzono w bazie Open Food Facts (EAN 4056489182214), w monitoringu oferty Lidla oraz w polskich recenzjach i testach kaw dyskontowych (MojeGotowanie, CoDobrego, CRAFTBE). Zaznaczono, że zdjęcie przedstawia wersję mieloną 250 g, a intensywność 2/5 w skali marketowej odpowiada średniemu paleniu; parametry mielenia skalibrowano dla ziarna tej linii mielonego na świeżo.",
       "sources": [
         {
-          "title": "Open Food Facts - Bellarom Origine Colombie Pur Arabica 250 g (EAN 40564",
-          "url": "https://world.openfoodfacts.org/product/4056489639152/cafe-moulu-origine-colombie-pur-arabica-bellarom"
+          "title": "Open Food Facts - Bellarom Lidl Colombia 250g (EAN 4056489182214)",
+          "url": "https://world.openfoodfacts.org/product/4056489182214/colombia-bellarom-lidl"
         },
         {
-          "title": "AudioHUB - Jak kupować kawę w Polsce (opis Bellarom Single Origin Kolumb",
-          "url": "https://audiohub.pl/jak-kupowac-kawe-w-polsce/"
+          "title": "MojeGotowanie.pl - Recenzja Bellarom Kolumbia Single Origin z Lidla",
+          "url": "https://kuchnia.mojegotowanie.pl/artykul/w-lidlu-wyszperalem-kawe-lepsza-i-tansza-niz-przereklamowana-lavazza-barisci-cmokna-nad-nia-z-zachwytu2608"
         },
         {
-          "title": "CoDobrego.eu - Kawa mielona Single Origin Kolumbia – Bellarom – Lidl (op",
+          "title": "CoDobrego.eu - Kawa mielona Single Origin Kolumbia Bellarom Lidl",
           "url": "https://www.codobrego.eu/2026/03/19/kawa-mielona-single-origin-kolumbia-bellarom-lidl/"
         },
         {
-          "title": "Lidl - Bellarom 100% Colombia (profil palenia i nuty smakowe linii)",
-          "url": "https://www.lidl.com/p/bellarom-bellarom-coffee-pods-100-colombia/p11251480"
+          "title": "CRAFTBE - Test i analiza kaw z Lidla (linie Bellarom Single Origin)",
+          "url": "https://craftbe.pl/wiedza/kawa-z-lidla-i-biedronki-do-ekspresu/"
         },
         {
-          "title": "Cashmap.hu - Bellarom Pörkölt szemes kávé Columbia 250 g (odpowiednik zi",
-          "url": "https://cashmap.hu/termekek/347574/bellarom-porkolt-szemes-kave-columbia-250-g"
+          "title": "TańszyKoszyk - Bellarom Kawa mielona Single Origin 250 g (Lidl)",
+          "url": "https://tanszykoszyk.pl/produkt/bellarom-kawa-mielona-single-origin-250g-27819"
         }
       ],
       "ratioMin": 14.8,
       "ratioMax": 15.8,
-      "ratioRecommended": 15.3,
-      "tempMin": 86,
+      "ratioRecommended": 15.4,
+      "tempMin": 87,
       "tempMax": 90,
-      "tempRecommended": 88,
-      "grindMinUm": 750,
+      "tempRecommended": 89,
+      "grindMinUm": 760,
       "grindMaxUm": 900,
-      "grindRecommendedUm": 820,
+      "grindRecommendedUm": 830,
       "pourProfile": "two_pours",
       "checklistExtras": [
-        "Nie przekraczaj 90 °C — zbyt gorąca woda szybko wyciągnie z wypału marketowego cierpkość i gorycz.",
-        "Ogranicz mieszanie i kręcenie dripperem (swirl), ponieważ średnio palone ziarna generują więcej pyłu wydłużającego czas spływu.",
-        "Jeśli parzysz wersję fabrycznie mieloną widoczną na zdjęciu zamiast świeżo mielonych ziaren, zejdź z temperaturą do 86 °C i zastosuj jedno spokojne zalanie."
+        "Na zdjęciu widoczna jest wersja fabrycznie mielona — przy parzeniu bezpośrednio z tej paczki użyj wody ok. 87–88 °C i lej spokojnie w środek, aby uniknąć zatkania filtra.",
+        "Unikaj mocnego kręcenia dripperem i mieszania łyżeczką po bloomingu, ponieważ średnio palone kawy dyskontowe łatwo uwalniają gorycz i drobny pył.",
+        "Po otwarciu szczelnie zamykaj opakowanie (bez dostępu powietrza), bo brak daty palenia i wcześniejsze mielenie przyspieszają utratę aromatów."
       ],
       "dialedIn": {
         "logId": "1795808875603",
@@ -830,5 +830,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795903118995
+  "updatedAt": 1795903149851
 }
