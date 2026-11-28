@@ -29,51 +29,55 @@
       "createdAt": 1795894731959,
       "name": "Pomocna Pszczoła",
       "roaster": "CRAFTBE",
-      "origin": "Etiopia, Jimma",
+      "origin": "Etiopia (Jimma, Limu Kosa)",
       "process": "Washed",
       "variety": "Djimmah",
       "altitude": "1000-2100 m n.p.m.",
       "scaScore": 86,
       "roastLevel": "medium",
-      "roastLabel": "Średnie (pod espresso / uniwersalne)",
+      "roastLabel": "Średnie (pod espresso)",
       "tastingNotes": [
         "czekolada mleczna",
         "wanilia",
         "jaśmin"
       ],
-      "caffeineMgPerGram": null,
-      "caffeineMgPer15g": null,
-      "strategySummary": "Średnio palona etiopska Arabica (profil pod espresso) jest bardziej porowata i podatna na nadekstrakcję oraz pylenie. Obniżona temperatura, grubszy przemiał i dwa spokojne zalania pozwolą uzyskać słodki, czekoladowo-waniliowy napar z czystym jaśminowym finiszem bez goryczy.",
+      "caffeineMgPerGram": 10.8,
+      "caffeineMgPer15g": 162,
+      "strategySummary": "Etiopska Arabica Washed (Djimmah) wypalona średnio pod ekspres łączy wyższą rozpuszczalność z tendencją do tworzenia drobnego pyłu. Temperatura 89 °C, grubsze mielenie (820 µm), krótsze ratio (1:15.4) i dwa spokojne zalania uwypuklą czekoladę mleczną, wanilię i kwiatowy finisz jaśminu bez przeekstrahowanej goryczy.",
       "verificationStatus": "web_verified",
-      "verificationNote": "Potwierdzono na oficjalnej karcie produktu palarni CRAFTBE, w ofercie Allegro oraz w zewnętrznym zestawieniu profili smakowych. Ziarno ma ocenę 86 pkt SCA i jest wypalane średnio (głównie pod ekspres i napoje mleczne); na zdjęciu frontu etykiety brak daty palenia.",
+      "verificationNote": "Potwierdzono na oficjalnych kartach produktu palarni CRAFTBE (kawa palona oraz specyfikacja zielonego ziarna) oraz w ofertach sklepowych (Allegro, Dażynka). Zweryfikowano punktację SCA (86 pkt), kooperatywę Limu Kosa, wysokość upraw (1000–2100 m n.p.m.) oraz fakt, że ziarno jest palone średnio pod ekspres, a nie pod przelew.",
       "sources": [
         {
-          "title": "CRAFTBE - Pomocna Pszczoła (oficjalna karta produktu)",
+          "title": "CRAFTBE - Pomocna Pszczoła (karta produktu)",
           "url": "https://craftbe.pl/kawa/pomocna-pszczola/"
         },
         {
-          "title": "Allegro - Kawa ziarnista Craftbe Pomocna Pszczoła 100% Arabica 250 g",
-          "url": "https://allegro.pl/produkt/kawa-ziarnista-craftbe-pomocna-pszczola-100-arabica-250-g-68321624-2ae5-46ce-9592-667368bbb59e"
+          "title": "CRAFTBE - Pomocna Pszczoła Zielone Ziarno (specyfikacja)",
+          "url": "https://craftbe.pl/kawa-zielona/pomocna-pszczola-zielona/"
         },
         {
-          "title": "ŚwieżoWypalana - Craftbe Pomocna Pszczoła (profil smakowy)",
-          "url": "https://swiezowypalana.pl/kawa-podobna-do/craftbe-pomocna-pszczola"
+          "title": "CRAFTBE - Kawa do przelewu (informacja o profilach palenia)",
+          "url": "https://craftbe.pl/kawa-do-przelewu/"
+        },
+        {
+          "title": "Allegro - Kawa ziarnista Craftbe Pomocna Pszczoła 250 g",
+          "url": "https://allegro.pl/produkt/kawa-ziarnista-craftbe-pomocna-pszczola-100-arabica-250-g-68321624-2ae5-46ce-9592-667368bbb59e"
         }
       ],
       "ratioMin": 14.8,
       "ratioMax": 15.8,
-      "ratioRecommended": 15.3,
+      "ratioRecommended": 15.4,
       "tempMin": 87,
       "tempMax": 90,
       "tempRecommended": 89,
-      "grindMinUm": 760,
+      "grindMinUm": 750,
       "grindMaxUm": 900,
       "grindRecommendedUm": 820,
       "pourProfile": "two_pours",
       "checklistExtras": [
-        "Ogranicz intensywne kręcenie dripperem (swirl) po bloomingu — etiopskie ziarno w średnim paleniu generuje więcej pyłu, który łatwo spowalnia przepływ.",
-        "Trzymaj strumień nalewania nisko i centralnie, aby nie pobudzać nadmiernej ekstrakcji gorzkich związków z ciemniejszych frakcji palenia.",
-        "Użyj miękkiej, przefiltrowanej wody (ok. 50–80 ppm), żeby nie przytłumić subtelnych nut jaśminu i wanilii."
+        "Ogranicz agitację (nie mieszaj łyżeczką i nie kręć mocno dripperem), ponieważ etiopskie ziarno Washed palone pod ekspres łatwo produkuje pył spowalniający przepływ.",
+        "Trzymaj temperaturę w okolicach 89 °C — gorętsza woda przytłumi delikatny aromat jaśminu i podbije gorycz w finiszu.",
+        "Sprawdź datę palenia na tyle lub spodzie opakowania (niewidoczna na froncie) — przy bardzo świeżym wypale pod ekspres wydłuż blooming do 45 s."
       ],
       "dialedIn": null,
       "suggestedFix": null,
@@ -826,5 +830,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795903005776
+  "updatedAt": 1795903047542
 }
