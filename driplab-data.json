@@ -157,7 +157,7 @@
       "params": {
         "dose": 19,
         "ratio": 15.8,
-        "exactWater": null,
+        "exactWater": 300,
         "tempC": 88,
         "grindUm": 920,
         "profile": "two_pours",
@@ -830,5 +830,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795903909254
+  "updatedAt": 1795904887807
 }
