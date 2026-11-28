@@ -89,8 +89,8 @@
         "grindUm": 820,
         "profile": "method_46",
         "grinder": "",
-        "milkType": "none",
-        "milkMl": 0
+        "milkType": "cow",
+        "milkMl": 100
       }
     },
     {
@@ -830,5 +830,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795905982844
+  "updatedAt": 1795905999426
 }
