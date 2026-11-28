@@ -3,7 +3,7 @@
   "version": 11,
   "method": "V60",
   "theme": "espresso",
-  "activeCoffeeId": "c-1795813191375",
+  "activeCoffeeId": "c-1795894731959",
   "settings": {
     "sound": true,
     "toasts": false,
@@ -18,6 +18,77 @@
     "bedtime": "23:00"
   },
   "coffees": [
+    {
+      "schemaVersion": 1,
+      "id": "c-1795894731959",
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": null,
+      "bagGrams": null,
+      "remainingGrams": null,
+      "createdAt": 1795894731959,
+      "name": "Pomocna Pszczoła",
+      "roaster": "CRAFTBE",
+      "origin": "Etiopia, Jimma",
+      "process": "Washed",
+      "variety": "Djimmah",
+      "altitude": "1000-2100 m n.p.m.",
+      "scaScore": 86,
+      "roastLevel": "medium",
+      "roastLabel": "Średnie (pod espresso / uniwersalne)",
+      "tastingNotes": [
+        "czekolada mleczna",
+        "wanilia",
+        "jaśmin"
+      ],
+      "caffeineMgPer100ml": 64,
+      "caffeineMgPer250ml": 160,
+      "strategySummary": "Średnio palona etiopska Arabica (profil pod espresso) jest bardziej porowata i podatna na nadekstrakcję oraz pylenie. Obniżona temperatura, grubszy przemiał i dwa spokojne zalania pozwolą uzyskać słodki, czekoladowo-waniliowy napar z czystym jaśminowym finiszem bez goryczy.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Potwierdzono na oficjalnej karcie produktu palarni CRAFTBE, w ofercie Allegro oraz w zewnętrznym zestawieniu profili smakowych. Ziarno ma ocenę 86 pkt SCA i jest wypalane średnio (głównie pod ekspres i napoje mleczne); na zdjęciu frontu etykiety brak daty palenia.",
+      "sources": [
+        {
+          "title": "CRAFTBE - Pomocna Pszczoła (oficjalna karta produktu)",
+          "url": "https://craftbe.pl/kawa/pomocna-pszczola/"
+        },
+        {
+          "title": "Allegro - Kawa ziarnista Craftbe Pomocna Pszczoła 100% Arabica 250 g",
+          "url": "https://allegro.pl/produkt/kawa-ziarnista-craftbe-pomocna-pszczola-100-arabica-250-g-68321624-2ae5-46ce-9592-667368bbb59e"
+        },
+        {
+          "title": "ŚwieżoWypalana - Craftbe Pomocna Pszczoła (profil smakowy)",
+          "url": "https://swiezowypalana.pl/kawa-podobna-do/craftbe-pomocna-pszczola"
+        }
+      ],
+      "ratioMin": 14.8,
+      "ratioMax": 15.8,
+      "ratioRecommended": 15.3,
+      "tempMin": 87,
+      "tempMax": 90,
+      "tempRecommended": 89,
+      "grindMinUm": 760,
+      "grindMaxUm": 900,
+      "grindRecommendedUm": 820,
+      "pourProfile": "two_pours",
+      "checklistExtras": [
+        "Ogranicz intensywne kręcenie dripperem (swirl) po bloomingu — etiopskie ziarno w średnim paleniu generuje więcej pyłu, który łatwo spowalnia przepływ.",
+        "Trzymaj strumień nalewania nisko i centralnie, aby nie pobudzać nadmiernej ekstrakcji gorzkich związków z ciemniejszych frakcji palenia.",
+        "Użyj miękkiej, przefiltrowanej wody (ok. 50–80 ppm), żeby nie przytłumić subtelnych nut jaśminu i wanilii."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 15.3,
+        "exactWater": null,
+        "tempC": 89,
+        "grindUm": 820,
+        "profile": "two_pours",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
     {
       "schemaVersion": 1,
       "id": "c-1795813191375",
@@ -714,5 +785,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795888935286
+  "updatedAt": 1795894731960
 }
