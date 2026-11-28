@@ -448,6 +448,28 @@ textarea.input { min-height: 0; resize: vertical; }
 .nav-item.nav-brew:active { transform: scale(0.95); transition-duration: var(--dur-fast); }
 .nav-item.nav-brew.is-running::after { opacity: 1; animation: brewLightSheen 2.8s var(--ease-out) 0.15s infinite; }
 .nav-item.nav-brew.active.is-running::after { background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0.56) 50%, rgba(255, 255, 255, 0.14) 68%, transparent 100%); }
+.nav-ico { overflow: visible; }
+.nav-item.nav-anim .ni-cup-body { transform-origin: 10px 18px; animation: navCupRock 0.44s var(--ease-spring); }
+.nav-item.nav-anim .ni-steam { transform-box: fill-box; transform-origin: center bottom; animation: navSteamRise 0.46s var(--ease-out); }
+.nav-item.nav-anim .ni-s2 { animation-delay: 0.05s; }
+.nav-item.nav-anim .ni-s3 { animation-delay: 0.1s; }
+.nav-item.nav-anim .ni-k1 { animation: navSliderUp 0.44s var(--ease-spring); }
+.nav-item.nav-anim .ni-k2 { animation: navSliderDown 0.44s var(--ease-spring) 0.04s; }
+.nav-item.nav-anim .ni-k3 { animation: navSliderUp 0.44s var(--ease-spring) 0.08s; }
+.nav-item.nav-anim .ni-sw-crown { animation: navSwCrown 0.36s var(--ease-out); }
+.nav-item.nav-anim .ni-sw-body { transform-origin: 12px 13px; animation: navSwBody 0.38s var(--ease-spring); }
+.nav-item.nav-anim .ni-sw-hand { transform-origin: 12px 13px; animation: navSwHand 0.48s cubic-bezier(0.32, 1.32, 0.5, 1); }
+.nav-item.nav-anim .ni-book-body { transform-origin: 5px 19px; animation: navBookOpen 0.44s var(--ease-spring); }
+.nav-item.nav-anim .ni-book-page { transform-origin: 6px 18px; animation: navBookPage 0.44s var(--ease-out); }
+@keyframes navCupRock { 0% { transform: rotate(0) scaleY(1); } 28% { transform: rotate(-6deg) translateY(0.8px) scaleY(0.95); } 64% { transform: rotate(3deg) translateY(-0.8px) scaleY(1.03); } 100% { transform: rotate(0) scaleY(1); } }
+@keyframes navSteamRise { 0% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(-2.8px) scaleY(1.18); opacity: 0.28; } 100% { transform: translateY(0) scaleY(1); opacity: 1; } }
+@keyframes navSliderUp { 0%, 100% { transform: translateY(0); } 42% { transform: translateY(-5px); } 75% { transform: translateY(1px); } }
+@keyframes navSliderDown { 0%, 100% { transform: translateY(0); } 42% { transform: translateY(5.5px); } 75% { transform: translateY(-1px); } }
+@keyframes navSwCrown { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(2px); } }
+@keyframes navSwBody { 0%, 100% { transform: scale(1) translateY(0); } 35% { transform: scale(0.96, 0.94) translateY(0.9px); } 70% { transform: scale(1.02) translateY(-0.3px); } }
+@keyframes navSwHand { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes navBookOpen { 0% { transform: rotate(0) scaleX(1); } 36% { transform: rotate(-7deg) scaleX(0.91); } 72% { transform: rotate(2deg) scaleX(1.03); } 100% { transform: rotate(0) scaleX(1); } }
+@keyframes navBookPage { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-1.2px); } }
 
 /* 4. PÓŁKA I RECEPTURA V60 */
 .coffee-card {
@@ -2060,10 +2082,10 @@ input[type="range"].rng::-moz-range-thumb {
 
   <!-- DOLNA NAWIGACJA -->
   <nav class="bnav" aria-label="Nawigacja główna">
-    <button type="button" data-nav="shelf" class="nav-item active"><i data-ico="icoCup" data-s="19"></i><span>Półka</span></button>
-    <button type="button" data-nav="recipe" class="nav-item"><i data-ico="icoSliders" data-s="19"></i><span>Receptura</span></button>
-    <button type="button" data-nav="brew" id="navBrewBtn" class="nav-item nav-brew"><i data-ico="icoClock" data-s="19"></i><span id="navBrewLabel">Parzenie</span></button>
-    <button type="button" data-nav="journal" id="navJournalBtn" class="nav-item"><i data-ico="icoBook" data-s="19"></i><span id="navJournalDot" class="nav-dot hidden" aria-hidden="true"></span><span>Dziennik</span></button>
+    <button type="button" data-nav="shelf" class="nav-item active"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" stroke-width="2.1" aria-hidden="true"><g class="ni-cup-body"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></g><line class="ni-steam ni-s1" x1="6" y1="2" x2="6" y2="5"/><line class="ni-steam ni-s2" x1="10" y1="2" x2="10" y2="5"/><line class="ni-steam ni-s3" x1="14" y1="2" x2="14" y2="5"/></svg><span>Półka</span></button>
+    <button type="button" data-nav="recipe" class="nav-item"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="3" x2="4" y2="21"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="20" y1="3" x2="20" y2="21"/><line class="ni-k1" x1="1" y1="14" x2="7" y2="14"/><line class="ni-k2" x1="9" y1="8" x2="15" y2="8"/><line class="ni-k3" x1="17" y1="16" x2="23" y2="16"/></svg><span>Receptura</span></button>
+    <button type="button" data-nav="brew" id="navBrewBtn" class="nav-item nav-brew"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path class="ni-sw-crown" d="M9 2h6"/><g class="ni-sw-body"><circle cx="12" cy="13" r="8"/><path d="M19 5l1.5 1.5"/></g><path class="ni-sw-hand" d="M12 9v4l2.5 1.5"/></svg><span id="navBrewLabel">Parzenie</span></button>
+    <button type="button" data-nav="journal" id="navJournalBtn" class="nav-item"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><g class="ni-book-body"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path class="ni-book-page" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></g></svg><span id="navJournalDot" class="nav-dot hidden" aria-hidden="true"></span><span>Dziennik</span></button>
   </nav>
 </div>
 
@@ -2677,7 +2699,7 @@ input[type="range"].rng::-moz-range-thumb {
     swRun: false, swAccMs: 0, swStart: null, swInt: null, swChimedIdx: -1, swTickKey: null,
     swManualIdx: 0, swManualStageStartSec: 0, swManualRemindedIdx: -1, swManualSplits: [], swPreviewIdx: 0,
     swManualFinish: false, swFinishGreeting: '', swExtractionSec: null,
-    capturedSec: null, capturedWater: null, capturedMilkMl: null, capturedManualMode: false, capturedManualSplitsSummary: null,
+    capturedSec: null, capturedWater: null, capturedMilkMl: null, capturedManualMode: false, capturedManualSplitsSummary: null, capturedBrewedAt: null,
     lastBrew: null,
     draft: null, addTab: 'json', editingCoffeeId: null, editingLogId: null, parsedImportCoffee: null, duplicateCoffeeId: null,
   };
@@ -3500,13 +3522,14 @@ input[type="range"].rng::-moz-range-thumb {
   function normLog(raw) {
     const rawRating = raw?.rating ?? raw?.stars;
     const rating = (rawRating != null && rawRating !== '' && Number.isFinite(Number(rawRating))) ? clamp(Math.round(Number(rawRating)), 0, 5) : 0;
+    const createdAt = Number(raw.createdAt) || Date.now();
     return {
       id: String(raw.id || `${Date.now()}-${Math.random().toString(36).slice(2, 5)}`),
-      createdAt: Number(raw.createdAt) || Date.now(),
+      createdAt,
       coffeeId: String(raw.coffeeId || ''),
       coffeeName: String(raw.coffeeName || 'Kawa V60').trim(),
       roaster: String(raw.roaster || '').trim(),
-      date: String(raw?.date ?? '').trim() || new Date().toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+      date: String(raw?.date ?? '').trim() || new Date(createdAt).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
       ...normBrewCore(raw),
       plannedWater: Number(raw.plannedWater) > 0 ? Math.round(Number(raw.plannedWater)) : null,
       brewTimeSec: Number(raw.brewTimeSec) > 0 ? Math.round(Number(raw.brewTimeSec)) : parseTimeToSec(raw.timeStr),
@@ -3665,9 +3688,10 @@ input[type="range"].rng::-moz-range-thumb {
       ? overrides.manualSplitsSummary
       : (isManual ? formatManualSplitsSummary(state.swManualSplits) : null);
     const caffMg = overrides.caffeineMg != null ? overrides.caffeineMg : estimateBrewCaffeine(c, p.dose, 100).mg;
+    const samePending = Boolean(state.lastBrew && !state.lastBrew.savedLogId && state.lastBrew.coffeeId === c.id);
     state.lastBrew = normLastBrew({
-      id: overrides.id || (state.lastBrew && !state.lastBrew.savedLogId && state.lastBrew.coffeeId === c.id ? state.lastBrew.id : String(Date.now())),
-      finishedAt: overrides.finishedAt || Date.now(),
+      id: overrides.id || (samePending ? state.lastBrew.id : String(Date.now())),
+      finishedAt: overrides.finishedAt || (samePending && state.lastBrew.finishedAt ? state.lastBrew.finishedAt : Date.now()),
       coffeeId: c.id,
       coffeeName: c.name,
       roaster: c.roaster || '',
@@ -3713,6 +3737,7 @@ input[type="range"].rng::-moz-range-thumb {
       capturedMilkMl: lb.milkMl,
       capturedManualMode: Boolean(lb.manualMode),
       capturedManualSplitsSummary: lb.manualSplitsSummary || null,
+      capturedBrewedAt: Number(lb.finishedAt) > 0 ? Number(lb.finishedAt) : null,
       stars: 0,
       saveAsDialed: false,
       diagSaveOpen: true,
@@ -4714,7 +4739,7 @@ input[type="range"].rng::-moz-range-thumb {
         if (st.isMilk && state.swExtractionSec === null) state.swExtractionSec = Math.floor(st.start);
         if (state.swChimedIdx !== -1) { soundCue(done ? 'finish' : 'step'); haptic(done ? [14, 45, 18] : 10); }
         state.swChimedIdx = keyIdx;
-        if (done) recordLastBrew(c, { brewTimeSec: state.swExtractionSec !== null ? state.swExtractionSec : Math.round(sec) });
+        if (done) recordLastBrew(c, { brewTimeSec: state.swExtractionSec !== null ? state.swExtractionSec : Math.round(sec), finishedAt: Date.now() });
         forceGrid = true;
       }
     } else if (state.swRun && isManual && isManualStepReady && state.swManualRemindedIdx !== idx) {
@@ -4982,7 +5007,7 @@ input[type="range"].rng::-moz-range-thumb {
       state.swManualFinish = true;
       state.swFinishGreeting = BREW_GREETINGS[Math.floor(Math.random() * BREW_GREETINGS.length)];
       state.swChimedIdx = 999;
-      recordLastBrew(c, { brewTimeSec: state.swExtractionSec !== null ? state.swExtractionSec : Math.round(swElapsed()) });
+      recordLastBrew(c, { brewTimeSec: state.swExtractionSec !== null ? state.swExtractionSec : Math.round(swElapsed()), finishedAt: (!isManual && done) ? undefined : Date.now() });
       soundCue('finish');
       haptic([14, 45, 18]);
     } else {
@@ -6487,7 +6512,17 @@ input[type="range"].rng::-moz-range-thumb {
     setTab(t, swipeDir);
   }
 
-  function setTab(t, swipeDir = 0) {
+  function triggerNavIconAnim(tabKey) {
+    const btn = document.querySelector(`.nav-item[data-nav="${tabKey}"]`);
+    if (!btn) return;
+    btn.classList.remove('nav-anim');
+    void btn.offsetWidth;
+    btn.classList.add('nav-anim');
+    clearTimeout(btn._animT);
+    btn._animT = setTimeout(() => btn.classList.remove('nav-anim'), 540);
+  }
+
+  function setTab(t, swipeDir = 0, animate = true) {
     state.tab = t;
     setCtxDrawer(false); setPresetMenu(false); setJournalMenu(false);
     $('appShell').classList.toggle('brew-mode', t === 'brew');
@@ -6507,6 +6542,7 @@ input[type="range"].rng::-moz-range-thumb {
     else if (t === 'brew' && state.brewSub === 'sw' && getActive()) renderStopwatch(true);
     syncToolbarLayout('shelf'); syncToolbarLayout('hist');
     document.querySelectorAll('.nav-item').forEach((el) => el.classList.toggle('active', el.dataset.nav === t));
+    if (animate) triggerNavIconAnim(t);
     window.scrollTo({ top: 0, behavior: 'instant' });
     scheduleOverflowRefresh();
   }
@@ -6795,7 +6831,7 @@ input[type="range"].rng::-moz-range-thumb {
   function resetBrewCaptureState() {
     Object.assign(state, {
       chk: {}, chkTipsOpen: false, capturedSec: null, capturedWater: null, capturedMilkMl: null,
-      capturedManualMode: false, capturedManualSplitsSummary: null, pendingFixId: null, pendingFixOutcome: null, diagSaveOpen: false, diagSharePct: 100,
+      capturedManualMode: false, capturedManualSplitsSummary: null, capturedBrewedAt: null, pendingFixId: null, pendingFixOutcome: null, diagSaveOpen: false, diagSharePct: 100,
     });
     if ($('logNote')) $('logNote').value = '';
   }
@@ -7434,7 +7470,7 @@ input[type="range"].rng::-moz-range-thumb {
       ['btnFixHelpedYes', () => resolveFixOutcome(true)],
       ['btnFixHelpedNo', () => resolveFixOutcome(false)],
       ['btnClearSuggestedFix', () => dismissSuggestedFix(getActive())],
-      ['btnOpenDiagSave', () => { const c = getActive(); if (!c) return; if (!state.draft || state.draft.coffeeId !== c.id) syncDraftFromCoffee(c); state.diagSaveOpen = true; renderJournal(); }],
+      ['btnOpenDiagSave', () => { const c = getActive(); if (!c) return; if (!state.draft || state.draft.coffeeId !== c.id) syncDraftFromCoffee(c); if (state.capturedSec === null) state.capturedBrewedAt = null; state.diagSaveOpen = true; renderJournal(); }],
       ['btnToggleSaveDialed', () => { state.saveAsDialed = !state.saveAsDialed; renderDiagDialedBtn(); }],
       ['btnModalToggleDialed', () => { state.modalLogDialed = !state.modalLogDialed; renderModalLogControls(); }],
       ['btnSaveModalLog', saveModalLogEntry],
@@ -7712,7 +7748,8 @@ input[type="range"].rng::-moz-range-thumb {
         capturedManualSplitsSummary: splitsSum,
         stars: 0, saveAsDialed: false, diagSaveOpen: true,
       });
-      recordLastBrew(c, { water: actualW, milkMl: actualMilk, brewTimeSec: extSec, manualMode: Boolean(state.settings.swManualMode), manualSplitsSummary: splitsSum });
+      const lb = recordLastBrew(c, { water: actualW, milkMl: actualMilk, brewTimeSec: extSec, manualMode: Boolean(state.settings.swManualMode), manualSplitsSummary: splitsSum });
+      state.capturedBrewedAt = Number(lb?.finishedAt) > 0 ? Number(lb.finishedAt) : Date.now();
       syncDraftFromCoffee(c, actualW, actualMilk);
       state.dirty.journal = true; setTab('journal'); setJournalSub('diag');
       setTimeout(() => $('diagSaveCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
@@ -7849,8 +7886,9 @@ input[type="range"].rng::-moz-range-thumb {
       const fixResult = pendingFix ? (pendingFix.helped ? 'helped' : 'not_helped') : null;
       const sharePct = normSharePct(state.diagSharePct);
       const caffeineMg = estimateBrewCaffeine(c, vals.dose, sharePct).mg;
+      const brewedAt = Number(state.capturedBrewedAt) > 0 ? Number(state.capturedBrewedAt) : Date.now();
       const entry = normLog({
-        id: String(Date.now()), createdAt: Date.now(), coffeeId: c.id, coffeeName: c.name, roaster: c.roaster || '', ...vals,
+        id: String(Date.now()), createdAt: brewedAt, coffeeId: c.id, coffeeName: c.name, roaster: c.roaster || '', ...vals,
         caffeineMg, sharePct,
         brewTimeSec: vals.brewTimeSec || (state.capturedSec || 0),
         plannedWater: getWater(c), plannedTimeSec: getPlannedExtractionSec(c) || null,
@@ -7859,6 +7897,7 @@ input[type="range"].rng::-moz-range-thumb {
         manualMode: Boolean(state.capturedManualMode), manualSplitsSummary: state.capturedManualSplitsSummary || null,
       });
       state.logs.unshift(entry);
+      state.logs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       state.lastBrew = normLastBrew({
         id: entry.id, finishedAt: entry.createdAt, coffeeId: c.id, coffeeName: c.name, roaster: c.roaster || '',
         dose: entry.dose, water: entry.water, plannedWater: entry.plannedWater, ratio: entry.ratio,
@@ -8258,7 +8297,7 @@ input[type="range"].rng::-moz-range-thumb {
     setBrewSub('chk');
     setJournalSub('diag');
     renderSettings();
-    setTab('shelf');
+    setTab('shelf', 0, false);
     renderHeader();
     requestAnimationFrame(() => setTimeout(initCloudLazy, 40));
   }
