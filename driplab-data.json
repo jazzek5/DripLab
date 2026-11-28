@@ -70,10 +70,10 @@
         "dose": 19,
         "ratio": 15.8,
         "exactWater": null,
-        "tempC": 88,
-        "grindUm": 500,
+        "tempC": 90,
+        "grindUm": 810,
         "profile": "two_pours",
-        "grinder": "7 klików od COARSE",
+        "grinder": "3 kliki od COARSE",
         "milkType": "cow",
         "milkMl": 60
       }
@@ -738,5 +738,5 @@
     "manualSplitsSummary": "Blooming: 0:03 (plan 0:35) · Zalanie 1: 0:06 (plan 0:40) · Zalanie 2: 0:04 (plan 0:35) · Przelanie: 0:03 (plan 0:40) · Dolej mleko: 0:13 (plan 0:15)",
     "savedLogId": null
   },
-  "updatedAt": 1795888559256
+  "updatedAt": 1795888561054
 }
