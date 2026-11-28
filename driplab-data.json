@@ -320,6 +320,34 @@
   ],
   "logs": [
     {
+      "id": "1795878714491",
+      "createdAt": 1795878714491,
+      "coffeeId": "c-1795813191375",
+      "coffeeName": "Brazylia Black Rainforest",
+      "roaster": "Zacisze Anioła",
+      "date": "28.11, 16:11",
+      "dose": 19,
+      "water": 300,
+      "ratio": 15.8,
+      "temp": 88,
+      "grindUm": 810,
+      "grinderClicks": "3 kliki od COARSE",
+      "pourProfile": "two_pours",
+      "milkType": "cow",
+      "milkMl": 100,
+      "plannedWater": 289,
+      "brewTimeSec": 237,
+      "plannedTimeSec": 150,
+      "caffeineMg": 200,
+      "sharePct": 100,
+      "rating": 4,
+      "notes": "",
+      "suggestedFixSummary": null,
+      "fixResult": null,
+      "manualMode": true,
+      "manualSplitsSummary": "Blooming: 0:45 (plan 0:35) · Zalanie 1: 0:46 (plan 0:40) · Zalanie 2: 0:39 (plan 0:35) · Przelanie: 1:47 (plan 0:40) · Dolej mleko: 0:29 (plan 0:15)"
+    },
+    {
       "id": "1795808875603",
       "createdAt": 1795808875603,
       "coffeeId": "c-1795442811163",
@@ -686,8 +714,8 @@
   ],
   "caffeineExtras": [],
   "lastBrew": {
-    "id": "1795866515194",
-    "finishedAt": 1795866544465,
+    "id": "1795878714491",
+    "finishedAt": 1795878714491,
     "coffeeId": "c-1795813191375",
     "coffeeName": "Brazylia Black Rainforest",
     "roaster": "Zacisze Anioła",
@@ -700,15 +728,15 @@
     "pourProfile": "two_pours",
     "milkType": "cow",
     "milkMl": 100,
-    "plannedWater": 300,
+    "plannedWater": 289,
     "kg79Clicks": 3,
     "brewTimeSec": 237,
     "plannedTimeSec": 150,
-    "caffeineMg": null,
+    "caffeineMg": 200,
     "sharePct": 100,
     "manualMode": true,
     "manualSplitsSummary": "Blooming: 0:45 (plan 0:35) · Zalanie 1: 0:46 (plan 0:40) · Zalanie 2: 0:39 (plan 0:35) · Przelanie: 1:47 (plan 0:40) · Dolej mleko: 0:29 (plan 0:15)",
-    "savedLogId": null
+    "savedLogId": "1795878714491"
   },
-  "updatedAt": 1795878672673
+  "updatedAt": 1795878714507
 }
