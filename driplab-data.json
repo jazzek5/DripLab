@@ -325,7 +325,7 @@
       "coffeeId": "c-1795813191375",
       "coffeeName": "Brazylia Black Rainforest",
       "roaster": "Zacisze Anioła",
-      "date": "28.11, 16:11",
+      "date": "28.11, 11:30",
       "dose": 19,
       "water": 300,
       "ratio": 15.8,
@@ -714,5 +714,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795888879269
+  "updatedAt": 1795888935286
 }
