@@ -94,7 +94,7 @@
       "id": "c-1795813191375",
       "isFavorite": false,
       "isArchived": false,
-      "roastDate": null,
+      "roastDate": "2026-10-10",
       "bagGrams": null,
       "remainingGrams": null,
       "createdAt": 1795813191375,
@@ -109,16 +109,15 @@
       "roastLabel": "Średnie (pod espresso)",
       "tastingNotes": [
         "słodkie pomarańcze",
-        "cytrusy",
-        "kakao",
         "gorzka czekolada",
+        "kakao",
         "orzech laskowy"
       ],
-      "caffeineMgPerGram": null,
-      "caffeineMgPer15g": null,
-      "strategySummary": "Brazylijski natural wypalony pod espresso cechuje się wysoką porowatością i rozpuszczalnością. Niższa temperatura, grubsze mielenie, krótsze ratio oraz dwa spokojne zalania pozwolą uzyskać słodki, czekoladowo-orzechowy napar z akcentem pomarańczy bez nadmiernej goryczy.",
+      "caffeineMgPerGram": 10.6,
+      "caffeineMgPer15g": 159,
+      "strategySummary": "Naturalna Brazylia z niższych wysokości (800–1200 m n.p.m.) wypalona pod espresso jest bardzo porowata i szybko oddaje gorycz. Niższa temperatura (88 °C), grubsze mielenie (840 µm), krótsze ratio (1:15.2) i dwa spokojne zalania pozwolą wydobyć słodycz pomarańczy i czekolady bez zatykania filtra.",
       "verificationStatus": "label_only",
-      "verificationNote": "Wyszukiwano frazy: 'Zacisze Anioła Brazylia Black Rainforest', 'site:kawaspeciality.com.pl Black Rainforest', 'Brazylia Black Rainforest kawa', 'Brazil Black Rainforest Cerrado Mogiana' oraz oferty na Allegro i forach. Potwierdzono istnienie palarni Zacisze Anioła z Łańcuta (kawaspeciality.com.pl), jednak nie znaleziono w sieci karty tego konkretnego wypału ani opinii o nim; profil opracowano wyłącznie na podstawie etykiety.",
+      "verificationNote": "Wyszukiwano frazy: '\"Zacisze Anioła\" \"Brazylia Black Rainforest\"', 'site:kawaspeciality.com.pl \"Black Rainforest\"', 'site:kawiarnia-aniola.pl Brazylia', 'site:allegro.pl \"Zacisze Anioła\" kawa', 'site:forum.wszystkookawie.pl \"Zacisze Anioła\"' oraz '\"Brazil Black Rainforest\" coffee Cerrado Mogiana'. Potwierdzono istnienie palarni Zacisze Anioła (Łańcut), jednak nie znaleziono w sieci karty produktu ani recenzji dla tego konkretnego wypału; dane pochodzą z etykiety opakowania.",
       "sources": [],
       "ratioMin": 14.8,
       "ratioMax": 15.8,
@@ -127,13 +126,13 @@
       "tempMax": 90,
       "tempRecommended": 88,
       "grindMinUm": 760,
-      "grindMaxUm": 900,
-      "grindRecommendedUm": 820,
+      "grindMaxUm": 920,
+      "grindRecommendedUm": 840,
       "pourProfile": "two_pours",
       "checklistExtras": [
-        "Ogranicz agitację (nie mieszaj łyżeczką i nie kręć mocno dripperem), ponieważ brazylijski natural palony pod espresso produkuje więcej pyłu i łatwiej spowalnia przepływ.",
-        "Lej wodę spokojnym, niskim strumieniem bliżej środka złoża, aby zachować czystą słodycz cytrusów i orzecha laskowego.",
-        "Jeśli w posmaku dominuje cierpkie kakao lub gorycz, obniż temperaturę parzenia do 86-87 °C albo zmiel ziarno o jeden stopień grubiej."
+        "Ogranicz agitację (nie mieszaj łyżeczką i nie kręć mocno dripperem), ponieważ naturalna Brazylia wypalona pod espresso produkuje sporo pyłu (fines).",
+        "Pilnuj temperatury ok. 88 °C — wyższa woda szybko przesunie balans z nut słodkich cytrusów w stronę gorzkiego kakao i popielatości.",
+        "Ziarno jest już w pełni odgazowane (palenie 10.10.2026); jeśli napar wyjdzie zbyt płaski lub gorzki, skróć ratio w stronę 1:14.8."
       ],
       "dialedIn": {
         "logId": "1795897527348",
@@ -827,5 +826,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795902913269
+  "updatedAt": 1795903005776
 }
