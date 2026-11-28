@@ -713,30 +713,6 @@
     }
   ],
   "caffeineExtras": [],
-  "lastBrew": {
-    "id": "1795888863681",
-    "finishedAt": 1795888863680,
-    "coffeeId": "c-1795813191375",
-    "coffeeName": "Brazylia Black Rainforest",
-    "roaster": "Zacisze Anioła",
-    "dose": 19,
-    "water": 300,
-    "ratio": 15.8,
-    "temp": 90,
-    "grindUm": 810,
-    "grinderClicks": "3 kliki od COARSE",
-    "pourProfile": "two_pours",
-    "milkType": "cow",
-    "milkMl": 60,
-    "plannedWater": 300,
-    "kg79Clicks": 3,
-    "brewTimeSec": 150,
-    "plannedTimeSec": 150,
-    "caffeineMg": 200,
-    "sharePct": 100,
-    "manualMode": false,
-    "manualSplitsSummary": null,
-    "savedLogId": null
-  },
-  "updatedAt": 1795888867607
+  "lastBrew": null,
+  "updatedAt": 1795888879269
 }
