@@ -12,7 +12,7 @@
     "ratioLocked": true,
     "kg79Enabled": true,
     "kg79Offset": 2,
-    "swManualMode": false,
+    "swManualMode": true,
     "caffeineEnabled": true,
     "caffeineDailyLimit": 400,
     "bedtime": "23:00"
@@ -785,5 +785,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795894806907
+  "updatedAt": 1795894930950
 }
