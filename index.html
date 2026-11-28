@@ -411,7 +411,7 @@ textarea.input { min-height: 0; resize: vertical; }
   position: relative; height: 54px; padding: 0 2px; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 3px; border-radius: 13px; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: -0.01em; min-width: 0;
 }
-.nav-item > span:not(.nav-dot) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-item > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-item:active { transform: scale(0.95); }
 .nav-item .icon-svg {
   display: block; width: 20px; height: 20px; min-width: 20px; min-height: 20px; flex: 0 0 20px;
@@ -450,6 +450,25 @@ textarea.input { min-height: 0; resize: vertical; }
 .nav-item.nav-brew:active { transform: scale(0.95); transition-duration: var(--dur-fast); }
 .nav-item.nav-brew.is-running::after { opacity: 1; animation: brewLightSheen 2.8s var(--ease-out) 0.15s infinite; }
 .nav-item.nav-brew.active.is-running::after { background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0.56) 50%, rgba(255, 255, 255, 0.14) 68%, transparent 100%); }
+.ni-book-open { display: none; }
+.nav-item.is-pending .ni-book-body { display: none; }
+.nav-item.is-pending .ni-book-open { display: inline; }
+.nav-item.is-pending #navJournalLabel { font-weight: 800; letter-spacing: -0.015em; }
+.nav-item.is-pending:not(.active) {
+  overflow: hidden; background: var(--surface-2); border: 1px solid var(--accent-bd); color: var(--accent);
+  animation: journalPendingBreathe 3.0s ease-in-out infinite;
+  transition: transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.nav-item.is-pending:not(.active):hover { border-color: var(--accent); }
+.nav-item.is-pending:not(.active)::after {
+  content: ""; position: absolute; top: -25%; bottom: -25%; left: -75%; width: 48%;
+  background: linear-gradient(110deg, transparent, rgba(255, 240, 215, 0.24), transparent);
+  transform: translateX(0) skewX(-18deg); opacity: 0; pointer-events: none;
+  animation: journalPendingSheen 3.4s var(--ease-out) infinite;
+}
+[data-theme="cappuccino"] .nav-item.is-pending:not(.active)::after {
+  background: linear-gradient(110deg, transparent, rgba(182, 104, 36, 0.18), transparent);
+}
 .nav-ico { overflow: visible; }
 .nav-item.nav-anim .ni-cup-body { transform-origin: 10px 18px; animation: navCupRock 0.44s var(--ease-spring); }
 .nav-item.nav-anim .ni-steam { transform-box: fill-box; transform-origin: center bottom; animation: navSteamRise 0.46s var(--ease-out); }
@@ -463,10 +482,15 @@ textarea.input { min-height: 0; resize: vertical; }
 .nav-item.nav-anim .ni-sw-hand { transform-origin: 12px 13px; animation: navSwHand 0.48s cubic-bezier(0.32, 1.32, 0.5, 1); }
 .nav-item.nav-anim .ni-book-body { transform-origin: 5px 19px; animation: navBookOpen 0.44s var(--ease-spring); }
 .nav-item.nav-anim .ni-book-page { transform-origin: 6px 18px; animation: navBookPage 0.44s var(--ease-out); }
+.nav-item.nav-anim .ni-open-l { transform-origin: 12px 18px; animation: navOpenBookPop 0.44s var(--ease-spring); }
+.nav-item.nav-anim .ni-open-r { transform-origin: 12px 18px; animation: navOpenBookPop 0.44s var(--ease-spring) 0.05s; }
 .nav-item.nav-anim .ni-sun-dome { transform-origin: 12px 18px; animation: navSunRise 0.46s var(--ease-spring); }
 .nav-item.nav-anim .ni-ray { transform-origin: 12px 18px; animation: navRayPop 0.44s var(--ease-out); }
 .nav-item.nav-anim .ni-r2 { animation-delay: 0.05s; }
 .nav-item.nav-anim .ni-r3 { animation-delay: 0.1s; }
+@keyframes journalPendingBreathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 155, 82, 0); } 50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent); } }
+@keyframes journalPendingSheen { 0%, 56% { transform: translateX(0) skewX(-18deg); opacity: 0; } 70% { opacity: 1; } 100% { transform: translateX(340%) skewX(-18deg); opacity: 0; } }
+@keyframes navOpenBookPop { 0% { transform: scaleX(1) translateY(0); } 35% { transform: scaleX(0.86) translateY(-1.2px); } 70% { transform: scaleX(1.06) translateY(-0.5px); } 100% { transform: scaleX(1) translateY(0); } }
 @keyframes navCupRock { 0% { transform: rotate(0) scaleY(1); } 28% { transform: rotate(-6deg) translateY(0.8px) scaleY(0.95); } 64% { transform: rotate(3deg) translateY(-0.8px) scaleY(1.03); } 100% { transform: rotate(0) scaleY(1); } }
 @keyframes navSteamRise { 0% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(-2.8px) scaleY(1.18); opacity: 0.28; } 100% { transform: translateY(0) scaleY(1); opacity: 1; } }
 @keyframes navSliderUp { 0%, 100% { transform: translateY(0); } 42% { transform: translateY(-5px); } 75% { transform: translateY(1px); } }
@@ -769,11 +793,6 @@ input[type="range"].rng::-moz-range-thumb {
 }
 .last-brew-card:not(.hidden) { animation: viewEnter var(--t-med) both; }
 .last-brew-card.is-saved { border-color: var(--border); background: var(--surface); }
-.nav-dot {
-  position: absolute; top: 8px; right: calc(50% - 17px); width: 7px; height: 7px;
-  border-radius: 50%; background: var(--ai); box-shadow: 0 0 0 2px var(--surface);
-  pointer-events: none; animation: pulse 1.8s infinite;
-}
 .sub-dot {
   display: inline-block; width: 6px; height: 6px; border-radius: 50%;
   background: var(--ai); margin-left: 5px; vertical-align: middle; flex-shrink: 0;
@@ -2146,7 +2165,7 @@ input[type="range"].rng::-moz-range-thumb {
     <button type="button" data-nav="shelf" class="nav-item"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" stroke-width="2.1" aria-hidden="true"><g class="ni-cup-body"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></g><line class="ni-steam ni-s1" x1="6" y1="2" x2="6" y2="5"/><line class="ni-steam ni-s2" x1="10" y1="2" x2="10" y2="5"/><line class="ni-steam ni-s3" x1="14" y1="2" x2="14" y2="5"/></svg><span>Półka</span></button>
     <button type="button" data-nav="brew" id="navBrewBtn" class="nav-item nav-brew"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path class="ni-sw-crown" d="M9 2h6"/><g class="ni-sw-body"><circle cx="12" cy="13" r="8"/><path d="M19 5l1.5 1.5"/></g><path class="ni-sw-hand" d="M12 9v4l2.5 1.5"/></svg><span id="navBrewLabel">Parzenie</span></button>
     <button type="button" data-nav="recipe" class="nav-item"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="3" x2="4" y2="21"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="20" y1="3" x2="20" y2="21"/><line class="ni-k1" x1="1" y1="14" x2="7" y2="14"/><line class="ni-k2" x1="9" y1="8" x2="15" y2="8"/><line class="ni-k3" x1="17" y1="16" x2="23" y2="16"/></svg><span>Receptura</span></button>
-    <button type="button" data-nav="journal" id="navJournalBtn" class="nav-item"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><g class="ni-book-body"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path class="ni-book-page" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></g></svg><span id="navJournalDot" class="nav-dot hidden" aria-hidden="true"></span><span>Dziennik</span></button>
+    <button type="button" data-nav="journal" id="navJournalBtn" class="nav-item"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><g class="ni-book-body"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path class="ni-book-page" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></g><g class="ni-book-open"><path class="ni-open-l" d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path class="ni-open-r" d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></g></svg><span id="navJournalLabel">Dziennik</span></button>
   </nav>
 </div>
 
@@ -2690,7 +2709,7 @@ input[type="range"].rng::-moz-range-thumb {
     { cls: 'g2', fields: [{ id: 'manOrigin', label: 'Kraj / Region', max: 50, ph: 'np. Etiopia, Guji' }, { id: 'manProcess', label: 'Obróbka', max: 40, ph: 'np. Natural / Washed' }] },
     { cls: 'g2', fields: [{ id: 'manVariety', label: 'Odmiana (opc.)', max: 50, ph: 'np. Heirloom / Caturra', sm: true }, { id: 'manAltitude', label: 'Wysokość (opc.)', max: 40, ph: 'np. 1950 m n.p.m.', sm: true }] },
     { cls: 'g2', fields: [{ id: 'manSca', label: 'Punktacja SCA (opc.)', max: 10, ph: 'np. 88.5', mono: true, sm: true }, { id: 'manRoastDate', label: 'Data palenia (opc.)', type: 'date', mono: true, sm: true }] },
-    { cls: 'g2', fields: [{ id: 'manNotes', label: 'Nuty smakowe (po przecinku)', max: 120, ph: 'np. brzoskwinia, jaśmin' }, { id: 'manCaff100', label: 'Kofeina mg/100ml (opc.)', max: 4, ph: 'auto (~65)', mono: true, sm: true }] },
+    { cls: 'g2', fields: [{ id: 'manNotes', label: 'Nuty smakowe (po przecinku)', max: 120, ph: 'np. brzoskwinia, jaśmin' }, { id: 'manCaffPerG', label: 'Kofeina mg/g (opc.)', max: 5, ph: 'auto (~10.5)', mono: true, sm: true }] },
   ];
 
   const CAFFEINE_PRESETS = [
@@ -2716,10 +2735,10 @@ input[type="range"].rng::-moz-range-thumb {
 
   const COFFEE_EXPORT_KEYS = [
     'name', 'roaster', 'origin', 'process', 'variety', 'altitude', 'scaScore', 'roastDate',
-    'roastLevel', 'roastLabel', 'tastingNotes', 'caffeineMgPer100ml', 'caffeineMgPer250ml',
-    'strategySummary', 'verificationStatus', 'verificationNote', 'sources',
-    'ratioMin', 'ratioRecommended', 'ratioMax', 'tempMin', 'tempRecommended', 'tempMax',
-    'grindMinUm', 'grindRecommendedUm', 'grindMaxUm', 'pourProfile', 'checklistExtras',
+    'roastLevel', 'roastLabel', 'tastingNotes', 'caffeineMgPerGram', 'caffeineMgPer15g',
+    'ratioMin', 'ratioMax', 'ratioRecommended', 'tempMin', 'tempMax', 'tempRecommended',
+    'grindMinUm', 'grindMaxUm', 'grindRecommendedUm', 'pourProfile',
+    'strategySummary', 'checklistExtras', 'verificationStatus', 'verificationNote', 'sources',
   ];
 
   function formatLogDate(raw) {
@@ -3393,55 +3412,55 @@ input[type="range"].rng::-moz-range-thumb {
     return (s === 'light' || s.includes('jasn')) ? 'light' : (s === 'dark' || s.includes('ciemn')) ? 'dark' : 'medium';
   }
 
-  const PROFILE_ALIAS = { '2pours': 'two_pours', '1pour': 'single_pour', one_pour: 'single_pour', '3pours': 'three_pours', '46method': 'method_46', kasuya_46: 'method_46' };
-  function normProfile(raw) {
-    const v = PROFILE_ALIAS[raw] || raw;
-    return PROFILE_MAP[v] ? v : 'two_pours';
-  }
-
-  function normVerStatus(raw, legacyWebVerified, legacyMode) {
-    if (raw === 'web_verified' || raw === 'label_only' || raw === 'estimated') return raw;
-    if (legacyWebVerified || legacyMode === 'web') return 'web_verified';
-    return legacyMode === 'vision' ? 'label_only' : 'estimated';
-  }
-
+  const normProfile = (raw) => (PROFILE_MAP[raw] ? raw : 'two_pours');
+  const normVerStatus = (raw) => (['web_verified', 'label_only', 'estimated'].includes(raw) ? raw : 'estimated');
   const normNullableStr = (v) => { if (v == null) return null; const s = String(v).trim(); return s || null; };
 
   function normScaScore(v) {
     if (v == null || v === '') return null;
     if (typeof v === 'number' && Number.isFinite(v)) return v;
-    const s = String(v).trim();
-    if (!s) return null;
-    const num = Number(s.replace(',', '.'));
-    return Number.isFinite(num) ? num : s;
+    const num = Number(String(v).trim().replace(',', '.'));
+    return Number.isFinite(num) ? num : null;
   }
 
   function normRoastDate(v) {
     if (!v) return null;
     const s = String(v).trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-    const m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
-    return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null;
+    if (/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s)) {
+      const [y, m, d] = s.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return (dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d) ? s : null;
+    }
+    return /^\d{4}-(0[1-9]|1[0-2])$/.test(s) ? s : null;
   }
+
+  const PL_MONTHS_SHORT = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
 
   function getFreshnessInfo(roastDate) {
     const iso = normRoastDate(roastDate);
     if (!iso) return null;
+    const now = new Date();
+    if (/^\d{4}-\d{2}$/.test(iso)) {
+      const [y, m] = iso.split('-').map(Number);
+      const mLabel = `${PL_MONTHS_SHORT[m - 1] || String(m).padStart(2, '0')} ${y}`;
+      const monthDiff = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
+      const cls = monthDiff <= 1 ? 'badge-ai' : 'badge-muted';
+      return { days: null, isMonthOnly: true, label: `Palona: ${mLabel}`, html: `${ICONS.leaf} Palona ${mLabel}`, shortHtml: `${ICONS.leaf} ${mLabel}`, cls, warn: false };
+    }
     const roasted = new Date(`${iso}T00:00:00`);
     if (Number.isNaN(roasted.getTime())) return null;
-    const now = new Date();
     const days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - roasted) / 86400000);
-    if (days < 0) return { days: 0, label: 'Świeżo palona', html: `${ICONS.leaf} Świeżo palona`, cls: 'badge-warn', warn: true };
-    if (days < 6) return { days, label: `${days} d (odgazuj dłużej)`, html: `${ICONS.leaf} ${days} d (odgazuj dłużej)`, cls: 'badge-warn', warn: true };
-    if (days <= 42) return { days, label: `${days} dni od palenia`, html: `${ICONS.leaf} ${days} dni od palenia`, cls: 'badge-ai', warn: false };
-    return { days, label: `${days} dni od palenia`, html: `${ICONS.leaf} ${days} dni od palenia`, cls: 'badge-muted', warn: false };
+    if (days < 0) return { days: 0, label: 'Świeżo palona', html: `${ICONS.leaf} Świeżo palona`, shortHtml: `${ICONS.leaf} Świeżo palona`, cls: 'badge-warn', warn: true };
+    if (days < 6) return { days, label: `${days} d (odgazuj dłużej)`, html: `${ICONS.leaf} ${days} d (odgazuj dłużej)`, shortHtml: `${ICONS.leaf} ${days} d (odgazuj dłużej)`, cls: 'badge-warn', warn: true };
+    if (days <= 42) return { days, label: `${days} dni od palenia`, html: `${ICONS.leaf} ${days} dni od palenia`, shortHtml: `${ICONS.leaf} ${days} dni`, cls: 'badge-ai', warn: false };
+    return { days, label: `${days} dni od palenia`, html: `${ICONS.leaf} ${days} dni od palenia`, shortHtml: `${ICONS.leaf} ${days} dni`, cls: 'badge-muted', warn: false };
   }
 
   function sanitizeSources(list) {
     if (!Array.isArray(list)) return [];
     const seen = new Set(), out = [];
     for (const item of list) {
-      const url = String(item?.url || item?.uri || '').trim();
+      const url = String(item?.url || '').trim();
       if (!/^https?:\/\//i.test(url) || seen.has(url)) continue;
       seen.add(url);
       let title = String(item?.title || '').trim();
@@ -3513,6 +3532,11 @@ input[type="range"].rng::-moz-range-thumb {
   }
 
   const normCaffVal = (v, max) => (v != null && v !== '' && Number.isFinite(Number(v))) ? clamp(Math.round(Number(v)), 0, max) : null;
+  const normCaffDec = (v, max) => {
+    if (v == null || v === '') return null;
+    const n = Number(String(v).trim().replace(',', '.'));
+    return Number.isFinite(n) ? clamp(+n.toFixed(1), 0, max) : null;
+  };
   const normSharePct = (v) => ([100, 50, 33, 25].includes(Number(v)) ? Number(v) : 100);
   const normBedtime = (v) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(v || '').trim()) ? String(v).trim() : '23:00');
   const normCaffLimit = (v) => (v != null && v !== '' && Number.isFinite(Number(v))) ? clamp(Math.round(Number(v) / 50) * 50, 0, 800) : 400;
@@ -3522,7 +3546,7 @@ input[type="range"].rng::-moz-range-thumb {
     const [tMin, tMax, tRec] = normRange(raw.tempMin, raw.tempMax, raw.tempRecommended, 89, 93, 84, 99, Math.round);
     const [gMin, gMax, gRec] = normRange(raw.grindMinUm, raw.grindMaxUm, raw.grindRecommendedUm, 640, 800, 450, 1050, (v) => Math.round(v / 10) * 10);
     const roastLevel = normRoast(raw.roastLevel);
-    const pourProfile = normProfile(raw.pourProfile ?? raw.recommendedProfile);
+    const pourProfile = normProfile(raw.pourProfile);
     const milkType = normMilkType(raw.params?.milkType);
     const cleanArr = (a, max) => (Array.isArray(a) ? a : []).slice(0, max).map((x) => String(x).trim()).filter(Boolean);
     const rawBag = Number(raw.bagGrams);
@@ -3531,13 +3555,19 @@ input[type="range"].rng::-moz-range-thumb {
     const remainingGrams = bagGrams
       ? ((rawRem != null && rawRem !== '' && Number.isFinite(Number(rawRem))) ? clamp(+(Number(rawRem)).toFixed(1), 0, bagGrams) : bagGrams)
       : null;
-    const caffeineMgPer100ml = normCaffVal(raw.caffeineMgPer100ml, 250);
-    const caffeineMgPer250ml = normCaffVal(raw.caffeineMgPer250ml, 650);
+
+    let caffeineMgPerGram = normCaffDec(raw.caffeineMgPerGram, 40);
+    let caffeineMgPer15g = normCaffVal(raw.caffeineMgPer15g, 600);
+    if (caffeineMgPerGram !== null && caffeineMgPer15g === null) {
+      caffeineMgPer15g = clamp(Math.round(caffeineMgPerGram * 15), 0, 600);
+    } else if (caffeineMgPerGram === null && caffeineMgPer15g !== null) {
+      caffeineMgPerGram = clamp(+(caffeineMgPer15g / 15).toFixed(1), 0, 40);
+    }
 
     return {
       schemaVersion: 1,
       id: String(raw.id || `c-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`),
-      isFavorite: Boolean(raw.isFavorite ?? raw.favorite),
+      isFavorite: Boolean(raw.isFavorite),
       isArchived: Boolean(raw.isArchived),
       roastDate: normRoastDate(raw.roastDate),
       bagGrams,
@@ -3546,34 +3576,34 @@ input[type="range"].rng::-moz-range-thumb {
       name: String(raw.name || 'Kawa bez nazwy').trim(),
       roaster: String(raw.roaster || 'Palarnia').trim(),
       origin: String(raw.origin || 'Single Origin').trim(),
-      process: String(raw.process || 'Washed / Natural').trim(),
+      process: String(raw.process || 'Niepodana').trim(),
       variety: normNullableStr(raw.variety),
       altitude: normNullableStr(raw.altitude),
       scaScore: normScaScore(raw.scaScore),
       roastLevel,
       roastLabel: String(raw.roastLabel || ROAST_META[roastLevel].label).trim(),
-      tastingNotes: cleanArr(raw.tastingNotes || raw.flavorNotes, 6),
-      caffeineMgPer100ml,
-      caffeineMgPer250ml,
-      strategySummary: String(raw.strategySummary || raw.strategy || 'Parametry V60 dopasowane pod profil tego ziarna.').trim(),
-      verificationStatus: normVerStatus(raw.verificationStatus, raw.webVerified, raw.verificationMode),
+      tastingNotes: cleanArr(raw.tastingNotes, 6),
+      caffeineMgPerGram,
+      caffeineMgPer15g,
+      strategySummary: String(raw.strategySummary || 'Parametry V60 dopasowane pod profil tego ziarna.').trim(),
+      verificationStatus: normVerStatus(raw.verificationStatus),
       verificationNote: String(raw.verificationNote || '').trim(),
       sources: sanitizeSources(raw.sources),
       ratioMin: rMin, ratioMax: rMax, ratioRecommended: rRec,
       tempMin: tMin, tempMax: tMax, tempRecommended: tRec,
       grindMinUm: gMin, grindMaxUm: gMax, grindRecommendedUm: gRec,
       pourProfile,
-      checklistExtras: cleanArr(raw.checklistExtras || raw.customChecklistSteps || raw.customChecklist, 4),
+      checklistExtras: cleanArr(raw.checklistExtras, 4),
       dialedIn: normDialedIn(raw.dialedIn),
       suggestedFix: normSuggestedFix(raw.suggestedFix),
       params: {
-        dose: clamp(+(Number(raw.params?.dose ?? raw.savedDose ?? 18)).toFixed(1), ...LIMITS.dose),
-        ratio: clamp(+(Number(raw.params?.ratio ?? raw.savedRatio ?? rRec)).toFixed(1), ...LIMITS.ratio),
+        dose: clamp(+(Number(raw.params?.dose ?? 18)).toFixed(1), ...LIMITS.dose),
+        ratio: clamp(+(Number(raw.params?.ratio ?? rRec)).toFixed(1), ...LIMITS.ratio),
         exactWater: Number(raw.params?.exactWater) >= 50 ? clamp(Math.round(Number(raw.params.exactWater)), ...LIMITS.water) : null,
-        tempC: clamp(Math.round(Number(raw.params?.tempC ?? raw.savedTempC ?? tRec)), ...LIMITS.temp),
-        grindUm: clamp(Math.round((Number(raw.params?.grindUm ?? raw.savedGrindUm ?? gRec)) / 10) * 10, ...LIMITS.grindUm),
-        profile: normProfile(raw.params?.profile ?? raw.savedProfile ?? pourProfile),
-        grinder: String(raw.params?.grinder ?? raw.grinderClicks ?? raw.grinderSetting ?? ''),
+        tempC: clamp(Math.round(Number(raw.params?.tempC ?? tRec)), ...LIMITS.temp),
+        grindUm: clamp(Math.round((Number(raw.params?.grindUm ?? gRec)) / 10) * 10, ...LIMITS.grindUm),
+        profile: normProfile(raw.params?.profile ?? pourProfile),
+        grinder: String(raw.params?.grinder ?? ''),
         milkType,
         milkMl: milkType === 'none' ? 0 : clamp(Math.round(Number(raw.params?.milkMl ?? 60)), ...LIMITS.milk),
       },
@@ -3642,18 +3672,16 @@ input[type="range"].rng::-moz-range-thumb {
 
   function getCoffeeCaffeineMgPerGram(c) {
     if (!c) return { mgPerG: 10.5, estimated: true };
-    const recRatio = Number(c.ratioRecommended) > 0 ? Number(c.ratioRecommended) : 16;
-    if (c.caffeineMgPer250ml != null) return { mgPerG: c.caffeineMgPer250ml / (250 / recRatio), estimated: false };
-    if (c.caffeineMgPer100ml != null) return { mgPerG: (c.caffeineMgPer100ml * recRatio) / 100, estimated: false };
+    if (c.caffeineMgPerGram != null && Number.isFinite(Number(c.caffeineMgPerGram))) return { mgPerG: Number(c.caffeineMgPerGram), estimated: false };
+    if (c.caffeineMgPer15g != null && Number.isFinite(Number(c.caffeineMgPer15g))) return { mgPerG: Number(c.caffeineMgPer15g) / 15, estimated: false };
     if (/decaf|bezkofein|bez kofein/i.test(`${c.name || ''} ${c.process || ''} ${c.roastLabel || ''}`)) return { mgPerG: 0.3, estimated: true };
-    const byRoast = { light: 11.2, medium: 10.5, dark: 9.8 };
-    return { mgPerG: byRoast[c.roastLevel] || 10.5, estimated: true };
+    return { mgPerG: ({ light: 11.2, medium: 10.5, dark: 9.8 })[c.roastLevel] || 10.5, estimated: true };
   }
 
   function estimateBrewCaffeine(c, doseG, sharePct = 100) {
     const { mgPerG, estimated } = getCoffeeCaffeineMgPerGram(c);
     const mg = Math.max(0, Math.round((Number(doseG) || 0) * mgPerG * (normSharePct(sharePct) / 100)));
-    return { mg, estimated };
+    return { mg, mgPerG, estimated };
   }
 
   function getLogCaffeineMg(entry, coffeeMap = null) {
@@ -3824,7 +3852,13 @@ input[type="range"].rng::-moz-range-thumb {
 
   function syncPendingBrewBadges() {
     const hasPending = Boolean(state.lastBrew && !state.lastBrew.savedLogId);
-    show('navJournalDot', hasPending);
+    const btn = $('navJournalBtn');
+    if (btn) {
+      btn.classList.toggle('is-pending', hasPending);
+      btn.setAttribute('aria-label', hasPending ? 'Dziennik — oceń niezapisane parzenie' : 'Dziennik');
+    }
+    const lbl = $('navJournalLabel');
+    if (lbl) lbl.textContent = hasPending ? 'Oceń ★' : 'Dziennik';
     show('subDiagDot', hasPending && state.journalSub === 'hist');
   }
 
@@ -4509,14 +4543,28 @@ input[type="range"].rng::-moz-range-thumb {
     checkWindow('tempMin', 'tempRecommended', 'tempMax', 84, 99, 'Temperatura (°C)', true);
     checkWindow('grindMinUm', 'grindRecommendedUm', 'grindMaxUm', 450, 1050, 'Mielenie (µm)', true);
 
-    [['caffeineMgPer100ml', 0, 250], ['caffeineMgPer250ml', 0, 650]].forEach(([k, lo, hi]) => {
-      const v = obj[k];
-      if (v !== undefined && v !== null) {
-        if (typeof v !== 'number' || !Number.isInteger(v) || v < lo || v > hi) {
-          errors.push(`Pole „${k}” musi być liczbą całkowitą z zakresu ${lo}–${hi} (lub null).`);
-        }
+    if (obj.caffeineMgPerGram !== undefined && obj.caffeineMgPerGram !== null) {
+      const v = obj.caffeineMgPerGram;
+      if (typeof v !== 'number' || Number.isNaN(v) || v < 0 || v > 40) {
+        errors.push('Pole „caffeineMgPerGram” musi być liczbą z zakresu 0–40 (lub null).');
       }
-    });
+    }
+    if (obj.caffeineMgPer15g !== undefined && obj.caffeineMgPer15g !== null) {
+      const v = obj.caffeineMgPer15g;
+      if (typeof v !== 'number' || !Number.isInteger(v) || v < 0 || v > 600) {
+        errors.push('Pole „caffeineMgPer15g” musi być liczbą całkowitą z zakresu 0–600 (lub null).');
+      }
+    }
+    if (obj.roastDate !== undefined && obj.roastDate !== null && obj.roastDate !== '') {
+      if (typeof obj.roastDate !== 'string' || !normRoastDate(obj.roastDate)) {
+        errors.push('Pole „roastDate” musi mieć format "YYYY-MM-DD", "YYYY-MM" lub null.');
+      }
+    }
+    if (obj.scaScore !== undefined && obj.scaScore !== null) {
+      if (typeof obj.scaScore !== 'number' || Number.isNaN(obj.scaScore) || obj.scaScore < 0 || obj.scaScore > 100) {
+        errors.push('Pole „scaScore” musi być liczbą z zakresu 0–100 (lub null).');
+      }
+    }
 
     [['tastingNotes', 'tekstów'], ['checklistExtras', 'tekstów'], ['sources', 'obiektów {title, url}']].forEach(([k, kind]) => {
       if (obj[k] !== undefined && !Array.isArray(obj[k])) errors.push(`Pole „${k}” musi być tablicą ${kind}.`);
@@ -5409,9 +5457,8 @@ input[type="range"].rng::-moz-range-thumb {
 
     show('recFreshBadge', Boolean(fresh));
     if (fresh) {
-      const shortFresh = fresh.days < 6 ? fresh.html : `${ICONS.leaf} ${fresh.days} dni`;
       $('recFreshBadge').className = `badge ${fresh.cls} mono rec-fresh-inline`;
-      $('recFreshBadge').innerHTML = shortFresh;
+      $('recFreshBadge').innerHTML = fresh.shortHtml || fresh.html;
       $('recFreshBadge').title = fresh.label;
     }
 
@@ -5646,8 +5693,8 @@ input[type="range"].rng::-moz-range-thumb {
         caffEl.className = `caff-live mono${overLimit ? ' is-over' : (nearLimit || bedWarn) ? ' is-warn' : ''}`;
         caffEl.innerHTML = `${ICONS.bolt} ${brewCaff.estimated ? '≈' : '~'}${brewCaff.mg} mg`;
         caffEl.title = brewCaff.estimated
-          ? `Szacowana kofeina z ${fmtDose(p.dose)} g kawy (brak danych w profilu JSON)`
-          : `Kofeina z ${fmtDose(p.dose)} g kawy (wg profilu JSON)`;
+          ? `Szacowana kofeina z ${fmtDose(p.dose)} g kawy (~${brewCaff.mgPerG.toFixed(1)} mg/g, brak danych w profilu JSON)`
+          : `Kofeina z ${fmtDose(p.dose)} g kawy (${brewCaff.mgPerG.toFixed(1)} mg/g wg profilu JSON)`;
         const alertInner = $('recCaffAlertInner');
         if (alertInner) {
           const showAlert = overLimit || bedWarn;
@@ -5851,7 +5898,7 @@ input[type="range"].rng::-moz-range-thumb {
 
     const fresh = getFreshnessInfo(c.roastDate);
     const tipsList = [...c.checklistExtras];
-    if (fresh && fresh.days < 6 && !tipsList.some((t) => /odgaz|blooming/i.test(t))) {
+    if (fresh && Number.isFinite(fresh.days) && fresh.days < 6 && !tipsList.some((t) => /odgaz|blooming/i.test(t))) {
       tipsList.unshift(`Świeże ziarno (${fresh.days} dni od palenia) — wydłuż blooming o 10–15 s i delikatnie zamieszaj, aby uwolnić CO₂.`);
     }
     if (state.settings.kg79Enabled && !tipsList.some((t) => /kręć dripperem|rao spin/i.test(t))) {
@@ -7195,14 +7242,15 @@ input[type="range"].rng::-moz-range-thumb {
     $('prevVerBadge').className = `badge ${vb.cls}`; $('prevVerBadge').innerHTML = vb.html;
     $('prevSub').textContent = `${c.roaster} • ${c.origin} • ${c.process} • ${c.roastLabel}`;
 
-    const caffTxt = c.caffeineMgPer100ml !== null && c.caffeineMgPer250ml !== null
-      ? `${ICONS.bolt} ~${c.caffeineMgPer100ml} mg/100ml · ~${c.caffeineMgPer250ml} mg/250ml`
-      : c.caffeineMgPer100ml !== null
-        ? `${ICONS.bolt} ~${c.caffeineMgPer100ml} mg/100ml`
-        : c.caffeineMgPer250ml !== null
-          ? `${ICONS.bolt} ~${c.caffeineMgPer250ml} mg/250ml`
+    const caffTxt = c.caffeineMgPerGram !== null && c.caffeineMgPer15g !== null
+      ? `${ICONS.bolt} ${c.caffeineMgPerGram.toFixed(1)} mg/g · ~${c.caffeineMgPer15g} mg/15g`
+      : c.caffeineMgPerGram !== null
+        ? `${ICONS.bolt} ${c.caffeineMgPerGram.toFixed(1)} mg/g`
+        : c.caffeineMgPer15g !== null
+          ? `${ICONS.bolt} ~${c.caffeineMgPer15g} mg/15g`
           : null;
-    const extras = [c.variety && `${ICONS.leaf} ${esc(c.variety)}`, c.altitude && esc(c.altitude), c.scaScore !== null && `★ SCA ${esc(c.scaScore)}`, caffTxt].filter(Boolean);
+    const freshPrev = getFreshnessInfo(c.roastDate);
+    const extras = [c.variety && `${ICONS.leaf} ${esc(c.variety)}`, c.altitude && esc(c.altitude), c.scaScore !== null && `★ SCA ${esc(c.scaScore)}`, freshPrev && freshPrev.shortHtml, caffTxt].filter(Boolean);
     $('prevExtras').innerHTML = extras.map((h) => `<span class="badge badge-acc">${h}</span>`).join('');
     show('prevExtras', extras.length > 0);
     $('prevNotes').innerHTML = c.tastingNotes.map((n) => `<span class="badge badge-muted">${esc(n)}</span>`).join('');
@@ -7281,14 +7329,35 @@ input[type="range"].rng::-moz-range-thumb {
   }
 
   const buildAiPromptTemplate = () => `Przygotuj profil kawy pod Hario V60 wyłącznie w formacie JSON zgodnym ze schematem DripLab (schemaVersion: 1):\n${JSON.stringify({
-    schemaVersion: 1, name: 'Nazwa kawy', roaster: 'Palarnia', origin: 'Kraj, Region', process: 'Natural / Washed / Honey',
-    variety: null, altitude: null, scaScore: null, roastDate: null, roastLevel: 'light | medium | dark', roastLabel: 'Jasne palenie',
-    tastingNotes: ['nuta 1', 'nuta 2', 'nuta 3'], caffeineMgPer100ml: 68, caffeineMgPer250ml: 170,
-    ratioMin: 15.5, ratioMax: 17.0, ratioRecommended: 16.0, tempMin: 92, tempMax: 96, tempRecommended: 94,
-    grindMinUm: 580, grindMaxUm: 720, grindRecommendedUm: 640,
-    pourProfile: 'two_pours | single_pour | three_pours | method_46', strategySummary: 'Krótka strategia parzenia V60 dla tego ziarna.',
-    checklistExtras: ['Dodatkowa wskazówka przed parzeniem'],
-    verificationStatus: 'web_verified | label_only | estimated', verificationNote: 'Źródło informacji o ziarnie.', sources: [],
+    schemaVersion: 1,
+    name: 'string (nazwa kawy)',
+    roaster: 'string (nazwa palarni / producenta)',
+    origin: 'string (kraj / region pochodzenia)',
+    process: "string (obróbka, np. 'Washed', 'Natural', 'Honey', 'Anaerobic' lub 'Niepodana')",
+    variety: "string | null (odmiana botaniczna, np. 'Mundo Novo', 'Bourbon' lub null)",
+    altitude: "string | null (wysokość upraw, np. '1100-1250 m n.p.m.' lub null)",
+    scaScore: 'number | null (punktacja SCA lub null)',
+    roastDate: "string | null (format ISO 'YYYY-MM-DD' lub 'YYYY-MM' ze zdjęcia/opisu, inaczej null)",
+    roastLevel: 'light | medium | dark',
+    roastLabel: "string (opis stopnia palenia, np. 'Jasne (pod przelew)')",
+    tastingNotes: ['string (3 do 5 krótkich nut smakowych po polsku)'],
+    caffeineMgPerGram: 'number (szacowana ekstrahowana kofeina w mg na 1 g suchej kawy w dripie, dokładność 0.1)',
+    caffeineMgPer15g: 'integer (szacowana kofeina w mg dla porcji 15 g kawy: Math.round(caffeineMgPerGram * 15))',
+    ratioMin: 'number (14.0–18.0, krok 0.1)',
+    ratioMax: 'number (14.0–18.0, krok 0.1)',
+    ratioRecommended: 'number (ratioMin <= ratioRecommended <= ratioMax)',
+    tempMin: 'integer (84–99 °C)',
+    tempMax: 'integer (84–99 °C)',
+    tempRecommended: 'integer (tempMin <= tempRecommended <= tempMax)',
+    grindMinUm: 'integer (450–1050 µm, wielokrotność 10)',
+    grindMaxUm: 'integer (450–1050 µm, wielokrotność 10)',
+    grindRecommendedUm: 'integer (grindMinUm <= grindRecommendedUm <= grindMaxUm, wielokrotność 10)',
+    pourProfile: 'two_pours | single_pour | three_pours | method_46',
+    strategySummary: 'string (krótkie uzasadnienie doboru parametrów pod V60)',
+    checklistExtras: ['string (2 lub 3 konkretne wskazówki parzenia specyficzne dla tego ziarna)'],
+    verificationStatus: 'web_verified | label_only | estimated',
+    verificationNote: 'string (informacja o źródłach weryfikacji lub rozbieżnościach z etykietą)',
+    sources: [{ title: 'string (tytuł zweryfikowanej strony)', url: 'string (pełny adres URL konkretnej strony produktu/recenzji/forum)' }],
   }, null, 2)}`;
 
   function copyTextFallback(text) {
@@ -7877,14 +7946,14 @@ input[type="range"].rng::-moz-range-thumb {
       if (!name) { $('manErr').textContent = 'Podaj nazwę kawy (pole wymagane).'; show('manErr', true); $('manName').focus(); return; }
       show('manErr', false);
       const rl = normRoast($('manRoast').value);
-      const caff100 = normCaffVal($('manCaff100')?.value, 250);
+      const caffPerG = normCaffDec($('manCaffPerG')?.value, 40);
       const payload = {
         name, roaster: $('manRoaster').value.trim() || 'Palarnia', origin: $('manOrigin').value.trim() || 'Single Origin',
-        process: $('manProcess').value.trim() || 'Washed / Natural', variety: $('manVariety').value, altitude: $('manAltitude').value,
+        process: $('manProcess').value.trim() || 'Niepodana', variety: $('manVariety').value, altitude: $('manAltitude').value,
         scaScore: $('manSca').value, roastDate: $('manRoastDate').value, roastLevel: rl, roastLabel: ROAST_META[rl].label,
         tastingNotes: $('manNotes').value.split(',').map((s) => s.trim()).filter(Boolean),
-        caffeineMgPer100ml: caff100,
-        caffeineMgPer250ml: caff100 !== null ? clamp(Math.round(caff100 * 2.5), 0, 650) : null,
+        caffeineMgPerGram: caffPerG,
+        caffeineMgPer15g: caffPerG !== null ? clamp(Math.round(caffPerG * 15), 0, 600) : null,
         verificationStatus: 'estimated', verificationNote: 'Profil utworzony ręcznie — parametry startowe dobrane według stopnia palenia.',
         ...(ROAST_DEFAULTS[rl] || ROAST_DEFAULTS.medium),
         ...readBagStockInputs(),
