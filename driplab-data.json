@@ -2,7 +2,7 @@
   "app": "DripLab V60",
   "version": 11,
   "method": "V60",
-  "theme": "cappuccino",
+  "theme": "espresso",
   "activeCoffeeId": "c-1795813191375",
   "settings": {
     "sound": true,
@@ -830,5 +830,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795906888944
+  "updatedAt": 1795906926383
 }
