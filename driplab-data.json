@@ -135,7 +135,21 @@
         "Lej wodę spokojnym, niskim strumieniem bliżej środka złoża, aby zachować czystą słodycz cytrusów i orzecha laskowego.",
         "Jeśli w posmaku dominuje cierpkie kakao lub gorycz, obniż temperaturę parzenia do 86-87 °C albo zmiel ziarno o jeden stopień grubiej."
       ],
-      "dialedIn": null,
+      "dialedIn": {
+        "logId": "1795897527348",
+        "dose": 19,
+        "water": 300,
+        "ratio": 15.8,
+        "temp": 88,
+        "grindUm": 920,
+        "grinderClicks": "2 kliki od COARSE",
+        "pourProfile": "two_pours",
+        "milkType": "cow",
+        "milkMl": 100,
+        "brewTimeSec": 236,
+        "rating": 5,
+        "updatedAt": 1795897527350
+      },
       "suggestedFix": null,
       "params": {
         "dose": 19,
@@ -390,6 +404,34 @@
     }
   ],
   "logs": [
+    {
+      "id": "1795897527348",
+      "createdAt": 1795895157244,
+      "coffeeId": "c-1795813191375",
+      "coffeeName": "Brazylia Black Rainforest",
+      "roaster": "Zacisze Anioła",
+      "date": "28.11, 20:45",
+      "dose": 19,
+      "water": 300,
+      "ratio": 15.8,
+      "temp": 88,
+      "grindUm": 920,
+      "grinderClicks": "2 kliki od COARSE",
+      "pourProfile": "two_pours",
+      "milkType": "cow",
+      "milkMl": 100,
+      "plannedWater": 300,
+      "brewTimeSec": 236,
+      "plannedTimeSec": 150,
+      "caffeineMg": 200,
+      "sharePct": 100,
+      "rating": 5,
+      "notes": "",
+      "suggestedFixSummary": null,
+      "fixResult": null,
+      "manualMode": true,
+      "manualSplitsSummary": "· Zalanie 1: 0:47 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 1:58 (plan 0:40) · Dolej mleko: 0:27 (plan 0:15)"
+    },
     {
       "id": "1795878714491",
       "createdAt": 1795878714491,
@@ -785,7 +827,7 @@
   ],
   "caffeineExtras": [],
   "lastBrew": {
-    "id": "1795895157262",
+    "id": "1795897527348",
     "finishedAt": 1795895157244,
     "coffeeId": "c-1795813191375",
     "coffeeName": "Brazylia Black Rainforest",
@@ -807,7 +849,7 @@
     "sharePct": 100,
     "manualMode": true,
     "manualSplitsSummary": "· Zalanie 1: 0:47 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 1:58 (plan 0:40) · Dolej mleko: 0:27 (plan 0:15)",
-    "savedLogId": null
+    "savedLogId": "1795897527348"
   },
-  "updatedAt": 1795895162445
+  "updatedAt": 1795897527355
 }
