@@ -328,7 +328,7 @@
       "bagGrams": null,
       "remainingGrams": null,
       "createdAt": 1795442370251,
-      "name": "Meksyk Swiss Water (Decaf)",
+      "name": "Meksyk Swiss Water",
       "roaster": "Coffee & Sons",
       "origin": "Meksyk (Chiapas, Veracruz, Oaxaca, Puebla)",
       "process": "Decaf Swiss Water",
@@ -336,29 +336,29 @@
       "altitude": "900-1100 m n.p.m.",
       "scaScore": 80,
       "roastLevel": "dark",
-      "roastLabel": "Ciemne (profil Espresso)",
+      "roastLabel": "Ciemne (pod espresso)",
       "tastingNotes": [
         "czekolada",
         "nugat",
-        "cytrusy",
-        "orzechy"
+        "orzechy",
+        "cytrusy"
       ],
-      "caffeineMgPerGram": null,
-      "caffeineMgPer15g": null,
-      "strategySummary": "Niska wysokość upraw, bezkofeinowa obróbka Swiss Water i ciemne palenie pod espresso sprawiają, że ziarno jest bardzo porowate, kruche i produkuje dużo pyłu. Niska temperatura (85 °C), bardzo grube mielenie oraz krótkie ratio z jednym delikatnym zalaniem wydobędą czekoladowo-nugatową słodycz i ograniczą gorycz.",
+      "caffeineMgPerGram": 0.3,
+      "caffeineMgPer15g": 5,
+      "strategySummary": "Ziarna bezkofeinowe Swiss Water wypalone ciemno pod espresso mają osłabioną strukturę komórkową, ekstremalnie wysoką rozpuszczalność i produkują dużo pyłu. Bardzo niska temperatura (85 °C), grube mielenie (960 µm), krótkie ratio (1:14.5) i spokojne jedno zalanie pozwolą uzyskać słodki, czekoladowo-nugatowy napar bez cierpkiej goryczy i zatkania filtra.",
       "verificationStatus": "web_verified",
-      "verificationNote": "Potwierdzono w bazie MyCoffeeHub (palenie Dark, metody ciśnieniowe, 900-1100 m n.p.m., SCA 80), w analizie opisu z coffeeandsons.pl na swiezowypalana.pl (Veracruz, nuty czekolady, nugatu, cytrusów i orzechów, brak podanej odmiany) oraz w karcie opinii TrustMate; etykieta na zdjęciu potwierdza palenie Espresso i metodę Swiss Water.",
+      "verificationNote": "Potwierdzono w katalogu MyCoffeeHub, bazie opinii produktów TrustMate (coffeeandsons.pl) oraz analizie palarni Sochaccy (swiezowypalana.pl). Zweryfikowano regiony (Chiapas, Veracruz, Oaxaca, Puebla), wysokość upraw (900–1100 m n.p.m.), ocenę SCA (80 pkt), ciemny profil palenia pod espresso oraz brak deklarowanej odmiany botanicznej.",
       "sources": [
         {
           "title": "MyCoffeeHub - Coffee & Sons Meksyk Swiss Water",
           "url": "https://mycoffeehub.pl/kawy/meksyk-swiss-water"
         },
         {
-          "title": "Świeżo Wypalana - Coffee & Sons Meksyk Swiss Water Bezkofeinowa",
+          "title": "ŚwieżoWypalana.pl - Coffee & Sons Meksyk Swiss Water Bezkofeinowa (anali",
           "url": "https://swiezowypalana.pl/kawa-podobna-do/coffee-sons-bezkofeinowa-meksyk-swiss-water"
         },
         {
-          "title": "TrustMate - Kawa ziarnista bezkofeinowa Meksyk Swiss Water (coffeeandson",
+          "title": "TrustMate - Coffee & Sons Kawa ziarnista bezkofeinowa Meksyk Swiss Water",
           "url": "https://trustmate.io/p/coffeeandsons-pl/product/201/kawa-ziarnista-bezkofeinowa-meksyk-swiss-water-waga-250-g"
         }
       ],
@@ -368,14 +368,14 @@
       "tempMin": 84,
       "tempMax": 87,
       "tempRecommended": 85,
-      "grindMinUm": 880,
-      "grindMaxUm": 1020,
-      "grindRecommendedUm": 950,
+      "grindMinUm": 900,
+      "grindMaxUm": 1040,
+      "grindRecommendedUm": 960,
       "pourProfile": "single_pour",
       "checklistExtras": [
-        "Lej wodę powoli, cienkim strumieniem z niskiej wysokości i nie kręć dripperem — bezkofeinowe ziarno pod espresso łatwo zatyka filtr pyłem.",
-        "Zakończ parzenie w okolicach 2:00–2:20, nie przeciągając końcówki przepływu, aby uniknąć gorzkiego, popiołowego finiszu.",
-        "Jeśli napar wyjdzie zbyt intensywny, zamiast zwiększać ilość wody przez złoże, rozcieńcz gotową kawę odrobiną czystej gorącej wody (bypass)."
+        "Nie mieszaj łyżeczką i zrezygnuj z kręcenia dripperem — ciemno palony decaf Swiss Water generuje bardzo dużo pyłu (fines), który łatwo blokuje przepływ w V60.",
+        "Lej wodę powoli, niskim i spokojnym strumieniem blisko lustra naparu, aby utrzymać niską agitację i uniknąć przeekstrahowania goryczy.",
+        "Sprawdź datę palenia na tyle lub spodzie paczki (niewidoczna na froncie) — przy bardzo długim czasie przepływu (>3:00 min) nie wahaj się zmielić jeszcze grubiej (1000–1040 µm)."
       ],
       "dialedIn": {
         "logId": "1795633780745",
@@ -551,7 +551,7 @@
       "id": "1795633994721",
       "createdAt": 1795633994721,
       "coffeeId": "c-1795442370251",
-      "coffeeName": "Meksyk Swiss Water (Decaf)",
+      "coffeeName": "Meksyk Swiss Water",
       "roaster": "",
       "date": "25.11, 20:13",
       "dose": 12,
@@ -579,7 +579,7 @@
       "id": "1795633780745",
       "createdAt": 1795633780745,
       "coffeeId": "c-1795442370251",
-      "coffeeName": "Meksyk Swiss Water (Decaf)",
+      "coffeeName": "Meksyk Swiss Water",
       "roaster": "",
       "date": "25.11, 20:09",
       "dose": 12,
@@ -691,7 +691,7 @@
       "id": "1795601707502",
       "createdAt": 1795601707502,
       "coffeeId": "c-1795442370251",
-      "coffeeName": "Meksyk Swiss Water (Decaf)",
+      "coffeeName": "Meksyk Swiss Water",
       "roaster": "",
       "date": "25.11, 11:15",
       "dose": 12,
@@ -719,7 +719,7 @@
       "id": "1795601625673",
       "createdAt": 1795601625673,
       "coffeeId": "c-1795442370251",
-      "coffeeName": "Meksyk Swiss Water (Decaf)",
+      "coffeeName": "Meksyk Swiss Water",
       "roaster": "",
       "date": "25.11, 11:13",
       "dose": 12,
@@ -747,7 +747,7 @@
       "id": "1795601594390",
       "createdAt": 1795601594390,
       "coffeeId": "c-1795442370251",
-      "coffeeName": "Meksyk Swiss Water (Decaf)",
+      "coffeeName": "Meksyk Swiss Water",
       "roaster": "",
       "date": "25.11, 11:13",
       "dose": 12,
@@ -803,7 +803,7 @@
       "id": "1795442727893",
       "createdAt": 1795442727893,
       "coffeeId": "c-1795442370251",
-      "coffeeName": "Meksyk Swiss Water (Decaf)",
+      "coffeeName": "Meksyk Swiss Water",
       "roaster": "",
       "date": "23.11, 15:05",
       "dose": 12,
@@ -830,5 +830,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795903149851
+  "updatedAt": 1795903239042
 }
