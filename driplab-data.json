@@ -141,7 +141,7 @@
         "dose": 19,
         "ratio": 15.8,
         "exactWater": null,
-        "tempC": 90,
+        "tempC": 88,
         "grindUm": 920,
         "profile": "two_pours",
         "grinder": "2 kliki od COARSE",
@@ -785,5 +785,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795894786702
+  "updatedAt": 1795894806907
 }
