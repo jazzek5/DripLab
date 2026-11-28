@@ -161,7 +161,7 @@
         "tempC": 88,
         "grindUm": 920,
         "profile": "two_pours",
-        "grinder": "1 klik od COARSE",
+        "grinder": "2 kliki od COARSE",
         "milkType": "cow",
         "milkMl": 100
       }
@@ -830,5 +830,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795903389894
+  "updatedAt": 1795903393880
 }
