@@ -87,7 +87,7 @@
         "exactWater": null,
         "tempC": 89,
         "grindUm": 820,
-        "profile": "two_pours",
+        "profile": "method_46",
         "grinder": "",
         "milkType": "none",
         "milkMl": 0
@@ -830,5 +830,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795905875417
+  "updatedAt": 1795905942014
 }
