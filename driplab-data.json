@@ -159,8 +159,8 @@
         "grindUm": 920,
         "profile": "two_pours",
         "grinder": "2 kliki od COARSE",
-        "milkType": "none",
-        "milkMl": 0
+        "milkType": "cow",
+        "milkMl": 100
       }
     },
     {
@@ -851,5 +851,5 @@
     "manualSplitsSummary": "· Zalanie 1: 0:47 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 1:58 (plan 0:40) · Dolej mleko: 0:27 (plan 0:15)",
     "savedLogId": "1795897527348"
   },
-  "updatedAt": 1795897592536
+  "updatedAt": 1795897595072
 }
