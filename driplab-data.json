@@ -829,6 +829,30 @@
     }
   ],
   "caffeineExtras": [],
-  "lastBrew": null,
-  "updatedAt": 1795940186283
+  "lastBrew": {
+    "id": "1795941991534",
+    "finishedAt": 1795941991519,
+    "coffeeId": "c-1795442811163",
+    "coffeeName": "Single Origin Kolumbia",
+    "roaster": "Bellarom (Lidl)",
+    "dose": 19,
+    "water": 300,
+    "ratio": 15.8,
+    "temp": 88,
+    "grindUm": 920,
+    "grinderClicks": "2 kliki od COARSE",
+    "pourProfile": "two_pours",
+    "milkType": "cow",
+    "milkMl": 100,
+    "plannedWater": 300,
+    "kg79Clicks": 2,
+    "brewTimeSec": 162,
+    "plannedTimeSec": 150,
+    "caffeineMg": 200,
+    "sharePct": 100,
+    "manualMode": true,
+    "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:41 (plan 0:40) · Zalanie 2: 0:36 (plan 0:35) · Przelanie: 0:49 (plan 0:40) · Dolej mleko: 0:34 (plan 0:15)",
+    "savedLogId": null
+  },
+  "updatedAt": 1795941991537
 }
