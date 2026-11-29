@@ -857,6 +857,30 @@
     }
   ],
   "caffeineExtras": [],
-  "lastBrew": null,
-  "updatedAt": 1795967077312
+  "lastBrew": {
+    "id": "1795967270368",
+    "finishedAt": 1795967270366,
+    "coffeeId": "c-1795442370251",
+    "coffeeName": "Meksyk Swiss Water",
+    "roaster": "Coffee & Sons",
+    "dose": 12,
+    "water": 250,
+    "ratio": 20.8,
+    "temp": 87,
+    "grindUm": 710,
+    "grinderClicks": "2 kliki od COARSE",
+    "pourProfile": "single_pour",
+    "milkType": "cow",
+    "milkMl": 100,
+    "plannedWater": 250,
+    "kg79Clicks": 2,
+    "brewTimeSec": 170,
+    "plannedTimeSec": 130,
+    "caffeineMg": 4,
+    "sharePct": 100,
+    "manualMode": true,
+    "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie ciągłe: 0:56 (plan 0:55) · Przelanie: 1:18 (plan 0:40) · Dolej mleko: 0:30 (plan 0:15)",
+    "savedLogId": null
+  },
+  "updatedAt": 1795967270368
 }
