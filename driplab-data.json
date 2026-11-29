@@ -836,7 +836,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1795979905850
+      "updatedAt": 1795979907421
     }
   ],
   "sharedCoffees": [
@@ -1203,5 +1203,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795979905850
+  "updatedAt": 1795979907421
 }
