@@ -312,9 +312,9 @@
         "ratio": 15.8,
         "exactWater": null,
         "tempC": 88,
-        "grindUm": 620,
+        "grindUm": 880,
         "profile": "two_pours",
-        "grinder": "5 klików od COARSE",
+        "grinder": "",
         "milkType": "cow",
         "milkMl": 100
       }
@@ -858,5 +858,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795946658740
+  "updatedAt": 1795946692454
 }
