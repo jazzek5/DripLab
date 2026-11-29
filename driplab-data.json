@@ -809,7 +809,7 @@
             "tempC": 87,
             "grindUm": 710,
             "profile": "single_pour",
-            "grinder": "4 kliki od COARSE",
+            "grinder": "2 kliki od COARSE",
             "milkType": "cow",
             "milkMl": 100
           },
@@ -831,12 +831,12 @@
           },
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1795979930803
+          "updatedAt": 1795979932017
         }
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1795979930622
+      "updatedAt": 1795979931837
     }
   ],
   "sharedCoffees": [
@@ -1203,5 +1203,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795979930622
+  "updatedAt": 1795979931837
 }
