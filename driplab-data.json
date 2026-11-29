@@ -639,7 +639,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795967716461,
-      "updatedAt": 1795977054925
+      "updatedAt": 1795977073055
     },
     {
       "id": "p-1795976872885-a6c",
@@ -695,7 +695,22 @@
             "milkType": "none",
             "milkMl": 0
           },
-          "dialedIn": null,
+          "dialedIn": {
+            "logId": "",
+            "dose": 19,
+            "water": 300,
+            "ratio": 15.8,
+            "temp": 88,
+            "grindUm": 920,
+            "grinderClicks": "2 kliki od COARSE",
+            "pourProfile": "two_pours",
+            "milkType": "cow",
+            "milkMl": 100,
+            "brewTimeSec": 236,
+            "rating": 5,
+            "sharedFrom": "Paweł",
+            "updatedAt": 1795977073055
+          },
           "suggestedFix": null,
           "isFavorite": false,
           "updatedAt": 1795976927255
@@ -769,7 +784,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1795976940619
+      "updatedAt": 1795977073055
     }
   ],
   "sharedCoffees": [
@@ -1136,5 +1151,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795977054925
+  "updatedAt": 1795977073055
 }
