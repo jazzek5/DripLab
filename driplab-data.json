@@ -832,30 +832,14 @@
             "sharedFrom": null,
             "updatedAt": 1795984510807
           },
-          "suggestedFix": {
-            "fixId": "watery",
-            "title": "Wodnista / płaska",
-            "reason": "Zbyt niskie stężenie naparu (TDS). Skrócenie proporcji wody do kawy i delikatne podbicie ekstrakcji zagęszczą body oraz teksturę.",
-            "summary": "Ratio: 1:20.8 → 1:20.2 · KG79: 2 kliki od COARSE → 3 kliki od COARSE",
-            "steps": [
-              "Ratio: 1:20.8 → 1:20.2",
-              "KG79: 2 kliki od COARSE → 3 kliki od COARSE"
-            ],
-            "ratio": 20.2,
-            "tempC": null,
-            "grindUm": 810,
-            "grinder": "3 kliki od COARSE",
-            "profile": null,
-            "createdAt": 1795984696349,
-            "forNextBrew": true
-          },
+          "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1795984696349
+          "updatedAt": 1795984722549
         }
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1795984696349
+      "updatedAt": 1795984722549
     }
   ],
   "sharedCoffees": [
@@ -1222,5 +1206,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795984696349
+  "updatedAt": 1795984722549
 }
