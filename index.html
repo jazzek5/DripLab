@@ -199,25 +199,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .trunc.has-more-l.has-more-r, .chips-scroll.has-more-l.has-more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 22px), transparent); }
 .ctx-pill .trunc { overflow: hidden; text-overflow: ellipsis; pointer-events: none; -webkit-mask-image: none !important; mask-image: none !important; }
 .ellip { display: block; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ctx-chev { font-size: 10px; color: var(--muted); flex-shrink: 0; transition: transform var(--t-med), color var(--t-fast); }
-.ctx-pill.open .ctx-chev { transform: rotate(180deg); color: var(--accent); }
-.ctx-backdrop {
-  position: fixed; inset: 0; top: var(--top-h); z-index: 38; background: var(--backdrop);
-  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
-  opacity: 0; pointer-events: none; transition: opacity var(--t-fast);
-}
-.ctx-backdrop.open { opacity: 1; pointer-events: auto; }
-.ctx-drawer {
-  position: fixed; top: calc(var(--top-h) + 6px); left: 50%; transform: translateX(-50%);
-  width: calc(100% - 20px); max-width: 500px; z-index: 39; background: var(--surface);
-  border: 1px solid var(--accent-bd); border-radius: 16px; padding: 11px 12px; box-shadow: var(--shadow);
-  max-height: 340px; opacity: 1; overflow: hidden;
-  transition: max-height var(--t-med), opacity var(--t-fast), padding var(--t-med), border-width var(--t-med), transform var(--t-med);
-}
-.ctx-drawer.is-collapsed {
-  max-height: 0 !important; opacity: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important;
-  border-top-width: 0 !important; border-bottom-width: 0 !important; transform: translate(-50%, -8px) scale(0.97); pointer-events: none;
-}
+.ctx-chev { font-size: 11px; color: var(--muted); flex-shrink: 0; transition: transform var(--t-fast), color var(--t-fast); }
+.ctx-pill:hover .ctx-chev { color: var(--accent); transform: translateX(1px); }
 
 /* Wspólny kontener aplikacji */
 .shell {
@@ -545,6 +528,14 @@ textarea.input { min-height: 0; resize: vertical; }
   mask-image: radial-gradient(circle at 62% 38%, #000 22%, transparent 76%);
 }
 [data-theme="cappuccino"] .today-v60-wm { opacity: 0.16; }
+.today-cal-btn {
+  display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+  padding: 2px 8px 2px 6px; margin-left: -6px; border-radius: 999px;
+  transition: background-color var(--t-fast), transform var(--t-fast);
+}
+.today-cal-btn:hover { background: var(--accent-bg); }
+.today-cal-btn:active { transform: scale(0.96); }
 .today-bean-chip {
   flex: 0 0 auto; max-width: 170px; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
   border: 1px solid var(--border); background: var(--bg); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -678,22 +669,19 @@ input[type="range"].rng::-moz-range-thumb {
 }
 .rec-logs-link:hover { color: var(--text); }
 .rec-logs-link:active { transform: scale(0.96); }
-.rec-ver-pill {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px; border-radius: 7px;
-  color: var(--muted); font-size: 11px; font-weight: 700;
-  transition: transform var(--t-fast), color var(--t-fast);
+.rec-card-link {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 8px;
+  background: var(--bg); border: 1px solid var(--border); color: var(--muted); font-size: 11px; font-weight: 700;
+  transition: transform var(--t-fast), color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast);
 }
-.rec-ver-pill:hover { color: var(--text); }
-.rec-ver-pill:active { transform: scale(0.95); }
-.rec-ver-pill .badge { padding: 0; border: 0; background: transparent; font-size: 11px; }
+.rec-card-link:hover { color: var(--accent); border-color: var(--accent-bd); background: var(--surface-2); }
+.rec-card-link:active { transform: scale(0.96); }
+.rec-card-link .badge { padding: 0; border: 0; background: transparent; font-size: 11px; }
 .rec-strat-box {
   padding: 7px 9px; border-radius: 9px;
   background: color-mix(in srgb, var(--bg) 72%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
   border-left: 2.5px solid var(--accent-bd);
-}
-.rec-ver-panel {
-  padding: 8px 10px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border);
 }
 .rec-fix-bar {
   position: relative; padding: 10px 11px 10px 14px; gap: 7px;
@@ -819,7 +807,8 @@ input[type="range"].rng::-moz-range-thumb {
   padding: 1.5px 6px; border-radius: 6px; background: var(--surface);
   border: 1px solid var(--border); color: var(--text); font-weight: 700;
 }
-.hist-trend-card { padding: 10px 12px; max-height: 220px; }
+.hist-trend-card { padding: 10px 12px; max-height: 680px; }
+.hist-trend-card.is-collapsed { margin-top: -10px !important; }
 .hist-trend-svg { width: 100%; height: auto; display: block; overflow: visible; }
 .hist-trend-leg { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 10.5px; color: var(--muted); }
 .hist-trend-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
@@ -830,6 +819,87 @@ input[type="range"].rng::-moz-range-thumb {
 .hist-chart-btn:hover { border-color: var(--accent-bd); color: var(--accent); }
 .hist-chart-btn:active { transform: scale(0.94); }
 .hist-chart-btn.active { border-color: var(--accent-bd); background: var(--accent-bg); color: var(--accent); }
+.chart-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
+.chart-tabs::-webkit-scrollbar { display: none; }
+.chart-tab {
+  padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted); white-space: nowrap; flex-shrink: 0;
+  transition: transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.chart-tab:hover { color: var(--text); border-color: var(--accent-bd); }
+.chart-tab:active { transform: scale(0.95); }
+.chart-tab.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 800; }
+.chart-subrow { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.chart-pill-grp { display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.chart-pill {
+  padding: 2.5px 7px; border-radius: 7px; font-size: 10px; font-weight: 700;
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted); white-space: nowrap;
+  transition: transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.chart-pill:hover { color: var(--text); border-color: var(--border-2); }
+.chart-pill:active { transform: scale(0.95); }
+.chart-pill.active { background: var(--surface-2); border-color: var(--accent-bd); color: var(--accent); font-weight: 800; }
+.chart-hit { cursor: pointer; outline: none; }
+.chart-inspector {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px;
+  display: flex; flex-direction: column; gap: 4px; animation: viewEnter var(--t-fast) both;
+}
+.chart-summary-grid { display: flex; flex-direction: column; gap: 8px; }
+.chart-summary-blk {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.chart-bar-row { display: flex; align-items: center; gap: 7px; font-size: 11px; }
+.chart-bar-lbl { min-width: 58px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chart-bar-track { flex: 1; height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.chart-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width var(--t-med); }
+.chart-bar-fill.ai { background: var(--ai); }
+.chart-bar-fill.dl { background: var(--dialed); }
+.chart-empty {
+  padding: 14px 10px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--border);
+  text-align: center; font-size: 11.5px; color: var(--muted);
+}
+@media (min-width: 520px) { #modalChart .modal-box { max-width: 560px; } #modalCalendar .modal-box { max-width: 540px; } }
+
+/* Kalendarz parzeń i kofeiny */
+.cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.cal-stat {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 6px 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; text-align: center;
+}
+.cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; width: 100%; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; width: 100%; }
+.cal-grid.slide-r { animation: slideFromRight var(--t-med) both; }
+.cal-grid.slide-l { animation: slideFromLeft var(--t-med) both; }
+.cal-day {
+  aspect-ratio: 1 / 0.94; min-height: 40px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative;
+  transition: transform var(--t-fast), border-color var(--t-fast), background-color var(--t-fast), box-shadow var(--t-fast);
+}
+.cal-day.heat-1 { background: color-mix(in srgb, var(--accent) 13%, var(--bg)); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); }
+.cal-day.heat-2 { background: color-mix(in srgb, var(--accent) 24%, var(--bg)); border-color: color-mix(in srgb, var(--accent) 46%, var(--border)); }
+.cal-day.heat-3 { background: color-mix(in srgb, var(--accent) 36%, var(--bg)); border-color: var(--accent-bd); }
+.cal-day.is-out { opacity: 0.34; }
+.cal-day.is-today { box-shadow: inset 0 0 0 1.5px var(--accent-bd); }
+.cal-day.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-bg); transform: scale(1.03); z-index: 1; }
+.cal-day:active { transform: scale(0.94); }
+.cal-day-num { font-size: 12px; font-weight: 700; line-height: 1; color: var(--text); }
+.cal-day.is-today .cal-day-num { color: var(--accent); font-weight: 800; }
+.cal-dots { display: flex; align-items: center; justify-content: center; gap: 2.5px; min-height: 5px; }
+.cal-dot { width: 4.5px; height: 4.5px; border-radius: 50%; flex-shrink: 0; }
+.cal-dot.acc { background: var(--accent); }
+.cal-dot.dl { background: var(--dialed); }
+.cal-dot.ai { background: var(--ai); }
+.cal-dot.warn { background: var(--danger); }
+.cal-day-panel {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 10px 11px;
+  display: flex; flex-direction: column; gap: 8px; animation: viewEnter var(--t-med) both;
+}
+.cal-brew-row {
+  padding: 7px 9px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 3px;
+}
 
 .brew-hero { position: relative; padding: 12px; flex-shrink: 0; display: grid; grid-template-columns: 154px minmax(0, 1fr); row-gap: 8px; column-gap: 12px; align-items: center; }
 .brew-sound-btn {
@@ -1109,11 +1179,12 @@ input[type="range"].rng::-moz-range-thumb {
   padding: 5px 9px; border-left: 2px solid var(--accent-bd); border-radius: 0 8px 8px 0;
   background: color-mix(in srgb, var(--surface-2) 55%, transparent); cursor: pointer;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  transition: transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast);
+  max-height: 52px; opacity: 1;
+  transition: max-height var(--t-med), opacity var(--t-fast), padding var(--t-med), margin var(--t-med), border-width var(--t-med), transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast);
 }
 .log-note-preview:hover { border-left-color: var(--accent); background: var(--surface-2); }
 .log-note-preview:active { transform: scale(0.985); }
-.log-note-preview.is-open { display: none; }
+.log-note-preview.is-open { max-height: 0; opacity: 0; padding-top: 0; padding-bottom: 0; margin-top: -6px; border-left-width: 0; pointer-events: none; }
 #addPanelJson:not(.hidden), #addPanelManual:not(.hidden) { animation: viewEnter var(--t-med) both; }
 .modal-bg {
   position: fixed; inset: 0; z-index: 60; background: var(--backdrop);
@@ -1146,13 +1217,86 @@ input[type="range"].rng::-moz-range-thumb {
   .modal-body { padding: 14px 18px 18px; }
 }
 
+/* Karta kawy (modal / bottom sheet) */
+.cc-head {
+  position: relative; overflow: hidden;
+  --roast-c1: #c27d44; --roast-c2: #8f5023; --roast-glow: rgba(194, 125, 68, 0.12);
+  background: radial-gradient(ellipse 68% 72% at 0% 0%, var(--roast-glow), transparent 72%), var(--surface);
+  padding-left: 17px;
+}
+.cc-head[data-roast="light"] { --roast-c1: #e5a95c; --roast-c2: #c97f36; --roast-glow: rgba(229, 169, 92, 0.14); }
+.cc-head[data-roast="medium"] { --roast-c1: #c67d43; --roast-c2: #8c4d21; --roast-glow: rgba(198, 125, 67, 0.11); }
+.cc-head[data-roast="dark"] { --roast-c1: #8c5238; --roast-c2: #4f2718; --roast-glow: rgba(140, 82, 56, 0.15); }
+.cc-head::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 4px;
+  background: linear-gradient(180deg, var(--roast-c1), var(--roast-c2));
+  z-index: 2;
+}
+.cc-head > :not(.today-v60-wm) { position: relative; z-index: 1; }
+.cc-head .cc-v60-wm {
+  right: -28px; top: -40px; width: 162px; height: 162px;
+  color: var(--roast-c1, var(--accent)); opacity: 0.16;
+}
+[data-theme="cappuccino"] .cc-head .cc-v60-wm { opacity: 0.19; }
+.cc-section { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.cc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.cc-field {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 7px 9px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.cc-field.wide { grid-column: 1 / -1; }
+.cc-win-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.cc-win-cell {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 7px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.cc-dialed-box {
+  padding: 8px 10px; border-radius: 11px;
+  background: var(--dialed-bg); border: 1px solid var(--dialed-bd); border-left: 3px solid var(--dialed);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.cc-tips { display: flex; flex-direction: column; gap: 5px; }
+.cc-tip-item {
+  display: flex; align-items: flex-start; gap: 7px; padding: 6px 9px; border-radius: 9px;
+  background: var(--bg); border: 1px solid var(--border); font-size: 11.5px; line-height: 1.38; color: var(--text);
+}
+.cc-tip-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-top: 5px; flex-shrink: 0; }
+#modalCoffeeCard .modal-body { padding-bottom: 12px; }
+.modal-foot {
+  flex-shrink: 0; background: var(--surface); border-top: 1px solid var(--border);
+  padding: 9px 14px 10px; box-shadow: 0 -8px 20px -14px rgba(0, 0, 0, 0.45);
+  display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 2;
+}
+@media (min-width: 520px) { .modal-foot { padding: 10px 18px 12px; } }
+.cc-foot-main { display: flex; align-items: center; gap: 6px; width: 100%; }
+.cc-foot-main .btn { min-height: 36px; padding: 7px 11px; }
+.cc-foot-util {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%;
+  padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+}
+.cc-util-btn {
+  flex: 1 1 0; min-width: 0; min-height: 29px; padding: 4px 5px; border-radius: 7px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap;
+  transition: transform var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+}
+.cc-util-btn:hover { background: var(--surface-2); color: var(--text); }
+.cc-util-btn:active { transform: scale(0.95); }
+.cc-util-btn.danger:hover, .cc-util-btn.danger:focus-visible { background: var(--danger-bg); color: var(--danger); }
+.log-coffee-btn {
+  display: inline-block; max-width: 100%; text-align: left; color: var(--text);
+  transition: color var(--t-fast);
+}
+.log-coffee-btn:hover { color: var(--accent); }
+.log-coffee-btn:active { opacity: 0.78; }
+
 .theme-tile {
   padding: 9px 6px; border-radius: 12px; background: var(--bg); color: var(--text); border: 2px solid var(--border);
   display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center;
   transition: transform var(--t-fast), border-color var(--t-fast), background-color var(--t-fast);
 }
 .theme-tile:active { transform: scale(0.96); }
-.ctx-pill.open, .coffee-card.active, .theme-tile.active { border-color: var(--accent); background: var(--surface-2); }
+.coffee-card.active, .theme-tile.active { border-color: var(--accent); background: var(--surface-2); }
 .sw { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.35); display: inline-block; }
 
 .toast {
@@ -1175,6 +1319,20 @@ input[type="range"].rng::-moz-range-thumb {
 @keyframes sheetEnter { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes sheetExit { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(36px); } }
 @keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes chartLineDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes chartAreaFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes chartDotPop { from { transform: scale(0.35); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes chartBarRise { from { transform: scaleY(0); opacity: 0.2; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes chartHBarGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.chart-stage.is-anim { animation: viewEnter var(--t-med) both; }
+.chart-stage.is-anim .chart-line-solid { stroke-dasharray: 1; stroke-dashoffset: 1; animation: chartLineDraw 0.46s var(--ease-out) both; }
+.chart-stage.is-anim .chart-line-dashed, .chart-stage.is-anim .chart-area-poly { animation: chartAreaFade 0.42s var(--ease-out) 0.06s both; }
+.chart-stage.is-anim .chart-dot { transform-box: fill-box; transform-origin: center; animation: chartDotPop 0.34s var(--ease-spring) calc(0.06s + var(--i, 0) * 16ms) both; }
+.chart-stage.is-anim .chart-bar-rect { transform-box: fill-box; transform-origin: center bottom; animation: chartBarRise 0.4s var(--ease-spring) calc(var(--i, 0) * 14ms) both; }
+.chart-stage.is-anim .chart-bar-fill { transform-origin: left center; animation: chartHBarGrow 0.42s var(--ease-out) calc(var(--i, 0) * 32ms) both; }
+.chart-sel-ring { transform-box: fill-box; transform-origin: center; animation: chartDotPop 0.24s var(--ease-spring) both; }
+.hist-trend-chev { display: inline-block; transition: transform var(--t-med); }
+.hist-trend-card.is-collapsed .hist-trend-chev { transform: rotate(180deg); }
 @keyframes fabDockIn { from { opacity: 0; transform: translateY(10px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes dockSlideUp { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes dialedCardPulse { 0%, 100% { transform: scale(1); } 45% { transform: scale(0.988); } }
@@ -1222,7 +1380,17 @@ input[type="range"].rng::-moz-range-thumb {
 }
 .fold-h.is-collapsed { max-width: 0 !important; opacity: 0 !important; margin-left: 0 !important; margin-right: 0 !important; transform: translateX(6px) scale(0.95); pointer-events: none; }
 
-#recVerBody { max-height: 360px; margin-top: 2px; }
+#recFixCallout { max-height: 220px; }
+#recFixCallout.is-collapsed { margin-top: -10px !important; }
+#recCaffAlert { max-height: 120px; }
+#recCaffAlert.is-collapsed { margin-top: -6px !important; }
+.caff-extra-drawer { max-height: 360px; }
+.caff-extra-drawer.is-collapsed { margin-top: -8px !important; }
+#kg79CalibRow, #caffLimitRow, #caffBedtimeRow { max-height: 110px; }
+#kg79CalibRow.is-collapsed, #caffLimitRow.is-collapsed, #caffBedtimeRow.is-collapsed { margin-top: -6px !important; }
+#manErr { max-height: 120px; }
+#manDupBox { max-height: 220px; }
+#manErr.is-collapsed, #manDupBox.is-collapsed { margin-top: -6px !important; }
 #kg79WarnBox { max-height: 220px; }
 #kg79PourWarn { max-height: 120px; }
 #quickFixProposal { max-height: 340px; }
@@ -1234,6 +1402,7 @@ input[type="range"].rng::-moz-range-thumb {
 #brewActualsBox { max-height: 110px; }
 #diagManualOpenBar { max-height: 92px; }
 #diagSaveCard { max-height: 760px; }
+#diagManualOpenBar.is-collapsed, #diagSaveCard.is-collapsed { margin-top: -10px !important; }
 #diagMilkMlWrap, #mLogMilkMlWrap { max-width: 96px; }
 #mLogFixSection { max-height: 260px; }
 
@@ -1242,8 +1411,8 @@ input[type="range"].rng::-moz-range-thumb {
 .journal-fab-dock:not(.hidden) > .journal-fab-add:not(.hidden),
 .recipe-fab-menu:not(.is-collapsed) .recipe-fab,
 .brew-fab-dock:not(.hidden) .brew-fab-clear,
-[data-act="del-yes"], [data-act="del-no"],
 [data-log-act="del-yes"], [data-log-act="del-no"],
+[data-cc-act="del-yes"], [data-cc-act="del-no"],
 #btnKg79BoostTemp:not(.hidden), #btnDiagCoarsenKg79:not(.hidden) { animation: popIn var(--dur-med) var(--ease-spring) both; }
 .journal-fab-menu:not(.is-collapsed) .journal-fab-item:nth-child(2) { animation-delay: 0.02s; }
 .recipe-fab-menu:not(.is-collapsed) .recipe-fab:nth-child(4) { animation-delay: 0.01s; }
@@ -1427,6 +1596,9 @@ input[type="range"].rng::-moz-range-thumb {
     <symbol id="icoSkipPrev" viewBox="0 0 24 24" stroke-width="2.1"><polygon points="19 5.5 9.5 12 19 18.5 19 5.5" fill="currentColor"/><line x1="5.5" y1="5.5" x2="5.5" y2="18.5"/></symbol>
     <symbol id="icoReset" viewBox="0 0 24 24" stroke-width="2.1"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></symbol>
     <symbol id="icoChart" viewBox="0 0 24 24" stroke-width="2.1"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+    <symbol id="icoExpand" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></symbol>
+    <symbol id="icoCalendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="icoEye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="appLogoArt" viewBox="0 0 512 512"><rect width="512" height="512" fill="#18120e"/></symbol>
   </defs>
 </svg>
@@ -1447,7 +1619,7 @@ input[type="range"].rng::-moz-range-thumb {
       <svg width="36" height="36" viewBox="0 0 512 512" aria-hidden="true"><use href="#appLogoArt"/></svg>
     </button>
 
-    <button id="btnCtxPill" type="button" class="ctx-pill" aria-expanded="false" aria-controls="ctxDrawer">
+    <button id="btnCtxPill" type="button" class="ctx-pill" title="Otwórz Kartę aktywnej kawy">
       <div class="ctx-left">
         <div class="ctx-title-row">
           <span id="ctxDialedIcon" class="hidden f0 c-dl" title="Aktywny wzorzec"><i data-ico="icoTarget" data-s="13"></i></span>
@@ -1455,7 +1627,7 @@ input[type="range"].rng::-moz-range-thumb {
         </div>
         <span id="ctxStats" class="sub-xs mono trunc ctx-stats-line hidden"></span>
       </div>
-      <span id="ctxChev" class="ctx-chev hidden" aria-hidden="true">▾</span>
+      <span id="ctxChev" class="ctx-chev hidden" aria-hidden="true">›</span>
     </button>
 
     <button id="btnCycleTheme" type="button" class="btn-icon" title="Zmień motyw (Espresso / Cappuccino / Cold Brew)" aria-label="Zmień motyw">
@@ -1467,28 +1639,6 @@ input[type="range"].rng::-moz-range-thumb {
       <span id="cloudDot" class="dot busy sync-corner-dot" aria-hidden="true"></span>
     </button>
   </header>
-
-  <!-- Rozwijana karta aktywnej kawy -->
-  <div id="ctxBackdrop" class="ctx-backdrop" aria-hidden="true"></div>
-  <section id="ctxDrawer" class="ctx-drawer col-xs is-collapsed" aria-hidden="true" aria-label="Szczegóły aktywnej kawy">
-    <div class="min0">
-      <h2 id="ctxDrawerName" class="fs15 fw8 lh12"></h2>
-      <p id="ctxDrawerOrigin" class="sub-xs ellip mt1"></p>
-      <p id="ctxDrawerDialed" class="sub-xs c-dl fw7 mt2 hidden"><i data-ico="icoTarget" data-s="11"></i> Aktywny wzorzec</p>
-      <div class="wrap gap5 mt4">
-        <span id="ctxDrawerRoast" class="badge badge-acc"></span>
-        <span id="ctxDrawerFresh" class="badge badge-ai hidden"></span>
-        <span id="ctxDrawerSca" class="badge badge-muted mono hidden"></span>
-      </div>
-    </div>
-    <div id="ctxDrawerNotes" class="rec-notes-row"></div>
-    <div id="ctxDrawerParams" class="row-item sub-xs mono lh14" style="display:block;padding:7px 9px"></div>
-    <div class="g3 gap6 mt2">
-      <button id="btnCtxGoShelf" type="button" class="btn btn-sec btn-sm">Zmień kawę</button>
-      <button id="btnCtxGoRecipe" type="button" class="btn btn-sec btn-sm">Receptura</button>
-      <button id="btnCtxCopyRecipe" type="button" class="btn btn-ghost btn-sm"><i data-ico="icoCopy" data-s="13"></i> Przepis</button>
-    </div>
-  </section>
 
   <!-- Nieruchomy pasek Półki -->
   <div id="shelfTopDock" class="col gap8">
@@ -1581,9 +1731,6 @@ input[type="range"].rng::-moz-range-thumb {
               <button id="btnRecipeSetActive" type="button" class="btn btn-primary btn-sm hidden">☆ Aktywuj</button>
               <button id="btnRecipeFav" type="button" class="btn-icon btn-icon-sm fav-btn" title="Ulubiona kawa" aria-label="Oznacz jako ulubioną" aria-pressed="false">☆</button>
               <button id="btnRecipeShuffleActive" type="button" class="btn-icon btn-icon-sm hidden" title="Przełącz z aktywną kawą" aria-label="Przełącz z aktywną kawą">⇄</button>
-              <button id="btnRecipeEditCoffee" type="button" class="btn-icon btn-icon-sm" title="Edytuj profil kawy" aria-label="Edytuj profil kawy">
-                <i data-ico="icoEdit" data-s="14"></i>
-              </button>
             </div>
           </div>
 
@@ -1596,12 +1743,12 @@ input[type="range"].rng::-moz-range-thumb {
           <!-- Wyróżnione nuty sensoryczne -->
           <div id="recNotes" class="rec-notes-row"></div>
 
-          <!-- Czysty pasek meta (Wariant B): historia parzeń bez ramki + dyskretna weryfikacja AI -->
+          <!-- Czysty pasek meta: historia parzeń + przycisk pełnej Karty kawy -->
           <div class="rec-meta-bar">
             <button id="btnRecLogs" type="button" class="rec-logs-link mono hidden" title="Pokaż historię parzeń tej kawy"></button>
-            <button id="btnToggleVer" type="button" class="rec-ver-pill" aria-expanded="false" aria-controls="recVerBody" title="Szczegóły weryfikacji i źródła profilu">
+            <button id="btnRecipeOpenCard" type="button" class="rec-card-link" title="Otwórz pełną Kartę kawy">
               <span id="recVerBadge" class="badge badge-ai"><i data-ico="icoGlobe" data-s="11"></i> Sieć</span>
-              <span id="verChev" aria-hidden="true">▾</span>
+              <span>Karta kawy ›</span>
             </button>
           </div>
 
@@ -1612,15 +1759,6 @@ input[type="range"].rng::-moz-range-thumb {
               <span id="recBagBrews" class="mono sub-xs fw7"></span>
             </div>
             <div class="bag-bar-track"><div id="recBagFill" class="bag-bar-fill" style="width:100%"></div></div>
-          </div>
-
-          <!-- Rozwijany panel weryfikacji, daty palenia i źródeł -->
-          <div id="recVerBody" class="col-xs fold-box is-collapsed" aria-hidden="true">
-            <div class="rec-ver-panel col-xs gap5">
-              <div id="recVerRoastDate" class="sub-xs mono hidden"></div>
-              <p id="recVerNote" class="sub-xs lh14"></p>
-              <div id="recSources" class="col-xs hidden"></div>
-            </div>
           </div>
 
           <!-- Estetyczny blok strategii parzenia V60 -->
@@ -1634,7 +1772,7 @@ input[type="range"].rng::-moz-range-thumb {
         </div>
 
         <!-- Wyraźny bezpastylkowy blok aktywnej/oczekującej korekty smaku (Wariant B) -->
-        <div id="recFixCallout" class="card rec-fix-bar col-xs hidden" aria-live="polite">
+        <div id="recFixCallout" class="card rec-fix-bar col-xs fold-box is-collapsed" aria-hidden="true" aria-live="polite">
           <div class="row ai-s gap8">
             <div class="col-xs gap2 min0 f1">
               <div class="wrap gap6 ai-c">
@@ -2169,6 +2307,55 @@ input[type="range"].rng::-moz-range-thumb {
   </nav>
 </div>
 
+<!-- MODAL 0: KARTA KAWY (PEŁNY PODGLĄD ZIARNA) -->
+<div id="modalCoffeeCard" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="ccName">
+  <div class="modal-box">
+    <div id="ccHead" class="card-head modal-head cc-head" data-roast="medium">
+      <div class="min0 f1">
+        <div id="ccKicker" class="rec-kicker"></div>
+        <h2 id="ccName" class="fs17 fw8 lh12 mt1"></h2>
+      </div>
+      <div class="wrap gap5 f0 ai-c">
+        <button id="btnCcFav" type="button" class="btn-icon btn-icon-sm fav-btn" title="Ulubiona kawa" aria-label="Oznacz jako ulubioną" aria-pressed="false">☆</button>
+        <button type="button" data-close-modal="modalCoffeeCard" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
+      </div>
+    </div>
+    <div id="ccBody" class="modal-body"></div>
+    <div id="ccFoot" class="modal-foot"></div>
+  </div>
+</div>
+
+<!-- MODAL 0B: POWIĘKSZONY WYKRES HISTORII -->
+<div id="modalChart" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="mChartT">
+  <div class="modal-box">
+    <div class="card-head modal-head">
+      <div class="min0 f1">
+        <h2 id="mChartT" class="fs16 fw8 trunc">Analiza parzeń V60</h2>
+        <p id="mChartSub" class="sub-xs trunc">Interaktywny wykres i statystyki Historii</p>
+      </div>
+      <button type="button" data-close-modal="modalChart" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
+    </div>
+    <div id="chartModalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- MODAL 0C: KALENDARZ PARZEŃ I KOFEINY -->
+<div id="modalCalendar" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="mCalT">
+  <div class="modal-box">
+    <div class="card-head modal-head">
+      <div class="min0 f1">
+        <h2 id="mCalT" class="fs16 fw8 trunc">Kalendarz parzeń</h2>
+        <p id="mCalSub" class="sub-xs trunc">Przegląd dni, kofeiny i dat palenia</p>
+      </div>
+      <div class="wrap gap5 f0 ai-c">
+        <button id="btnCalToday" type="button" class="btn btn-ghost btn-sm" style="padding:4px 9px;font-size:11px">Dziś</button>
+        <button type="button" data-close-modal="modalCalendar" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
+      </div>
+    </div>
+    <div id="calBody" class="modal-body"></div>
+  </div>
+</div>
+
 <!-- MODAL 1: + DODAJ / AKTUALIZUJ KAWĘ -->
 <div id="modalAdd" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="mAddT">
   <div class="modal-box">
@@ -2208,10 +2395,7 @@ input[type="range"].rng::-moz-range-thumb {
       </div>
 
       <div id="addPanelJson" class="col-xs">
-        <div class="row gap6">
-          <label for="jsonPasteInput" class="lbl">Kod profilu JSON *</label>
-          <button id="btnCopyEditRecipe" type="button" class="btn btn-ghost btn-sm hidden" title="Kopiuj przepis V60 dla tej kawy"><i data-ico="icoCopy" data-s="12"></i> Przepis</button>
-        </div>
+        <label for="jsonPasteInput" class="lbl">Kod profilu JSON *</label>
         <div class="g3 gap6">
           <button id="btnCopyJsonTemplate" type="button" class="btn btn-ghost btn-sm" title="Kopiuj prompt i szablon JSON dla AI"><i data-ico="icoSparkle" data-s="12"></i> Szablon AI</button>
           <button id="btnPasteClipboard" type="button" class="btn btn-sec btn-sm"><i data-ico="icoCopy" data-s="12"></i> Wklej</button>
@@ -2260,8 +2444,8 @@ input[type="range"].rng::-moz-range-thumb {
 
       <div id="addPanelManual" class="col-xs hidden">
         <div id="manualFieldsHost" class="col-xs"></div>
-        <div id="manErr" class="val-box err hidden"></div>
-        <div id="manDupBox" class="val-box warn hidden gap6">
+        <div id="manErr" class="val-box err fold-box is-collapsed" aria-hidden="true"></div>
+        <div id="manDupBox" class="val-box warn fold-box is-collapsed gap6" aria-hidden="true">
           <strong class="fs13 c-warn"><i data-ico="icoCup" data-s="14"></i> Ta kawa jest już na Twojej półce</strong>
           <p id="manDupMsg" class="sub-xs c-txt lh14"></p>
           <button id="btnManGoExisting" type="button" class="btn btn-sec btn-sm w100 b-warn">Pokaż tę kawę na Półce →</button>
@@ -2389,7 +2573,7 @@ input[type="range"].rng::-moz-range-thumb {
           <div><strong class="fs13 db">Młynek De'Longhi KG79</strong><span class="sub-xs">Pokazuj przelicznik klików od MAX COARSE i podpowiedzi pod pył</span></div>
           <input id="tglKg79" type="checkbox" checked class="chk-box" />
         </label>
-        <div id="kg79CalibRow" class="row-item">
+        <div id="kg79CalibRow" class="row-item fold-box">
           <div class="min0 f1">
             <strong class="fs13 db">Kalibracja mojego KG79</strong>
             <span class="sub-xs">Przesuń punkt bazowy, jeśli Twój egzemplarz miele drobniej (−) lub grubiej (+)</span>
@@ -2410,7 +2594,7 @@ input[type="range"].rng::-moz-range-thumb {
           <div><strong class="fs13 db">Śledzenie dawki kofeiny</strong><span class="sub-xs">Podgląd mg w Recepturze, Dzienniku i prognoza przed snem</span></div>
           <input id="tglCaffeineEnabled" type="checkbox" checked class="chk-box" />
         </label>
-        <div id="caffLimitRow" class="row-item">
+        <div id="caffLimitRow" class="row-item fold-box">
           <div class="min0 f1">
             <strong class="fs13 db">Dzienny limit kofeiny</strong>
             <span class="sub-xs">Norma EFSA to 400 mg (ustaw 0, aby wyłączyć limit)</span>
@@ -2421,7 +2605,7 @@ input[type="range"].rng::-moz-range-thumb {
             <button id="btnCaffLimitPlus" type="button" class="btn-icon btn-icon-sm" aria-label="Zwiększ limit kofeiny">+</button>
           </div>
         </div>
-        <label id="caffBedtimeRow" class="row-item">
+        <label id="caffBedtimeRow" class="row-item fold-box">
           <div class="min0 f1">
             <strong class="fs13 db">Godzina snu</strong>
             <span class="sub-xs">Do wyliczenia pozostałej aktywnej kofeiny (półokres 5 h)</span>
@@ -2593,6 +2777,8 @@ input[type="range"].rng::-moz-range-thumb {
   const svgIco = (id, sz = 12, cls = '') => `<svg class="icon-svg${cls ? ` ${cls}` : ''}" width="${sz}" height="${sz}" aria-hidden="true"><use href="#${id}"/></svg>`;
   const ICONS = {
     edit: svgIco('icoEdit', 14),
+    eye: svgIco('icoEye', 14),
+    eyeSm: svgIco('icoEye', 12),
     trash: svgIco('icoTrash', 15),
     archive: svgIco('icoArchive', 14),
     archiveSm: svgIco('icoArchive', 12),
@@ -2622,6 +2808,9 @@ input[type="range"].rng::-moz-range-thumb {
     checkLg: svgIco('icoCheck', 20),
     resetSm: svgIco('icoReset', 13),
     chart: svgIco('icoChart', 12),
+    expand: svgIco('icoExpand', 12),
+    calendar: svgIco('icoCalendar', 13),
+    calendarSm: svgIco('icoCalendar', 11),
     bolt: svgIco('icoBolt', 11),
   };
 
@@ -2773,9 +2962,14 @@ input[type="range"].rng::-moz-range-thumb {
     },
     search: '', filter: 'all', roasterFilter: 'all', sort: 'fav', shelfToolbarMin: false, histToolbarMin: false,
     histSearch: '', histRoasterFilter: 'all', histSort: 'newest',
-    stratOpen: false, verOpen: false, chkTipsOpen: false, presetMenuOpen: false, journalMenuOpen: false, ctxOpen: false, histTrendOpen: null, caffExtraOpen: false,
+    stratOpen: false, chkTipsOpen: false, presetMenuOpen: false, journalMenuOpen: false, histTrendOpen: null, caffExtraOpen: false,
+    histChartMode: 'extract', histChartMetric: 'grind', histChartRange: 12, histChartCaffDays: 14,
+    histChartSelectedLogId: null, histChartSelectedDay: null, histChartModalOpen: false,
+    calOpen: false, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(),
+    calSelectedKey: null, calAnimDir: 0, modalLogPresetDateKey: null, returnToCalendarKey: null,
     chk: {}, stars: 0, saveAsDialed: false, diagSharePct: 100, modalLogStars: 0, modalLogDialed: false, modalLogFixResult: 'none', modalLogSharePct: 100,
-    pendingFixId: null, delCoffeeId: null, delLogId: null, diagSaveOpen: false,
+    pendingFixId: null, delLogId: null, diagSaveOpen: false,
+    coffeeCardId: null, coffeeCardContext: null, coffeeCardDelAsk: false, returnToCoffeeCardId: null, returnToCoffeeCardContext: null,
     swRun: false, swAccMs: 0, swStart: null, swInt: null, swChimedIdx: -1, swTickKey: null,
     swManualIdx: 0, swManualStageStartSec: 0, swManualRemindedIdx: -1, swManualSplits: [], swPreviewIdx: 0,
     swManualFinish: false, swFinishGreeting: '', swExtractionSec: null,
@@ -4094,7 +4288,6 @@ input[type="range"].rng::-moz-range-thumb {
     return Boolean(document.querySelector('.modal-bg:not(.hidden)'));
   }
   function openModal(id) {
-    setCtxDrawer(false);
     const el = $(id);
     if (!el) return;
     if (!hasOpenModal()) lastFocusedEl = document.activeElement;
@@ -4117,9 +4310,49 @@ input[type="range"].rng::-moz-range-thumb {
       if (box) { box.style.transform = ''; box.style.opacity = ''; box.style.transition = ''; }
       show(el, false);
       modalCloseTimers.delete(id);
-      if (id === 'modalAdd') state.editingCoffeeId = null;
-      if (id === 'modalAddLog') state.editingLogId = null;
+      if (id === 'modalAdd') {
+        state.editingCoffeeId = null;
+        const retId = state.returnToCoffeeCardId;
+        const retCtx = state.returnToCoffeeCardContext || 'shelf';
+        state.returnToCoffeeCardId = null;
+        state.returnToCoffeeCardContext = null;
+        if (retId && state.coffees.some((x) => x.id === retId)) {
+          if (!hasOpenModal()) {
+            document.body.style.overflow = '';
+            lastFocusedEl = null;
+          }
+          openCoffeeCard(retId, retCtx);
+          return;
+        }
+      }
+      if (id === 'modalAddLog') {
+        state.editingLogId = null;
+        state.modalLogPresetDateKey = null;
+        const retCal = state.returnToCalendarKey;
+        state.returnToCalendarKey = null;
+        if (retCal) {
+          if (!hasOpenModal()) {
+            document.body.style.overflow = '';
+            lastFocusedEl = null;
+          }
+          openCalendarModal(retCal);
+          return;
+        }
+      }
       if (id === 'modalPendingBrew') pendingBrewProceedAction = null;
+      if (id === 'modalChart') {
+        state.histChartModalOpen = false;
+        refreshHistoryChartOnly(false);
+      }
+      if (id === 'modalCalendar') {
+        state.calOpen = false;
+        state.calAnimDir = 0;
+      }
+      if (id === 'modalCoffeeCard') {
+        state.coffeeCardId = null;
+        state.coffeeCardContext = null;
+        state.coffeeCardDelAsk = false;
+      }
       if (!hasOpenModal()) {
         document.body.style.overflow = '';
         if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus({ preventScroll: true });
@@ -5144,33 +5377,10 @@ input[type="range"].rng::-moz-range-thumb {
     } catch (e) { return src.title || 'Źródło'; }
   }
 
-  function renderCtxDrawer(c) {
-    if (!c) return;
-    const p = c.params, rm = ROAST_META[c.roastLevel] || ROAST_META.medium, w = getWater(c), milkOn = hasMilk(p);
-    const fresh = getFreshnessInfo(c.roastDate);
-    $('ctxDrawerRoast').className = `badge ${rm.badge}`;
-    $('ctxDrawerRoast').textContent = c.roastLabel || rm.label;
-    show('ctxDrawerFresh', Boolean(fresh));
-    if (fresh) { $('ctxDrawerFresh').className = `badge ${fresh.cls} mono`; $('ctxDrawerFresh').innerHTML = fresh.html; }
-    show('ctxDrawerDialed', Boolean(c.dialedIn));
-    show('ctxDrawerSca', c.scaScore !== null);
-    if (c.scaScore !== null) $('ctxDrawerSca').textContent = `SCA ${c.scaScore}`;
-    $('ctxDrawerName').textContent = c.name;
-    $('ctxDrawerOrigin').textContent = [c.roaster, c.origin, c.process, c.variety, c.altitude].filter(Boolean).join(' · ');
-    $('ctxDrawerNotes').innerHTML = c.tastingNotes.length
-      ? c.tastingNotes.map((n) => `<span class="note-tag">${esc(n)}</span>`).join('')
-      : '<span class="sub-xs">Brak zapisanych nut smakowych</span>';
-    const effGrinder = getEffectiveGrinderDisplay(c);
-    const caffTxt = state.settings.caffeineEnabled ? ` · ${ICONS.bolt} ~${estimateBrewCaffeine(c, p.dose, 100).mg} mg` : '';
-    $('ctxDrawerParams').innerHTML =
-      `${fmtDose(p.dose)} g / ${w} ml (1:${p.ratio.toFixed(1)}) · ${p.tempC}°C · ${p.grindUm} µm${effGrinder ? ` (${esc(effGrinder)})` : ''} · ${esc(getProfileName(p.profile))}${milkOn ? ` · +${p.milkMl} ml ${ICONS.milk}` : ''}${caffTxt}`;
-  }
-
   function renderHeader() {
     syncPendingBrewBadges();
     const c = getActive();
     if (!c) {
-      setCtxDrawer(false);
       show('ctxDialedIcon', false); show('ctxChev', false); show('ctxStats', false);
       $('ctxName').textContent = 'Dodaj pierwszą kawę →';
       return;
@@ -5180,7 +5390,6 @@ input[type="range"].rng::-moz-range-thumb {
     show('ctxChev', true); show('ctxStats', true);
     $('ctxName').textContent = c.name;
     $('ctxStats').innerHTML = `${fmtDose(p.dose)}g/${w}ml · ${p.tempC}°C · 1:${p.ratio.toFixed(1)}${milkOn ? ` · +${p.milkMl}ml ${ICONS.milk}` : ''}`;
-    if (state.ctxOpen) renderCtxDrawer(c);
   }
 
   function getFilteredShelf() {
@@ -5247,7 +5456,7 @@ input[type="range"].rng::-moz-range-thumb {
     }
 
     $('shelfList').innerHTML = list.map((c) => {
-      const active = c.id === state.activeCoffeeId, delAsk = state.delCoffeeId === c.id;
+      const active = c.id === state.activeCoffeeId;
       const p = c.params, dl = c.dialedIn, rm = ROAST_META[c.roastLevel] || ROAST_META.medium;
       const fresh = getFreshnessInfo(c.roastDate);
       const st = logStats.get(c.id);
@@ -5295,9 +5504,7 @@ input[type="range"].rng::-moz-range-thumb {
             ? `<button type="button" data-act="archive" class="btn btn-sec btn-sm f1" style="min-width:96px;padding:5px 9px" title="Przywróć paczkę do aktywnych">${ICONS.resetSm} Przywróć</button>`
             : '<button type="button" data-act="brew" class="btn btn-primary btn-sm f1" style="min-width:68px;padding:5px 9px">Parz →</button>'}
           <button type="button" data-act="recipe" class="btn btn-ghost btn-sm f1" style="min-width:74px;padding:5px 9px">Receptura</button>
-          ${c.isArchived ? '' : `<button type="button" data-act="archive" class="btn btn-ghost log-circle-btn btn-circle-xs" title="Oznacz paczkę jako skończoną" aria-label="Oznacz paczkę jako skończoną" aria-pressed="false">${ICONS.archive}</button>`}
-          <button type="button" data-act="edit" class="btn btn-ghost log-circle-btn btn-circle-xs" title="Edytuj / aktualizuj profil" aria-label="Edytuj profil kawy">${ICONS.edit}</button>
-          <span class="wrap gap4" data-del-slot>${renderDelSlot('data-act', delAsk, 'Usuń kawę')}</span>
+          <button type="button" data-act="card" class="btn btn-ghost log-circle-btn btn-circle-xs" title="Otwórz Kartę kawy" aria-label="Otwórz Kartę kawy">${ICONS.eye}</button>
         </div>
       </article>`;
     }).join('');
@@ -5403,6 +5610,26 @@ input[type="range"].rng::-moz-range-thumb {
     $('recBagFill').style.width = `${bag.pctLeft}%`;
   }
 
+  function syncRecipeStrategyFold(c = getRecipeCoffee()) {
+    const stratEl = $('recStrategy');
+    if (!stratEl) return;
+    if (c) stratEl.textContent = c.strategySummary;
+    const fs = parseFloat(getComputedStyle(stratEl).fontSize) || 12;
+    const clampPx = Math.round(fs * 2.85);
+    const fullH = stratEl.scrollHeight;
+    const needsClamp = fullH === 0 ? true : fullH > clampPx + 3;
+    stratEl.classList.toggle('no-clamp', !needsClamp);
+    stratEl.classList.toggle('is-open', needsClamp && state.stratOpen);
+    stratEl.style.maxHeight = !needsClamp ? '' : (state.stratOpen ? `${fullH}px` : '');
+    show('stratChev', needsClamp);
+    const toggleBtn = $('btnToggleStrat');
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', String(needsClamp && state.stratOpen));
+      toggleBtn.style.pointerEvents = needsClamp ? '' : 'none';
+    }
+    if ($('stratChev')) $('stratChev').textContent = state.stratOpen ? 'Zwiń ▴' : 'Rozwiń ▾';
+  }
+
   // Rozdzielony renderer Receptury: meta karty kawy (rzadko) vs suwaki/filiżanka/pokrętło (często)
   let lastRecMetaSig = '';
   function renderRecipeMeta(c, force = false) {
@@ -5411,7 +5638,7 @@ input[type="range"].rng::-moz-range-thumb {
     const cLogs = state.logs.filter((l) => l.coffeeId === c.id);
     const rated = cLogs.filter((l) => l.rating > 0);
     const avgRating = rated.length ? (rated.reduce((a, b) => a + b.rating, 0) / rated.length).toFixed(1) : '';
-    const metaSig = `${c.id}|${c.name}|${c.roaster}|${c.origin}|${c.process}|${c.variety}|${c.altitude}|${c.scaScore}|${c.roastDate}|${c.roastLevel}|${c.roastLabel}|${c.isFavorite}|${c.isArchived}|${c.bagGrams}|${c.remainingGrams}|${cLogs.length}|${avgRating}|${isDiff}|${state.recipeShuffleReturnId}|${Boolean(c.dialedIn)}|${Boolean(c.suggestedFix)}|${state.stratOpen}|${state.verOpen}|${c.tastingNotes.join(',')}|${c.sources.length}`;
+    const metaSig = `${c.id}|${c.name}|${c.roaster}|${c.origin}|${c.process}|${c.variety}|${c.altitude}|${c.scaScore}|${c.roastDate}|${c.roastLevel}|${c.roastLabel}|${c.isFavorite}|${c.isArchived}|${c.bagGrams}|${c.remainingGrams}|${cLogs.length}|${avgRating}|${isDiff}|${state.recipeShuffleReturnId}|${Boolean(c.dialedIn)}|${Boolean(c.suggestedFix)}|${state.stratOpen}|${c.verificationStatus}|${c.tastingNotes.join(',')}|${c.sources.length}`;
     if (!force && lastRecMetaSig === metaSig) return;
     lastRecMetaSig = metaSig;
 
@@ -5481,41 +5708,10 @@ input[type="range"].rng::-moz-range-thumb {
     if (cLogs.length > 0) logsBtn.innerHTML = `${ICONS.cup} <span>${cLogs.length} ${plPlural(cLogs.length, 'parzenie', 'parzenia', 'parzeń')}${avgRating ? ` · ★ ${avgRating}` : ''}</span> <span aria-hidden="true" style="opacity:.55">→</span>`;
 
     renderRecipeBagStock(c);
-
-    const stratEl = $('recStrategy');
-    stratEl.textContent = c.strategySummary;
-    const fs = parseFloat(getComputedStyle(stratEl).fontSize) || 12;
-    const clampPx = Math.round(fs * 2.85);
-    const fullH = stratEl.scrollHeight;
-    const needsClamp = fullH === 0 ? true : fullH > clampPx + 3;
-    stratEl.classList.toggle('no-clamp', !needsClamp);
-    stratEl.classList.toggle('is-open', needsClamp && state.stratOpen);
-    stratEl.style.maxHeight = !needsClamp ? '' : (state.stratOpen ? `${fullH}px` : '');
-    show('stratChev', needsClamp);
-    const toggleBtn = $('btnToggleStrat');
-    if (toggleBtn) {
-      toggleBtn.setAttribute('aria-expanded', String(needsClamp && state.stratOpen));
-      toggleBtn.style.pointerEvents = needsClamp ? '' : 'none';
-    }
-    $('stratChev').textContent = state.stratOpen ? 'Zwiń ▴' : 'Rozwiń ▾';
+    syncRecipeStrategyFold(c);
 
     $('recVerBadge').className = `badge ${vb.cls}`;
     $('recVerBadge').innerHTML = vb.html;
-    setFoldOpen('recVerBody', state.verOpen);
-    $('btnToggleVer')?.setAttribute('aria-expanded', String(state.verOpen));
-    $('verChev').textContent = state.verOpen ? '▴' : '▾';
-    const roastDateEl = $('recVerRoastDate');
-    show(roastDateEl, Boolean(c.roastDate));
-    if (c.roastDate) roastDateEl.textContent = `Data palenia: ${c.roastDate}`;
-    $('recVerNote').textContent = c.verificationNote || 'Brak dodatkowych uwag weryfikacyjnych dla tego profilu.';
-
-    const srcHost = $('recSources');
-    if (c.sources.length) {
-      srcHost.innerHTML = c.sources.map((s) =>
-        `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="row-item src-link"><span class="trunc">${esc(formatSourceLabel(s))}</span><span aria-hidden="true">↗</span></a>`
-      ).join('');
-      srcHost.classList.remove('hidden');
-    } else { srcHost.innerHTML = ''; srcHost.classList.add('hidden'); }
   }
 
   let prevCupSig = null, lastCupRippleAt = 0;
@@ -5657,7 +5853,7 @@ input[type="range"].rng::-moz-range-thumb {
     if (presetDot) presetDot.className = `fab-status-dot${isFixSelected ? ' fix' : (isDialedSelected ? ' dialed' : ' hidden')}`;
 
     const fixBox = $('recFixCallout');
-    show(fixBox, Boolean(fix));
+    setFoldOpen('recFixCallout', Boolean(fix));
     if (fix && fixBox) {
       fixBox.classList.toggle('is-applied', isFixSelected);
       $('recFixKicker').innerHTML = `${ICONS.bulb}<span>${isFixSelected ? '✓ Korekta aktywna' : 'Korekta na następne parzenie'}</span>`;
@@ -5988,7 +6184,7 @@ input[type="range"].rng::-moz-range-thumb {
 
     const kgOn = Boolean(state.settings.kg79Enabled), off = kgOff();
     $('tglKg79').checked = kgOn;
-    show('kg79CalibRow', kgOn);
+    setFoldOpen('kg79CalibRow', kgOn);
     $('kg79CalibVal').textContent = off > 0 ? `+${off}` : String(off);
     $('btnKg79CalMinus').disabled = off <= -2;
     $('btnKg79CalPlus').disabled = off >= 2;
@@ -5996,8 +6192,8 @@ input[type="range"].rng::-moz-range-thumb {
     const caffOn = state.settings.caffeineEnabled !== false;
     const caffLim = normCaffLimit(state.settings.caffeineDailyLimit);
     $('tglCaffeineEnabled').checked = caffOn;
-    show('caffLimitRow', caffOn);
-    show('caffBedtimeRow', caffOn);
+    setFoldOpen('caffLimitRow', caffOn);
+    setFoldOpen('caffBedtimeRow', caffOn);
     $('caffLimitVal').textContent = caffLim > 0 ? `${caffLim} mg` : 'Brak';
     $('btnCaffLimitMinus').disabled = caffLim <= 0;
     $('btnCaffLimitPlus').disabled = caffLim >= 800;
@@ -6156,7 +6352,7 @@ input[type="range"].rng::-moz-range-thumb {
         <span class="sub-xs mono">Aktywna: <strong class="c-txt">~${cs.activeNowMg} mg</strong> · O ${esc(cs.bedtimeStr)}: <strong class="${bedWarn ? 'c-warn' : 'c-txt'}">~${cs.atBedtimeMg} mg</strong></span>
         ${lastHm ? `<span class="sub-xs mono">Ost. ${esc(lastHm)}</span>` : ''}
       </div>
-      <div class="col-xs fold-box ${open ? '' : 'is-collapsed'}" aria-hidden="${!open}">
+      <div class="col-xs fold-box caff-extra-drawer ${open ? '' : 'is-collapsed'}" aria-hidden="${!open}">
         <div class="caff-presets mt1">
           ${CAFFEINE_PRESETS.map((pr) => `<button type="button" data-caff-preset="${esc(pr.label)}" data-caff-mg="${pr.mg}" class="caff-preset-btn"><span class="ellip">${esc(pr.label)}</span><span class="mono c-acc2 f0">+${pr.mg}</span></button>`).join('')}
         </div>
@@ -6238,6 +6434,472 @@ input[type="range"].rng::-moz-range-thumb {
           : `<button type="button" data-lb-act="edit" data-log-id="${esc(savedEntry.id)}" class="btn btn-sec btn-sm f1 c-acc">${ICONS.edit} ${st > 0 ? 'Edytuj wpis' : 'Dodaj ocenę'}</button>
              <button type="button" data-lb-act="load" data-log-id="${esc(savedEntry.id)}" class="btn btn-ghost btn-sm">${ICONS.resetSm} Powtórz</button>`}
       </div>`;
+  }
+
+  function toLocalDateKey(ts) {
+    const d = new Date(Number(ts) || 0);
+    if (Number.isNaN(d.getTime())) return '';
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function getHistoryChartContext() {
+    const coffeeMap = new Map(state.coffees.map((x) => [x.id, x]));
+    const shownLogs = state.logs.length ? getFilteredHistory(coffeeMap) : [];
+    const uniqueCoffeeIds = new Set(shownLogs.map((l) => l.coffeeId).filter(Boolean));
+    const uniqueCoffeeNames = new Set(shownLogs.map((l) => (l.coffeeName || '').trim().toLowerCase()).filter(Boolean));
+    const isSingleCoffee = uniqueCoffeeIds.size === 1 || uniqueCoffeeNames.size === 1;
+    const onlyCoffee = isSingleCoffee ? coffeeMap.get([...uniqueCoffeeIds][0]) : null;
+    return { coffeeMap, shownLogs, isSingleCoffee, onlyCoffee };
+  }
+
+  function getHistoryChartTitle(ctx) {
+    const m = state.histChartMode;
+    if (m === 'caffeine') return `Kofeina dzienna (${state.histChartCaffDays} dni)`;
+    if (m === 'summary') return `Statystyki (${ctx.shownLogs.length})`;
+    const total = ctx.shownLogs.length;
+    const cnt = state.histChartRange > 0 ? Math.min(total, state.histChartRange) : total;
+    if (m === 'dialin') return ctx.onlyCoffee ? `Dial-in: ${ctx.onlyCoffee.name}` : `Parametry vs ocena (${cnt})`;
+    return ctx.onlyCoffee ? `Ekstrakcja: ${ctx.onlyCoffee.name} (${cnt})` : `Ekstrakcja (${cnt})`;
+  }
+
+  function buildPointInspectorHtml(selLog, idx, ctx) {
+    if (!selLog) return '<p class="sub-xs ta-c c-mut">Dotknij punktu na wykresie, aby podejrzeć szczegóły parzenia</p>';
+    const cf = ctx.coffeeMap.get(selLog.coffeeId);
+    const kgOn = Boolean(state.settings.kg79Enabled);
+    const grTxt = kgOn ? compactClicksText(selLog.grinderClicks || mapUmToKg79(selLog.grindUm, kgOff()).shortLabel) : `${selLog.grindUm} µm`;
+    const dateTxt = formatLogDate(selLog.date) || `#${idx + 1}`;
+    const timeTxt = selLog.brewTimeSec > 0 ? ` · ${fmtMMSS(selLog.brewTimeSec)}` : '';
+    const rateTxt = selLog.rating > 0 ? ` · ★ ${selLog.rating}` : '';
+    const coffeeTitle = cf
+      ? `<button type="button" data-chart-coffee="${esc(cf.id)}" class="log-coffee-btn fs12 fw8 ellip">${esc(selLog.coffeeName)}</button>`
+      : `<strong class="fs12 fw8 ellip">${esc(selLog.coffeeName)}</strong>`;
+    return `<div class="chart-inspector">
+      <div class="row gap6">
+        <div class="wrap gap5 min0 f1 ai-c">
+          <span class="badge badge-muted mono f0">#${idx + 1}</span>
+          <span class="sub-xs mono f0">${esc(dateTxt)}</span>
+        </div>
+        <button type="button" data-chart-clear-sel="1" class="btn-icon btn-icon-sm f0" style="width:22px;height:22px;border-radius:6px" aria-label="Wyczyść wybór">${svgIco('icoClose', 11)}</button>
+      </div>
+      ${coffeeTitle}
+      <div class="row gap6 ai-c">
+        <span class="sub-xs mono c-txt trunc f1">${fmtDose(selLog.dose)}g/${selLog.water}ml (1:${selLog.ratio.toFixed(1)}) · ${selLog.temp}°C · ${esc(grTxt)}${timeTxt}${rateTxt}</span>
+        <button type="button" data-chart-jump-log="${esc(selLog.id)}" class="btn btn-sec btn-sm f0" style="padding:3px 8px;font-size:10.5px">Pokaż wpis ↓</button>
+      </div>
+    </div>`;
+  }
+
+  function buildHistoryChartContent(ctx, { isModal = false, animate = true } = {}) {
+    const caffOn = Boolean(state.settings.caffeineEnabled);
+    if (state.histChartMode === 'caffeine' && !caffOn) state.histChartMode = 'extract';
+    const mode = state.histChartMode;
+    const idPfx = isModal ? 'm_' : 'i_';
+    const wrapStage = (inner) => `<div class="col-xs chart-stage${animate ? ' is-anim' : ''}">${inner}</div>`;
+
+    const tabs = [
+      { id: 'extract', label: 'Ekstrakcja' },
+      { id: 'dialin', label: 'Dial-in' },
+      ...(caffOn ? [{ id: 'caffeine', label: 'Kofeina' }] : []),
+      { id: 'summary', label: 'Statystyki' },
+    ];
+    const tabsHtml = `<div class="chart-tabs" role="tablist" aria-label="Tryb wykresu">${tabs.map((t) =>
+      `<button type="button" role="tab" aria-selected="${mode === t.id}" data-chart-mode="${t.id}" class="chart-tab${mode === t.id ? ' active' : ''}">${t.label}</button>`
+    ).join('')}</div>`;
+
+    const allPts = [...ctx.shownLogs].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    const pts = (state.histChartRange > 0 ? allPts.slice(-state.histChartRange) : allPts);
+    const W = 340, H = isModal ? 176 : 126;
+
+    if (mode === 'extract' || mode === 'dialin') {
+      const rangeCtrl = `<div class="chart-pill-grp">${[
+        { v: 12, l: '12' }, { v: 30, l: '30' }, { v: 0, l: 'Wszystkie' },
+      ].map((r) => `<button type="button" data-chart-range="${r.v}" class="chart-pill${state.histChartRange === r.v ? ' active' : ''}">${r.l}</button>`).join('')}</div>`;
+
+      const metricCtrl = mode === 'dialin' ? `<div class="chart-pill-grp">${[
+        { id: 'grind', l: state.settings.kg79Enabled ? 'Kliki KG79' : 'Mielenie' },
+        { id: 'temp', l: 'Temp.' },
+        { id: 'ratio', l: 'Ratio' },
+      ].map((m) => `<button type="button" data-chart-metric="${m.id}" class="chart-pill${state.histChartMetric === m.id ? ' active' : ''}">${m.l}</button>`).join('')}</div>` : '<span></span>';
+
+      const subRowHtml = `<div class="chart-subrow">${metricCtrl}${rangeCtrl}</div>`;
+      if (pts.length < 2) {
+        return `${tabsHtml}${wrapStage(`${subRowHtml}<div class="chart-empty">Potrzebujesz min. 2 parzeń w historii, aby narysować wykres.</div>`)}`;
+      }
+
+      const selIdx = state.histChartSelectedLogId ? pts.findIndex((p) => String(p.id) === String(state.histChartSelectedLogId)) : -1;
+      const selLog = selIdx >= 0 ? pts[selIdx] : null;
+      if (state.histChartSelectedLogId && !selLog) state.histChartSelectedLogId = null;
+
+      const isDialedPt = (p) => {
+        const cf = ctx.coffeeMap.get(p.coffeeId);
+        return Boolean(cf?.dialedIn?.logId && String(cf.dialedIn.logId) === String(p.id));
+      };
+
+      const padL = 26, padT = 14, padB = 22;
+      let rightLabelColor = 'var(--dialed)', rightColor = 'var(--dialed)', rightDash = '4 3', rightFmt = (v) => String(v);
+      let rightVals = [], bandMin = null, bandMax = null, refVal = null, refLbl = '', refColor = 'var(--dialed)';
+
+      if (mode === 'extract') {
+        const hasAnyTime = pts.some((p) => p.brewTimeSec > 0);
+        const hasAnyStar = pts.some((p) => p.rating > 0);
+        if (!hasAnyTime && !hasAnyStar) {
+          return `${tabsHtml}${wrapStage(`${subRowHtml}<div class="chart-empty">Brak zapisanych ocen lub czasów parzenia dla wybranych wpisów.</div>`)}`;
+        }
+        rightVals = pts.map((p) => (p.brewTimeSec > 0 ? p.brewTimeSec : null));
+        rightFmt = (v) => fmtMMSS(Math.round(v));
+        if (ctx.onlyCoffee?.dialedIn?.brewTimeSec > 0) {
+          refVal = ctx.onlyCoffee.dialedIn.brewTimeSec;
+          refLbl = `Wzorzec ${fmtMMSS(refVal)}`;
+          refColor = 'var(--dialed)';
+        } else {
+          const plannedArr = pts.map((p) => p.plannedTimeSec).filter((t) => t > 0);
+          const avgPlan = plannedArr.length ? Math.round(plannedArr.reduce((a, b) => a + b, 0) / plannedArr.length) : (ctx.onlyCoffee ? getPlannedExtractionSec(ctx.onlyCoffee) : 0);
+          if (avgPlan > 0) {
+            refVal = avgPlan;
+            refLbl = `Plan ${fmtMMSS(refVal)}`;
+            refColor = 'var(--ai)';
+          }
+        }
+      } else {
+        const mk = state.histChartMetric;
+        const kgOn = Boolean(state.settings.kg79Enabled);
+        if (mk === 'grind') {
+          rightColor = rightLabelColor = 'var(--fix)';
+          rightDash = '';
+          if (kgOn) {
+            rightVals = pts.map((p) => resolveGrindState(null, p.grindUm, p.grinderClicks).clicks);
+            rightFmt = (v) => `${Math.round(v)} kl.`;
+            if (ctx.isSingleCoffee && ctx.onlyCoffee) {
+              const cMin = mapUmToKg79(ctx.onlyCoffee.grindMaxUm, kgOff()).clicks;
+              const cMax = mapUmToKg79(ctx.onlyCoffee.grindMinUm, kgOff()).clicks;
+              bandMin = Math.min(cMin, cMax); bandMax = Math.max(cMin, cMax);
+            }
+          } else {
+            rightVals = pts.map((p) => (p.grindUm > 0 ? p.grindUm : null));
+            rightFmt = (v) => `${Math.round(v)}µm`;
+            if (ctx.isSingleCoffee && ctx.onlyCoffee) {
+              bandMin = ctx.onlyCoffee.grindMinUm; bandMax = ctx.onlyCoffee.grindMaxUm;
+            }
+          }
+        } else if (mk === 'temp') {
+          rightColor = rightLabelColor = 'var(--fix)';
+          rightDash = '';
+          rightVals = pts.map((p) => (p.temp > 0 ? p.temp : null));
+          rightFmt = (v) => `${Math.round(v)}°`;
+          if (ctx.isSingleCoffee && ctx.onlyCoffee) {
+            bandMin = ctx.onlyCoffee.tempMin; bandMax = ctx.onlyCoffee.tempMax;
+          }
+        } else {
+          rightColor = rightLabelColor = 'var(--ai)';
+          rightDash = '';
+          rightVals = pts.map((p) => (p.ratio > 0 ? p.ratio : null));
+          rightFmt = (v) => `1:${Number(v).toFixed(1)}`;
+          if (ctx.isSingleCoffee && ctx.onlyCoffee) {
+            bandMin = ctx.onlyCoffee.ratioMin; bandMax = ctx.onlyCoffee.ratioMax;
+          }
+        }
+      }
+
+      const validR = rightVals.filter((v) => v !== null && Number.isFinite(v));
+      const hasRight = validR.length > 0;
+      const hasAnyStar = pts.some((p) => p.rating > 0);
+      const padR = hasRight ? 40 : 14;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const xAt = (i) => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2);
+      const yStar = (s) => padT + ((5 - clamp(s, 1, 5)) / 4) * plotH;
+
+      const allScale = [...validR];
+      if (refVal !== null) allScale.push(refVal);
+      if (bandMin !== null && bandMax !== null) { allScale.push(bandMin, bandMax); }
+      const rawMinR = allScale.length ? Math.min(...allScale) : 0;
+      const rawMaxR = allScale.length ? Math.max(...allScale) : 10;
+      const spanR = Math.max(mode === 'dialin' && state.histChartMetric === 'ratio' ? 0.8 : 2, rawMaxR - rawMinR);
+      const marginR = mode === 'extract' ? (spanR < 12 ? 10 : 5) : spanR * 0.15;
+      const minR = Math.max(0, rawMinR - marginR);
+      const maxR = rawMaxR + marginR;
+      const yRight = (v) => padT + (1 - clamp((v - minR) / Math.max(0.01, maxR - minR), 0, 1)) * plotH;
+
+      const rightCoords = pts.map((p, i) => (rightVals[i] !== null ? { i, id: p.id, x: xAt(i), y: yRight(rightVals[i]), dl: isDialedPt(p) } : null)).filter(Boolean);
+      const starCoords = pts.map((p, i) => (p.rating > 0 ? { i, id: p.id, x: xAt(i), y: yStar(p.rating), dl: isDialedPt(p) } : null)).filter(Boolean);
+      const rightPoly = rightCoords.length >= 2 ? rightCoords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ') : '';
+      const rightArea = (mode === 'extract' && rightCoords.length >= 2)
+        ? `${rightCoords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ${rightPoly} ${rightCoords[rightCoords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`
+        : '';
+      const starPoly = starCoords.length >= 2 ? starCoords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ') : '';
+      const gridY = [1, 3, 5].map((s) => ({ s, y: yStar(s) }));
+      const xTicks = pts.map((p, i) => {
+        const showLbl = pts.length <= 7 || i === 0 || i === pts.length - 1 || i % Math.ceil(pts.length / 5) === 0;
+        return showLbl ? `<text x="${xAt(i).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--mono)">#${i + 1}</text>` : '';
+      }).join('');
+
+      let bandSvg = '';
+      if (bandMin !== null && bandMax !== null && hasRight) {
+        const yTop = yRight(bandMax), yBot = yRight(bandMin);
+        bandSvg = `<rect x="${padL}" y="${Math.min(yTop, yBot).toFixed(1)}" width="${plotW}" height="${Math.max(4, Math.abs(yBot - yTop)).toFixed(1)}" fill="var(--ai-bg)" opacity="0.65"/>`;
+      }
+      let refSvg = '';
+      if (refVal !== null && hasRight) {
+        const ry = yRight(refVal);
+        refSvg = `<line x1="${padL}" y1="${ry.toFixed(1)}" x2="${W - padR}" y2="${ry.toFixed(1)}" stroke="${refColor}" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.72"/>
+          <text x="${padL + 4}" y="${Math.max(padT + 8, ry - 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="${refColor}" font-family="var(--mono)">${esc(refLbl)}</text>`;
+      }
+
+      const selGuide = selLog ? `<line x1="${xAt(selIdx).toFixed(1)}" y1="${padT}" x2="${xAt(selIdx).toFixed(1)}" y2="${padT + plotH}" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="2 2" opacity="0.65"/>` : '';
+      const hitOverlay = pts.map((p, i) => {
+        const sc = starCoords.find((c) => c.i === i);
+        const rc = rightCoords.find((c) => c.i === i);
+        const cy = sc ? sc.y : (rc ? rc.y : padT + plotH / 2);
+        return `<circle class="chart-hit" data-chart-log="${esc(p.id)}" cx="${xAt(i).toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="transparent"/>`;
+      }).join('');
+
+      const svgHtml = `<svg class="hist-trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Interaktywny wykres parzeń V60">
+        <defs>
+          <linearGradient id="${idPfx}trendTimeFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--dialed)" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="var(--dialed)" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        ${bandSvg}
+        ${gridY.map((g) => `<line x1="${padL}" y1="${g.y.toFixed(1)}" x2="${W - padR}" y2="${g.y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1"/>
+          <text x="${padL - 5}" y="${(g.y + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--muted)" font-family="var(--mono)">${g.s}★</text>`).join('')}
+        ${hasRight ? `
+          <text x="${W - 2}" y="${(padT + 4).toFixed(1)}" text-anchor="end" font-size="8.5" fill="${rightLabelColor}" font-family="var(--mono)">${esc(rightFmt(maxR))}</text>
+          <text x="${W - 2}" y="${(padT + plotH + 2).toFixed(1)}" text-anchor="end" font-size="8.5" fill="${rightLabelColor}" font-family="var(--mono)">${esc(rightFmt(minR))}</text>
+        ` : ''}
+        ${refSvg}
+        ${selGuide}
+        ${rightArea ? `<polygon class="chart-area-poly" points="${rightArea}" fill="url(#${idPfx}trendTimeFill)"/>` : ''}
+        ${rightPoly ? `<polyline${rightDash ? '' : ' pathLength="1"'} class="${rightDash ? 'chart-line-dashed' : 'chart-line-solid'}" points="${rightPoly}" fill="none" stroke="${rightColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${rightDash ? ` stroke-dasharray="${rightDash}"` : ''}/>` : ''}
+        ${rightCoords.map((c) => {
+          const isSel = selLog && String(c.id) === String(selLog.id);
+          return `${!hasAnyStar && c.dl ? `<circle class="chart-dot" style="--i:${c.i}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6.5" fill="var(--dialed-bg)" stroke="var(--dialed)" stroke-width="1.5"/>` : ''}${isSel ? `<circle class="chart-sel-ring" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5.6" fill="none" stroke="${rightColor}" stroke-width="1.5"/>` : ''}<circle class="chart-dot" style="--i:${c.i}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.8" fill="var(--surface)" stroke="${rightColor}" stroke-width="1.8"/>`;
+        }).join('')}
+        ${starPoly ? `<polyline pathLength="1" class="chart-line-solid" points="${starPoly}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+        ${starCoords.map((c) => {
+          const isSel = selLog && String(c.id) === String(selLog.id);
+          return `${c.dl ? `<circle class="chart-dot" style="--i:${c.i}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="7" fill="var(--dialed-bg)" stroke="var(--dialed)" stroke-width="1.6"/>` : ''}${isSel ? `<circle class="chart-sel-ring" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6.2" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1.6"/>` : ''}<circle class="chart-dot" style="--i:${c.i}" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.6" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>`;
+        }).join('')}
+        ${xTicks}
+        ${hitOverlay}
+      </svg>`;
+
+      const rightLegLabel = mode === 'extract'
+        ? 'Czas parzenia'
+        : (state.histChartMetric === 'grind' ? (state.settings.kg79Enabled ? 'Kliki KG79' : 'Mielenie (µm)') : state.histChartMetric === 'temp' ? 'Temperatura (°C)' : 'Ratio (1:X)');
+
+      const legHtml = `<div class="hist-trend-leg mono">
+        ${hasAnyStar ? '<span><span class="hist-trend-dot" style="background:var(--accent)"></span>Ocena (★)</span>' : ''}
+        ${hasRight ? `<span><span class="hist-trend-dot" style="background:${rightColor}"></span>${rightLegLabel}</span>` : ''}
+        ${bandMin !== null ? '<span><span class="hist-trend-dot" style="background:var(--ai)"></span>Okno AI</span>' : ''}
+        ${pts.some(isDialedPt) ? `<span class="c-dl">${ICONS.target} Wzorzec</span>` : ''}
+      </div>`;
+
+      return `${tabsHtml}${wrapStage(`${subRowHtml}${svgHtml}${legHtml}${buildPointInspectorHtml(selLog, selIdx, ctx)}`)}`;
+    }
+
+    if (mode === 'caffeine') {
+      const daysN = [7, 14, 30].includes(state.histChartCaffDays) ? state.histChartCaffDays : 14;
+      const daysCtrl = `<div class="chart-subrow"><span class="sub-xs">Dzienne spożycie (V60 + poza V60)</span><div class="chart-pill-grp">${[7, 14, 30].map((d) =>
+        `<button type="button" data-chart-caff-days="${d}" class="chart-pill${daysN === d ? ' active' : ''}">${d}d</button>`
+      ).join('')}</div></div>`;
+
+      const dayMap = new Map();
+      const today = new Date();
+      const baseMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+      const days = [];
+      for (let i = daysN - 1; i >= 0; i--) {
+        const dt = new Date(baseMidnight - i * 86400000);
+        const key = toLocalDateKey(dt.getTime());
+        const item = { key, label: dt.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit' }), v60: 0, extra: 0, brews: 0 };
+        days.push(item);
+        dayMap.set(key, item);
+      }
+      for (const l of state.logs) {
+        const b = dayMap.get(toLocalDateKey(l.createdAt));
+        if (b) { b.v60 += getLogCaffeineMg(l, ctx.coffeeMap); b.brews++; }
+      }
+      for (const ex of state.caffeineExtras) {
+        const b = dayMap.get(toLocalDateKey(ex.createdAt));
+        if (b) b.extra += Number(ex.caffeineMg) || 0;
+      }
+
+      const limit = normCaffLimit(state.settings.caffeineDailyLimit);
+      const maxDayMg = Math.max(limit > 0 ? limit : 0, ...days.map((d) => d.v60 + d.extra), 100);
+      const padL = 32, padR = 10, padT = 14, padB = 22;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const slotW = plotW / days.length;
+      const barW = Math.max(4, Math.min(20, slotW * 0.64));
+      const yMg = (mg) => padT + (1 - clamp(mg / maxDayMg, 0, 1)) * plotH;
+
+      const selDay = state.histChartSelectedDay ? dayMap.get(state.histChartSelectedDay) || null : null;
+      if (state.histChartSelectedDay && !selDay) state.histChartSelectedDay = null;
+
+      const barsSvg = days.map((d, i) => {
+        const tot = d.v60 + d.extra;
+        const x = padL + i * slotW + (slotW - barW) / 2;
+        const yTot = yMg(tot), yV60 = yMg(d.v60), baseY = padT + plotH;
+        const over = limit > 0 && tot > limit;
+        const isSel = selDay && selDay.key === d.key;
+        const v60H = Math.max(0, baseY - yV60);
+        const extH = Math.max(0, yV60 - yTot);
+        const lblStep = days.length <= 7 ? 1 : (days.length <= 14 ? 3 : 6);
+        const showLbl = i === 0 || i === days.length - 1 || i % lblStep === 0;
+        return `<g class="chart-hit" data-chart-day="${d.key}">
+          ${isSel ? `<rect x="${(padL + i * slotW).toFixed(1)}" y="${padT}" width="${slotW.toFixed(1)}" height="${plotH}" rx="3" fill="var(--accent-bg)"/>` : ''}
+          <rect x="${(padL + i * slotW).toFixed(1)}" y="${padT}" width="${slotW.toFixed(1)}" height="${plotH + padB}" fill="transparent"/>
+          ${d.v60 > 0 ? `<rect class="chart-bar-rect" style="--i:${i}" x="${x.toFixed(1)}" y="${yV60.toFixed(1)}" width="${barW.toFixed(1)}" height="${v60H.toFixed(1)}" rx="2.5" fill="${over ? 'var(--danger)' : 'var(--accent)'}"/>` : ''}
+          ${d.extra > 0 ? `<rect class="chart-bar-rect" style="--i:${i}" x="${x.toFixed(1)}" y="${yTot.toFixed(1)}" width="${barW.toFixed(1)}" height="${extH.toFixed(1)}" rx="2.5" fill="${over ? 'var(--warn)' : 'var(--dialed)'}"/>` : ''}
+          ${showLbl ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="8.5" fill="var(--muted)" font-family="var(--mono)">${esc(d.label.slice(0, 5))}</text>` : ''}
+        </g>`;
+      }).join('');
+
+      const limitY = limit > 0 ? yMg(limit) : null;
+      const totalAll = days.reduce((s, d) => s + d.v60 + d.extra, 0);
+      const activeDays = days.filter((d) => (d.v60 + d.extra) > 0);
+      const avgActive = activeDays.length ? Math.round(totalAll / activeDays.length) : 0;
+      const peakDay = days.reduce((m, d) => ((d.v60 + d.extra) > (m.v60 + m.extra) ? d : m), days[0]);
+      const overDays = limit > 0 ? days.filter((d) => (d.v60 + d.extra) > limit).length : 0;
+
+      const svgHtml = `<svg class="hist-trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wykres dziennej dawki kofeiny">
+        <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1"/>
+        <text x="${padL - 4}" y="${padT + 4}" text-anchor="end" font-size="8.5" fill="var(--muted)" font-family="var(--mono)">${maxDayMg}</text>
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1"/>
+        <text x="${padL - 4}" y="${padT + plotH + 2}" text-anchor="end" font-size="8.5" fill="var(--muted)" font-family="var(--mono)">0</text>
+        ${barsSvg}
+        ${limitY !== null ? `<line x1="${padL}" y1="${limitY.toFixed(1)}" x2="${W - padR}" y2="${limitY.toFixed(1)}" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text x="${W - padR}" y="${Math.max(padT + 8, limitY - 3).toFixed(1)}" text-anchor="end" font-size="8.5" font-weight="700" fill="var(--warn)" font-family="var(--mono)">Limit ${limit}mg</text>` : ''}
+      </svg>`;
+
+      const dayInspHtml = selDay ? `<div class="chart-inspector">
+        <div class="row gap6">
+          <strong class="fs12 mono">${esc(selDay.label)} · ${selDay.v60 + selDay.extra} mg</strong>
+          <button type="button" data-chart-clear-sel="1" class="btn-icon btn-icon-sm f0" style="width:22px;height:22px;border-radius:6px" aria-label="Wyczyść wybór">${svgIco('icoClose', 11)}</button>
+        </div>
+        <span class="sub-xs mono">V60: ${selDay.v60} mg (${selDay.brews} ${plPlural(selDay.brews, 'parzenie', 'parzenia', 'parzeń')}) · Poza V60: ${selDay.extra} mg${limit > 0 ? ` · ${Math.round(((selDay.v60 + selDay.extra) / limit) * 100)}% limitu` : ''}</span>
+      </div>` : `<div class="hist-trend-leg mono">
+        <span><span class="hist-trend-dot" style="background:var(--accent)"></span>V60</span>
+        <span><span class="hist-trend-dot" style="background:var(--dialed)"></span>Poza V60</span>
+        <span>Śr. ${avgActive} mg/d · Max ${peakDay.v60 + peakDay.extra} mg${overDays ? ` · >limit: ${overDays}d` : ''}</span>
+      </div>`;
+
+      return `${tabsHtml}${wrapStage(`${daysCtrl}${svgHtml}${dayInspHtml}`)}`;
+    }
+
+    // Tryb 4: Statystyki (summary)
+    if (!ctx.shownLogs.length) {
+      return `${tabsHtml}${wrapStage('<div class="chart-empty">Brak wpisów do podsumowania.</div>')}`;
+    }
+    const starBuckets = [5, 4, 3, 2, 1].map((s) => ({
+      s, cnt: ctx.shownLogs.filter((l) => l.rating === s).length,
+    }));
+    const ratedTotal = starBuckets.reduce((a, b) => a + b.cnt, 0);
+    const starsBlk = ratedTotal ? `<div class="chart-summary-blk">
+      <span class="lbl">Rozkład ocen (${ratedTotal})</span>
+      ${starBuckets.map((b, idx) => {
+        const w = Math.round((b.cnt / ratedTotal) * 100);
+        return `<div class="chart-bar-row"><span class="chart-bar-lbl mono" style="min-width:34px">${b.s}★</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:${w}%;--i:${idx}"></div></div><span class="sub-xs mono f0" style="min-width:44px;text-align:right">${b.cnt} (${w}%)</span></div>`;
+      }).join('')}
+    </div>` : '';
+
+    const profStats = new Map();
+    for (const l of ctx.shownLogs) {
+      const k = l.pourProfile || 'two_pours';
+      let st = profStats.get(k);
+      if (!st) { st = { id: k, cnt: 0, sum: 0, rated: 0 }; profStats.set(k, st); }
+      st.cnt++;
+      if (l.rating > 0) { st.sum += l.rating; st.rated++; }
+    }
+    const profList = [...profStats.values()].sort((a, b) => b.cnt - a.cnt);
+    const profBlk = `<div class="chart-summary-blk">
+      <span class="lbl">Profile zalewania V60</span>
+      ${profList.map((pr, idx) => {
+        const w = Math.round((pr.cnt / ctx.shownLogs.length) * 100);
+        const avg = pr.rated ? ` · ★${(pr.sum / pr.rated).toFixed(1)}` : '';
+        return `<div class="chart-bar-row"><span class="chart-bar-lbl" style="min-width:86px">${esc(getProfileName(pr.id))}</span><div class="chart-bar-track"><div class="chart-bar-fill dl" style="width:${w}%;--i:${idx}"></div></div><span class="sub-xs mono f0">${pr.cnt}${avg}</span></div>`;
+      }).join('')}
+    </div>`;
+
+    let thirdBlk = '';
+    if (ctx.isSingleCoffee) {
+      const times = ctx.shownLogs.map((l) => l.brewTimeSec).filter((t) => t > 0);
+      const temps = ctx.shownLogs.map((l) => l.temp).filter((t) => t > 0);
+      const avgT = times.length ? fmtMMSS(Math.round(times.reduce((a, b) => a + b, 0) / times.length)) : '—';
+      const avgTemp = temps.length ? `${Math.round(temps.reduce((a, b) => a + b, 0) / temps.length)}°C` : '—';
+      const helped = ctx.shownLogs.filter((l) => l.fixResult === 'helped').length;
+      const fixTot = ctx.shownLogs.filter((l) => l.fixResult === 'helped' || l.fixResult === 'not_helped').length;
+      thirdBlk = `<div class="chart-summary-blk">
+        <span class="lbl">Podsumowanie ziarna</span>
+        <div class="row sub-xs mono"><span>Śr. czas: <strong class="c-txt">${avgT}</strong></span><span>Śr. temp.: <strong class="c-txt">${avgTemp}</strong></span>${fixTot ? `<span>Korekty: <strong class="c-ai">${helped}/${fixTot} ✓</strong></span>` : ''}</div>
+      </div>`;
+    } else {
+      const byCoffee = new Map();
+      for (const l of ctx.shownLogs) {
+        const key = l.coffeeId || l.coffeeName;
+        let st = byCoffee.get(key);
+        if (!st) { st = { id: l.coffeeId, name: l.coffeeName, cnt: 0, sum: 0, rated: 0 }; byCoffee.set(key, st); }
+        st.cnt++;
+        if (l.rating > 0) { st.sum += l.rating; st.rated++; }
+      }
+      const topC = [...byCoffee.values()]
+        .sort((a, b) => {
+          const avgA = a.rated ? a.sum / a.rated : 0, avgB = b.rated ? b.sum / b.rated : 0;
+          return avgB !== avgA ? avgB - avgA : b.cnt - a.cnt;
+        })
+        .slice(0, 3);
+      if (topC.length) {
+        thirdBlk = `<div class="chart-summary-blk">
+          <span class="lbl">Najwyżej oceniane kawy</span>
+          ${topC.map((tc) => {
+            const exists = tc.id && ctx.coffeeMap.has(tc.id);
+            const avg = tc.rated ? `★ ${(tc.sum / tc.rated).toFixed(1)}` : '—';
+            const nameEl = exists
+              ? `<button type="button" data-chart-coffee="${esc(tc.id)}" class="log-coffee-btn fs11 fw7 ellip f1">${esc(tc.name)}</button>`
+              : `<span class="fs11 fw7 ellip f1">${esc(tc.name)}</span>`;
+            return `<div class="row gap6">${nameEl}<span class="sub-xs mono f0">${avg} · ${tc.cnt}×</span></div>`;
+          }).join('')}
+        </div>`;
+      }
+    }
+
+    return `${tabsHtml}${wrapStage(`<div class="chart-summary-grid">${starsBlk}${profBlk}${thirdBlk}</div>`)}`;
+  }
+
+  function refreshHistoryChartOnly(animate = true) {
+    const ctx = getHistoryChartContext();
+    const cardEl = $('historyList')?.querySelector('.hist-trend-card');
+    if (cardEl) {
+      const titleEl = cardEl.querySelector('.js-chart-title');
+      if (titleEl) titleEl.innerHTML = `${ICONS.chart} ${esc(getHistoryChartTitle(ctx))}`;
+      const bodyEl = cardEl.querySelector('.hist-trend-body');
+      if (bodyEl) bodyEl.innerHTML = buildHistoryChartContent(ctx, { isModal: false, animate });
+    }
+    if (state.histChartModalOpen && $('chartModalBody')) {
+      $('mChartT').textContent = getHistoryChartTitle(ctx);
+      $('mChartSub').textContent = `${ctx.shownLogs.length} ${plPlural(ctx.shownLogs.length, 'parzenie', 'parzenia', 'parzeń')} w bieżącym filtrze Historii`;
+      $('chartModalBody').innerHTML = buildHistoryChartContent(ctx, { isModal: true, animate });
+    }
+  }
+
+  function openChartModal() {
+    const ctx = getHistoryChartContext();
+    state.histChartModalOpen = true;
+    $('mChartT').textContent = getHistoryChartTitle(ctx);
+    $('mChartSub').textContent = `${ctx.shownLogs.length} ${plPlural(ctx.shownLogs.length, 'parzenie', 'parzenia', 'parzeń')} w bieżącym filtrze Historii`;
+    $('chartModalBody').innerHTML = buildHistoryChartContent(ctx, { isModal: true, animate: true });
+    openModal('modalChart');
+  }
+
+  function jumpToHistoryLog(logId) {
+    if (!logId) return;
+    if (state.histChartModalOpen) closeModal('modalChart', true);
+    requestAnimationFrame(() => {
+      const el = $('historyList')?.querySelector(`.log-card[data-log-id="${CSS.escape(String(logId))}"]`);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('card-pulse');
+      void el.offsetWidth;
+      el.classList.add('card-pulse');
+    });
   }
 
   function renderJournal() {
@@ -6324,90 +6986,35 @@ input[type="range"].rng::-moz-range-thumb {
       if ((l.brewTimeSec || 0) > 0) { timeSum += l.brewTimeSec; timeCnt++; }
     }
 
-    // Mini-wykres trendu ekstrakcji (SVG) — dostępny od ≥ 2 parzeń (dla 1 kawy otwarty domyślnie, dla wielu na przycisk "Wykres")
+    // Rozbudowany interaktywny wykres Historii (Ekstrakcja / Dial-in / Kofeina / Statystyki)
     let trendCardHtml = '', canShowTrend = false, trendOpen = false;
-    if (shownLogs.length >= 2) {
-      const pts = [...shownLogs].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)).slice(-12);
-      const hasAnyTime = pts.some((p) => p.brewTimeSec > 0);
-      const hasAnyStar = pts.some((p) => p.rating > 0);
-      if (hasAnyTime || hasAnyStar) {
-        canShowTrend = true;
-        const uniqueCoffeeIds = new Set(pts.map((l) => l.coffeeId).filter(Boolean));
-        const uniqueCoffeeNames = new Set(pts.map((l) => (l.coffeeName || '').trim().toLowerCase()).filter(Boolean));
-        const isSingleCoffee = uniqueCoffeeIds.size === 1 || uniqueCoffeeNames.size === 1;
-        const onlyCoffee = isSingleCoffee ? coffeeMap.get([...uniqueCoffeeIds][0]) : null;
-        trendOpen = state.histTrendOpen !== null ? Boolean(state.histTrendOpen) : isSingleCoffee;
+    const uniqueCoffeeIds = new Set(shownLogs.map((l) => l.coffeeId).filter(Boolean));
+    const uniqueCoffeeNames = new Set(shownLogs.map((l) => (l.coffeeName || '').trim().toLowerCase()).filter(Boolean));
+    const isSingleCoffee = uniqueCoffeeIds.size === 1 || uniqueCoffeeNames.size === 1;
+    const onlyCoffee = isSingleCoffee ? coffeeMap.get([...uniqueCoffeeIds][0]) : null;
+    const chartCtx = { coffeeMap, shownLogs, isSingleCoffee, onlyCoffee };
 
-        const W = 340, H = 114, padL = 26, padR = hasAnyTime ? 38 : 14, padT = 14, padB = 22;
-        const plotW = W - padL - padR, plotH = H - padT - padB;
-        const xAt = (i) => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2);
-        const yStar = (s) => padT + ((5 - clamp(s, 1, 5)) / 4) * plotH;
-
-        const times = pts.map((p) => p.brewTimeSec).filter((t) => t > 0);
-        const rawMinT = times.length ? Math.min(...times) : 120;
-        const rawMaxT = times.length ? Math.max(...times) : 210;
-        const minT = Math.max(0, rawMinT - (rawMaxT - rawMinT < 12 ? 10 : 5));
-        const maxT = rawMaxT + (rawMaxT - rawMinT < 12 ? 10 : 5);
-        const yTime = (t) => padT + (1 - clamp((t - minT) / Math.max(1, maxT - minT), 0, 1)) * plotH;
-
-        const isDialedPt = (p) => {
-          const cf = coffeeMap.get(p.coffeeId);
-          return Boolean(cf?.dialedIn?.logId && String(cf.dialedIn.logId) === String(p.id));
-        };
-        const timeCoords = pts.map((p, i) => (p.brewTimeSec > 0 ? { i, x: xAt(i), y: yTime(p.brewTimeSec), t: p.brewTimeSec, dl: isDialedPt(p) } : null)).filter(Boolean);
-        const starCoords = pts.map((p, i) => (p.rating > 0 ? { i, x: xAt(i), y: yStar(p.rating), r: p.rating, dl: isDialedPt(p) } : null)).filter(Boolean);
-        const hasDialedPt = pts.some(isDialedPt);
-
-        const timePoly = timeCoords.length >= 2 ? timeCoords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ') : '';
-        const timeArea = timeCoords.length >= 2
-          ? `${timeCoords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ${timePoly} ${timeCoords[timeCoords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`
-          : '';
-        const starPoly = starCoords.length >= 2 ? starCoords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ') : '';
-        const gridY = [1, 3, 5].map((s) => ({ s, y: yStar(s) }));
-        const xTicks = pts.map((p, i) => {
-          const showLbl = pts.length <= 7 || i === 0 || i === pts.length - 1 || i % Math.ceil(pts.length / 5) === 0;
-          return showLbl ? `<text x="${xAt(i).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--mono)">#${i + 1}</text>` : '';
-        }).join('');
-
-        const svgHtml = `<svg class="hist-trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wykres trendu czasu parzenia i ocen">
-          <defs>
-            <linearGradient id="trendTimeFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--dialed)" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="var(--dialed)" stop-opacity="0.01"/>
-            </linearGradient>
-          </defs>
-          ${gridY.map((g) => `<line x1="${padL}" y1="${g.y.toFixed(1)}" x2="${W - padR}" y2="${g.y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1"/>
-            <text x="${padL - 5}" y="${(g.y + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--muted)" font-family="var(--mono)">${g.s}★</text>`).join('')}
-          ${hasAnyTime ? `
-            <text x="${W - 2}" y="${(padT + 4).toFixed(1)}" text-anchor="end" font-size="8.5" fill="var(--dialed)" font-family="var(--mono)">${fmtMMSS(maxT)}</text>
-            <text x="${W - 2}" y="${(padT + plotH + 2).toFixed(1)}" text-anchor="end" font-size="8.5" fill="var(--dialed)" font-family="var(--mono)">${fmtMMSS(minT)}</text>
-          ` : ''}
-          ${timeArea ? `<polygon points="${timeArea}" fill="url(#trendTimeFill)"/>` : ''}
-          ${timePoly ? `<polyline points="${timePoly}" fill="none" stroke="var(--dialed)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>` : ''}
-          ${timeCoords.map((c) => `${!hasAnyStar && c.dl ? `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6.5" fill="var(--dialed-bg)" stroke="var(--dialed)" stroke-width="1.5"/>` : ''}<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.8" fill="var(--surface)" stroke="var(--dialed)" stroke-width="1.8"/>`).join('')}
-          ${starPoly ? `<polyline points="${starPoly}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
-          ${starCoords.map((c) => `${c.dl ? `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="7" fill="var(--dialed-bg)" stroke="var(--dialed)" stroke-width="1.6"/>` : ''}<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.6" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>`).join('')}
-          ${xTicks}
-        </svg>`;
-
-        const trendTitle = isSingleCoffee
-          ? `Trend: ${esc(onlyCoffee?.name || pts[0].coffeeName)} (${pts.length})`
-          : `Trend ostatnich parzeń (${pts.length})`;
-        trendCardHtml = `<div class="card col-xs hist-trend-card fold-box ${trendOpen ? '' : 'is-collapsed'}" aria-hidden="${!trendOpen}">
-          <button type="button" data-hist-trend-toggle="1" class="row w100 ta-l gap6" aria-expanded="${trendOpen}">
-            <span class="lbl ellip f1">${ICONS.chart} ${trendTitle}</span>
-            <span class="sub-xs f0">Zwiń ▴</span>
+    if (shownLogs.length >= 1) {
+      canShowTrend = true;
+      const hasAnyTime = shownLogs.some((p) => p.brewTimeSec > 0);
+      const hasAnyStar = shownLogs.some((p) => p.rating > 0);
+      trendOpen = state.histTrendOpen !== null ? Boolean(state.histTrendOpen) : (isSingleCoffee && shownLogs.length >= 2 && (hasAnyTime || hasAnyStar));
+      const trendTitle = getHistoryChartTitle(chartCtx);
+      trendCardHtml = `<div class="card col-xs hist-trend-card fold-box ${trendOpen ? '' : 'is-collapsed'}" aria-hidden="${!trendOpen}">
+        <div class="row gap6">
+          <button type="button" data-hist-trend-toggle="1" class="row f1 min0 ta-l gap6" aria-expanded="${trendOpen}">
+            <span class="lbl ellip f1 js-chart-title">${ICONS.chart} ${esc(trendTitle)}</span>
           </button>
-          <div class="col-xs">
-            ${svgHtml}
-            <div class="hist-trend-leg mono">
-              ${hasAnyStar ? '<span><span class="hist-trend-dot" style="background:var(--accent)"></span>Ocena (★)</span>' : ''}
-              ${hasAnyTime ? '<span><span class="hist-trend-dot" style="background:var(--dialed)"></span>Czas parzenia</span>' : ''}
-              ${hasDialedPt ? `<span class="c-dl">${ICONS.target} Wzorzec</span>` : ''}
-            </div>
-          </div>
-        </div>`;
-      }
+          <button type="button" data-chart-act="expand" class="btn-icon btn-icon-sm f0" style="width:24px;height:24px;border-radius:7px" title="Powiększ wykres" aria-label="Powiększ wykres">${ICONS.expand}</button>
+          <button type="button" data-hist-trend-toggle="1" class="sub-xs f0" aria-expanded="${trendOpen}">Zwiń <span class="hist-trend-chev" aria-hidden="true">▴</span></button>
+        </div>
+        <div class="col-xs hist-trend-body">${buildHistoryChartContent(chartCtx, { isModal: false, animate: trendOpen })}</div>
+      </div>`;
+    }
+    if (state.histChartModalOpen && $('chartModalBody')) {
+      $('mChartT').textContent = getHistoryChartTitle(chartCtx);
+      $('mChartSub').textContent = `${shownLogs.length} ${plPlural(shownLogs.length, 'parzenie', 'parzenia', 'parzeń')} w bieżącym filtrze Historii`;
+      $('chartModalBody').innerHTML = buildHistoryChartContent(chartCtx, { isModal: true });
     }
 
     const csHist = state.settings.caffeineEnabled ? getTodayCaffeineStats(0) : null;
@@ -6419,7 +7026,10 @@ input[type="range"].rng::-moz-range-thumb {
         ${timeCnt ? `<span class="hist-stats-item">${ICONS.clock} <strong class="c-txt">${fmtMMSS(Math.round(timeSum / timeCnt))}</strong></span>` : ''}
         ${csHist ? `<span class="hist-stats-item">${ICONS.bolt} <strong class="${caffStatCls}">${csHist.todayTotalMg}${csHist.limit > 0 ? `/${csHist.limit}` : ''}mg</strong></span>` : ''}
       </div>
-      ${canShowTrend ? `<button type="button" data-hist-trend-toggle="1" class="hist-chart-btn f0 ${trendOpen ? 'active' : ''}" aria-expanded="${trendOpen}" title="${trendOpen ? 'Ukryj wykres trendu' : 'Pokaż wykres trendu'}">${ICONS.chart} Wykres</button>` : ''}
+      <div class="wrap gap4 f0">
+        ${canShowTrend ? `<button type="button" data-hist-trend-toggle="1" class="hist-chart-btn f0 ${trendOpen ? 'active' : ''}" aria-expanded="${trendOpen}" title="${trendOpen ? 'Ukryj wykres trendu' : 'Pokaż wykres trendu'}">${ICONS.chart} Wykres</button>` : ''}
+        <button type="button" data-hist-calendar="1" class="hist-chart-btn f0" title="Otwórz Kalendarz parzeń" aria-label="Otwórz Kalendarz parzeń">${ICONS.calendarSm}</button>
+      </div>
     </div>`;
 
     const buildDialedDeltaHtml = (e, dl, isDialed) => {
@@ -6489,7 +7099,9 @@ input[type="range"].rng::-moz-range-thumb {
           <div class="wrap gap4 f0">${fixOutcomeBadge}${noteBadgesHtml}</div>
         </div>
         <div class="col-xs gap2 min0">
-          <strong class="fs14 lh12 ellip">${isDialed ? `<span class="c-dl" title="Twój wzorzec">${ICONS.target}</span> ` : ''}${esc(e.coffeeName)}</strong>
+          ${coffee
+            ? `<button type="button" data-log-act="card" class="log-coffee-btn fs14 fw8 lh12 ellip" title="Otwórz Kartę kawy">${isDialed ? `<span class="c-dl" title="Twój wzorzec">${ICONS.target}</span> ` : ''}${esc(e.coffeeName)}</button>`
+            : `<strong class="fs14 lh12 ellip">${isDialed ? `<span class="c-dl" title="Twój wzorzec">${ICONS.target}</span> ` : ''}${esc(e.coffeeName)}</strong>`}
           ${roasterStr ? `<span class="sub-xs ellip">${esc(roasterStr)}</span>` : ''}
         </div>
         <div class="log-params-box mono"><span class="trunc fw7 c-txt">${line1}</span><span class="trunc c-mut">${line2}</span></div>
@@ -6577,7 +7189,7 @@ input[type="range"].rng::-moz-range-thumb {
       headEl.setAttribute('data-tod', tod);
       headEl.innerHTML = `
         <div class="col-xs gap3 min0 f1">
-          <span class="today-kicker">✦ ${esc(dateCap)}</span>
+          <button type="button" data-today-act="calendar" class="today-cal-btn" title="Otwórz Kalendarz parzeń">${ICONS.calendarSm}<span>${esc(dateCap)}</span><span aria-hidden="true">›</span></button>
           <h1 class="today-greet">${greet}</h1>
           <span class="sub-xs">${esc(subTxt)}</span>
         </div>
@@ -6688,6 +7300,7 @@ input[type="range"].rng::-moz-range-thumb {
           <div class="row gap6 mt1">
             <button type="button" data-today-act="brew" class="btn btn-primary f1">${svgIco('icoPlay', 13)} Parz teraz</button>
             <button type="button" data-today-act="recipe" class="btn btn-sec f0">Receptura</button>
+            <button type="button" data-today-act="card" class="btn-icon f0" title="Otwórz Kartę kawy" aria-label="Otwórz Kartę kawy">${ICONS.eye}</button>
           </div>
           ${switcherHtml}`;
       }
@@ -6746,6 +7359,8 @@ input[type="range"].rng::-moz-range-thumb {
   function refreshUI(withSettings = false) {
     if (withSettings) renderSettings();
     renderActiveTab(true);
+    if (state.coffeeCardId) renderCoffeeCard();
+    if (state.calOpen) renderCalendarModal();
   }
 
   /* 8B. WSKAŹNIKI PRZEWINIĘCIA (BEZ LAYOUT THRASHING) */
@@ -6770,7 +7385,7 @@ input[type="range"].rng::-moz-range-thumb {
       const roots = [$(`tab-${state.tab}`)];
       if (state.tab === 'shelf') roots.push($('shelfToolbar'));
       if (state.tab === 'journal' && state.journalSub === 'hist') roots.push($('histToolbar'));
-      if (state.ctxOpen) roots.push($('ctxDrawer'));
+      if (state.coffeeCardId) roots.push($('ccBody'));
       const reads = [];
       for (const root of roots) {
         if (!root) continue;
@@ -6854,7 +7469,7 @@ input[type="range"].rng::-moz-range-thumb {
 
   function setTab(t, swipeDir = 0, animate = true) {
     state.tab = t;
-    setCtxDrawer(false); setPresetMenu(false); setJournalMenu(false);
+    setPresetMenu(false); setJournalMenu(false);
     $('appShell').classList.toggle('brew-mode', t === 'brew');
     TAB_ORDER.forEach((k) => {
       const el = $(`tab-${k}`);
@@ -6894,17 +7509,6 @@ input[type="range"].rng::-moz-range-thumb {
   }
   const setPresetMenu = (open) => setFabMenu('presetMenuOpen', 'recipePresetMenu', 'btnTogglePresetMenu', 'presetMenuIcon', '#icoBolt', open);
   const setJournalMenu = (open) => setFabMenu('journalMenuOpen', 'journalFabMenu', 'btnToggleJournalMenu', 'journalMenuIcon', '#icoDots', open);
-
-  function setCtxDrawer(open) {
-    const c = getActive();
-    state.ctxOpen = Boolean(open && c);
-    if (state.ctxOpen) renderCtxDrawer(c);
-    setFoldOpen('ctxDrawer', state.ctxOpen);
-    $('ctxBackdrop')?.classList.toggle('open', state.ctxOpen);
-    $('ctxBackdrop')?.setAttribute('aria-hidden', String(!state.ctxOpen));
-    $('btnCtxPill').classList.toggle('open', state.ctxOpen);
-    $('btnCtxPill').setAttribute('aria-expanded', String(state.ctxOpen));
-  }
 
   function toggleDualView(isFirst, viewA, viewB, btnA, btnB, withAria = false) {
     show(viewA, isFirst); show(viewB, !isFirst);
@@ -6985,12 +7589,260 @@ input[type="range"].rng::-moz-range-thumb {
     updateModalLogRatio();
   }
 
-  function openAddLogModal(editEntry = null) {
+  const PL_MONTHS_FULL = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
+
+  function parseLogDateTimeToTs(dateStr, hourStr, fallbackDateKey = null) {
+    const ds = String(dateStr || '').trim();
+    const hs = String(hourStr || '').trim();
+    const now = new Date();
+    let y = null, m = null, d = null;
+
+    let match = ds.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+    if (match) { d = parseInt(match[1], 10); m = parseInt(match[2], 10); y = parseInt(match[3], 10); }
+    else if ((match = ds.match(/^(\d{1,2})\.(\d{1,2})$/))) {
+      d = parseInt(match[1], 10); m = parseInt(match[2], 10);
+      y = fallbackDateKey && /^\d{4}-/.test(fallbackDateKey) ? parseInt(fallbackDateKey.slice(0, 4), 10) : now.getFullYear();
+    } else if ((match = ds.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) {
+      y = parseInt(match[1], 10); m = parseInt(match[2], 10); d = parseInt(match[3], 10);
+    } else if (fallbackDateKey && (match = fallbackDateKey.match(/^(\d{4})-(\d{2})-(\d{2})$/))) {
+      y = parseInt(match[1], 10); m = parseInt(match[2], 10); d = parseInt(match[3], 10);
+    }
+    if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > 31) return null;
+
+    let hh = now.getHours(), mm = now.getMinutes();
+    const hm = hs.match(/^(\d{1,2}):(\d{1,2})$/);
+    if (hm) {
+      hh = clamp(parseInt(hm[1], 10), 0, 23);
+      mm = clamp(parseInt(hm[2], 10), 0, 59);
+    } else {
+      const key = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      if (key !== toLocalDateKey(now.getTime())) { hh = 9; mm = 0; }
+    }
+    const dt = new Date(y, m - 1, d, hh, mm, 0, 0);
+    return Number.isNaN(dt.getTime()) ? null : dt.getTime();
+  }
+
+  function calcBrewStreak(logsByDay) {
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    let cur = todayMid;
+    if (!logsByDay.has(toLocalDateKey(cur))) cur -= 86400000;
+    let streak = 0;
+    while (logsByDay.has(toLocalDateKey(cur))) {
+      streak++;
+      cur -= 86400000;
+    }
+    return streak;
+  }
+
+  function openCalendarModal(dateKey = null) {
+    const targetKey = (dateKey && /^\d{4}-\d{2}-\d{2}$/.test(dateKey)) ? dateKey : toLocalDateKey(Date.now());
+    const [y, m] = targetKey.split('-').map(Number);
+    state.calYear = y;
+    state.calMonth = m - 1;
+    state.calSelectedKey = targetKey;
+    state.calAnimDir = 0;
+    state.calOpen = true;
+    renderCalendarModal();
+    openModal('modalCalendar');
+  }
+
+  function renderCalendarModal() {
+    const host = $('calBody');
+    if (!host) return;
+    const coffeeMap = new Map(state.coffees.map((c) => [c.id, c]));
+    const logsByDay = new Map();
+    for (const l of state.logs) {
+      const k = toLocalDateKey(l.createdAt);
+      if (!k) continue;
+      if (!logsByDay.has(k)) logsByDay.set(k, []);
+      logsByDay.get(k).push(l);
+    }
+    const extrasByDay = new Map();
+    for (const ex of state.caffeineExtras) {
+      const k = toLocalDateKey(ex.createdAt);
+      if (!k) continue;
+      if (!extrasByDay.has(k)) extrasByDay.set(k, []);
+      extrasByDay.get(k).push(ex);
+    }
+    const roastsByDay = new Map();
+    const addedByDay = new Map();
+    for (const c of state.coffees) {
+      if (c.roastDate && /^\d{4}-\d{2}-\d{2}$/.test(c.roastDate)) {
+        if (!roastsByDay.has(c.roastDate)) roastsByDay.set(c.roastDate, []);
+        roastsByDay.get(c.roastDate).push(c);
+      }
+      const ak = toLocalDateKey(c.createdAt);
+      if (ak) {
+        if (!addedByDay.has(ak)) addedByDay.set(ak, []);
+        addedByDay.get(ak).push(c);
+      }
+    }
+
+    const y = state.calYear, m = state.calMonth;
+    const todayKey = toLocalDateKey(Date.now());
+    const selKey = state.calSelectedKey || todayKey;
+    const caffOn = Boolean(state.settings.caffeineEnabled);
+    const caffLimit = normCaffLimit(state.settings.caffeineDailyLimit);
+    const monthPfx = `${y}-${String(m + 1).padStart(2, '0')}-`;
+
+    let monthBrews = 0, monthActiveDays = 0, monthRatedSum = 0, monthRatedCnt = 0, monthCaffSum = 0, monthCaffDays = 0, monthDialed = 0;
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    for (let d = 1; d <= daysInMonth; d++) {
+      const k = `${monthPfx}${String(d).padStart(2, '0')}`;
+      const dLogs = logsByDay.get(k) || [];
+      const dEx = extrasByDay.get(k) || [];
+      if (dLogs.length) {
+        monthActiveDays++;
+        monthBrews += dLogs.length;
+        for (const l of dLogs) {
+          if (l.rating > 0) { monthRatedSum += l.rating; monthRatedCnt++; }
+          const cf = coffeeMap.get(l.coffeeId);
+          if (cf?.dialedIn && String(cf.dialedIn.logId) === String(l.id)) monthDialed++;
+        }
+      }
+      if (caffOn && (dLogs.length || dEx.length)) {
+        const dayMg = dLogs.reduce((s, l) => s + getLogCaffeineMg(l, coffeeMap), 0) + dEx.reduce((s, x) => s + (Number(x.caffeineMg) || 0), 0);
+        if (dayMg > 0) { monthCaffSum += dayMg; monthCaffDays++; }
+      }
+    }
+    const streak = calcBrewStreak(logsByDay);
+    const avgStarTxt = monthRatedCnt ? `★ ${(monthRatedSum / monthRatedCnt).toFixed(1)}` : '—';
+    const avgCaffTxt = monthCaffDays ? `${Math.round(monthCaffSum / monthCaffDays)} mg` : '—';
+
+    const statsHtml = `<div class="cal-stats">
+      <div class="cal-stat"><span class="sub-xs">Parzenia</span><strong class="fs13 mono">${monthBrews}</strong></div>
+      <div class="cal-stat"><span class="sub-xs">Dni</span><strong class="fs13 mono">${monthActiveDays}/${daysInMonth}</strong></div>
+      <div class="cal-stat"><span class="sub-xs">Śr. ocena</span><strong class="fs13 mono c-acc">${avgStarTxt}</strong></div>
+      <div class="cal-stat"><span class="sub-xs">${caffOn ? 'Śr. kofeina' : 'Seria'}</span><strong class="fs13 mono ${caffOn ? 'c-acc2' : 'c-ai'}">${caffOn ? avgCaffTxt : `${streak} d`}</strong></div>
+    </div>`;
+
+    const firstDow = (new Date(y, m, 1).getDay() + 6) % 7; // Pn = 0 .. Nd = 6
+    const totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+    const gridStart = new Date(y, m, 1 - firstDow);
+    const cells = [];
+    for (let i = 0; i < totalCells; i++) {
+      const dt = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+      const key = toLocalDateKey(dt.getTime());
+      const isOut = dt.getMonth() !== m;
+      const dLogs = logsByDay.get(key) || [];
+      const dEx = extrasByDay.get(key) || [];
+      const dRoasts = roastsByDay.get(key) || [];
+      const hasDialed = dLogs.some((l) => {
+        const cf = coffeeMap.get(l.coffeeId);
+        return Boolean(cf?.dialedIn && String(cf.dialedIn.logId) === String(l.id));
+      });
+      const dayMg = caffOn
+        ? dLogs.reduce((s, l) => s + getLogCaffeineMg(l, coffeeMap), 0) + dEx.reduce((s, x) => s + (Number(x.caffeineMg) || 0), 0)
+        : 0;
+      const overCaff = caffOn && caffLimit > 0 && dayMg > caffLimit;
+      const heat = dLogs.length >= 3 ? ' heat-3' : dLogs.length === 2 ? ' heat-2' : dLogs.length === 1 ? ' heat-1' : '';
+      const dots = [
+        dLogs.length ? '<span class="cal-dot acc"></span>' : '',
+        hasDialed ? '<span class="cal-dot dl"></span>' : '',
+        dRoasts.length ? '<span class="cal-dot ai"></span>' : '',
+        overCaff ? '<span class="cal-dot warn"></span>' : '',
+      ].filter(Boolean).join('');
+      cells.push(`<button type="button" data-cal-day="${key}" class="cal-day${heat}${isOut ? ' is-out' : ''}${key === todayKey ? ' is-today' : ''}${key === selKey ? ' is-selected' : ''}" aria-label="${esc(key)}${dLogs.length ? `, ${dLogs.length} parzeń` : ''}">
+        <span class="cal-day-num mono">${dt.getDate()}</span>
+        <span class="cal-dots">${dots}</span>
+      </button>`);
+    }
+
+    const animCls = state.calAnimDir > 0 ? ' slide-r' : (state.calAnimDir < 0 ? ' slide-l' : '');
+    const navHtml = `<div class="cal-nav">
+      <button type="button" data-cal-nav="-1" class="btn-icon btn-icon-sm" aria-label="Poprzedni miesiąc">‹</button>
+      <div class="col-xs gap1 ai-c min0 f1">
+        <strong class="fs15 fw8">${PL_MONTHS_FULL[m]} ${y}</strong>
+        ${streak > 0 ? `<span class="sub-xs mono c-ai">Aktualna seria: ${streak} ${plPlural(streak, 'dzień', 'dni', 'dni')}${monthDialed ? ` · ${monthDialed}× wzorzec` : ''}</span>` : ''}
+      </div>
+      <button type="button" data-cal-nav="1" class="btn-icon btn-icon-sm" aria-label="Następny miesiąc">›</button>
+    </div>`;
+
+    const gridHtml = `
+      <div class="cal-weekdays">${['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'].map((wd) => `<span class="sub-xs ta-c fw7">${wd}</span>`).join('')}</div>
+      <div class="cal-grid${animCls}">${cells.join('')}</div>
+      <div class="hist-trend-leg mono">
+        <span><span class="cal-dot acc" style="display:inline-block;margin-right:4px"></span>Parzenie</span>
+        <span><span class="cal-dot dl" style="display:inline-block;margin-right:4px"></span>Wzorzec</span>
+        <span><span class="cal-dot ai" style="display:inline-block;margin-right:4px"></span>Palenie paczki</span>
+        ${caffOn && caffLimit > 0 ? '<span><span class="cal-dot warn" style="display:inline-block;margin-right:4px"></span>> limit</span>' : ''}
+      </div>`;
+
+    // Panel wybranego dnia
+    const [sy, sm, sd] = selKey.split('-').map(Number);
+    const selDate = new Date(sy, sm - 1, sd);
+    const selTitleRaw = selDate.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const selTitle = selTitleRaw.charAt(0).toUpperCase() + selTitleRaw.slice(1);
+    const selLogs = [...(logsByDay.get(selKey) || [])].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const selExtras = extrasByDay.get(selKey) || [];
+    const selRoasts = roastsByDay.get(selKey) || [];
+    const selAdded = addedByDay.get(selKey) || [];
+    const selV60Mg = caffOn ? selLogs.reduce((s, l) => s + getLogCaffeineMg(l, coffeeMap), 0) : 0;
+    const selExtraMg = caffOn ? selExtras.reduce((s, x) => s + (Number(x.caffeineMg) || 0), 0) : 0;
+    const selTotMg = selV60Mg + selExtraMg;
+    const selOver = caffOn && caffLimit > 0 && selTotMg > caffLimit;
+
+    const brewsHtml = selLogs.length ? selLogs.map((l) => {
+      const cf = coffeeMap.get(l.coffeeId);
+      const hm = new Date(l.createdAt).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+      const starsHtml = renderStarsHtml(l.rating);
+      const { line1 } = formatBrewLines(l, coffeeMap);
+      const nameHtml = cf
+        ? `<button type="button" data-cal-coffee="${esc(cf.id)}" class="log-coffee-btn fs13 fw8 ellip">${esc(l.coffeeName)}</button>`
+        : `<strong class="fs13 fw8 ellip">${esc(l.coffeeName)}</strong>`;
+      return `<div class="cal-brew-row">
+        <div class="row gap6">
+          <div class="wrap gap5 min0 f1 ai-c">
+            <span class="sub-xs mono">${esc(hm)}</span>
+            ${starsHtml ? `<span class="f0">${starsHtml}</span>` : ''}
+          </div>
+          <button type="button" data-cal-jump-log="${esc(l.id)}" class="btn-link sub-xs c-acc fw7 f0">Wpis →</button>
+        </div>
+        ${nameHtml}
+        <span class="sub-xs mono trunc c-mut">${line1}</span>
+      </div>`;
+    }).join('') : '<p class="sub-xs c-mut">Brak zapisanych parzeń V60 w tym dniu.</p>';
+
+    const extrasHtml = (caffOn && selExtras.length) ? `<div class="col-xs gap4">
+      <span class="lbl">Kofeina poza V60</span>
+      ${selExtras.map((ex) => `<div class="caff-extra-row"><span class="ellip f1">${esc(ex.label)}</span><strong class="mono c-acc2 f0">+${ex.caffeineMg} mg</strong></div>`).join('')}
+    </div>` : '';
+
+    const coffeeEvents = [
+      ...selRoasts.map((c) => ({ c, tag: `${ICONS.leaf} Palenie`, cls: 'badge-ai' })),
+      ...selAdded.map((c) => ({ c, tag: `${ICONS.cup} Dodana na półkę`, cls: 'badge-muted' })),
+    ];
+    const eventsHtml = coffeeEvents.length ? `<div class="col-xs gap4">
+      <span class="lbl">Paczki kawy</span>
+      ${coffeeEvents.map((ev) => `<button type="button" data-cal-coffee="${esc(ev.c.id)}" class="row-item clickable p-compact">
+        <span class="fs12 fw7 ellip f1">${esc(ev.c.name)}</span>
+        <span class="badge ${ev.cls} f0">${ev.tag}</span>
+      </button>`).join('')}
+    </div>` : '';
+
+    const dayPanelHtml = `<div class="cal-day-panel">
+      <div class="row gap6">
+        <strong class="fs13 fw8 min0 f1">${esc(selTitle)}</strong>
+        ${caffOn && selTotMg > 0 ? `<span class="badge ${selOver ? 'badge-bad' : 'badge-acc'} mono f0">${ICONS.bolt} ${selTotMg}${caffLimit > 0 ? `/${caffLimit}` : ''} mg</span>` : ''}
+      </div>
+      ${brewsHtml}
+      ${extrasHtml}
+      ${eventsHtml}
+      <button type="button" data-cal-add-log="${selKey}" class="btn btn-sec btn-sm w100">+ Dodaj parzenie z tego dnia</button>
+    </div>`;
+
+    host.innerHTML = `${navHtml}${statsHtml}${gridHtml}${dayPanelHtml}`;
+    state.calAnimDir = 0;
+  }
+
+  function openAddLogModal(editEntry = null, presetDateKey = null) {
     if (!state.coffees.length && !editEntry) {
       toast('Dodaj najpierw kawę na Półce, aby zapisać wpis w historii.', 'warn', 3200);
       openAddCoffeeModal(null); return;
     }
     state.editingLogId = editEntry ? String(editEntry.id) : null;
+    state.modalLogPresetDateKey = (!editEntry && presetDateKey && /^\d{4}-\d{2}-\d{2}$/.test(presetDateKey)) ? presetDateKey : null;
     $('mLogT').textContent = editEntry ? 'Szczegóły i edycja parzenia V60' : '+ Dodaj wpis parzenia V60';
     $('mLogSub').textContent = editEntry ? 'Pełny podgląd zapisanych parametrów, korekty smaku, oceny i notatek' : 'Zapisz wcześniejsze lub zewnętrzne parzenie bezpośrednio do historii';
     $('btnSaveModalLog').textContent = editEntry ? '✓ Zapisz zmiany' : '✓ Dodaj wpis do historii';
@@ -7054,6 +7906,13 @@ input[type="range"].rng::-moz-range-thumb {
       show('mLogModeBadge', false); show('mLogPlanBadge', false);
       setFoldOpen('mLogFixSection', false); setFoldOpen('mLogManualSplitsSection', false);
       populateModalLogForCoffee(active);
+      if (state.modalLogPresetDateKey) {
+        const [py, pm, pd] = state.modalLogPresetDateKey.split('-');
+        $('mLogDateInput').value = `${pd}.${pm}.${py}`;
+        $('mLogHourInput').value = state.modalLogPresetDateKey === toLocalDateKey(now.getTime())
+          ? now.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })
+          : '09:00';
+      }
     }
     renderModalLogControls();
     openModal('modalAddLog');
@@ -7106,9 +7965,12 @@ input[type="range"].rng::-moz-range-thumb {
 
     const sharePct = normSharePct(state.modalLogSharePct);
     const caffeineMg = estimateBrewCaffeine(coffee, vals.dose, sharePct).mg;
+    const newLogTs = existing
+      ? existing.createdAt
+      : (parseLogDateTimeToTs($('mLogDateInput').value.trim(), $('mLogHourInput').value.trim(), state.modalLogPresetDateKey) || Date.now());
     const entry = normLog({
       id: existing ? existing.id : String(Date.now()),
-      createdAt: existing ? existing.createdAt : Date.now(),
+      createdAt: newLogTs,
       coffeeId: coffee ? coffee.id : existing.coffeeId,
       coffeeName: coffee ? coffee.name : existing.coffeeName,
       roaster: coffee ? coffee.roaster : (existing.roaster || ''),
@@ -7135,7 +7997,10 @@ input[type="range"].rng::-moz-range-thumb {
         if (diff > 0) deductCoffeeBagStock(coffee, diff);
         else refundCoffeeBagStock(coffee, -diff);
       }
-    } else state.logs.unshift(entry);
+    } else {
+      state.logs.unshift(entry);
+      state.logs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
 
     if (coffee) {
       if (state.modalLogDialed) coffee.dialedIn = buildDialedFromLog(entry);
@@ -7181,6 +8046,271 @@ input[type="range"].rng::-moz-range-thumb {
     refreshUI();
   }
 
+  function toggleArchiveCoffee(coffee, { animateShelf = false } = {}) {
+    if (!coffee) return;
+    coffee.isArchived = !coffee.isArchived;
+    if (coffee.isArchived && state.activeCoffeeId === coffee.id) {
+      swReset(false);
+      resetBrewCaptureState();
+      state.activeCoffeeId = state.recipeCoffeeId = state.coffees.find((x) => !x.isArchived && x.id !== coffee.id)?.id || null;
+      syncDraftFromCoffee(getActive());
+    } else if (!coffee.isArchived && !state.activeCoffeeId) {
+      state.activeCoffeeId = state.recipeCoffeeId = coffee.id;
+      syncDraftFromCoffee(coffee);
+    }
+    markDirtyExcept(animateShelf ? 'shelf' : null);
+    persistState();
+    renderHeader();
+    if (animateShelf && $('shelfList')) animateListFlip($('shelfList'), '.coffee-card[data-id]', 'data-id', renderShelf, { pulseId: coffee.id });
+    else renderActiveTab(false);
+    toast(coffee.isArchived ? `Oznaczono „${coffee.name}” jako skończoną.` : `Przywrócono „${coffee.name}” na półkę.`, 'info');
+  }
+
+  function deleteCoffeeById(coffee) {
+    if (!coffee) return;
+    const wasActive = state.activeCoffeeId === coffee.id;
+    if (wasActive) { swReset(false); resetBrewCaptureState(); }
+    state.coffees = state.coffees.filter((x) => x.id !== coffee.id);
+    if (wasActive) {
+      const next = state.coffees.find((x) => !x.isArchived) || state.coffees[0] || null;
+      state.activeCoffeeId = state.recipeCoffeeId = next ? next.id : null;
+      syncDraftFromCoffee(next);
+    } else if (state.recipeCoffeeId === coffee.id) state.recipeCoffeeId = state.activeCoffeeId;
+    persistState(true);
+    refreshUI();
+    toast(`Usunięto „${coffee.name}”.`, 'info');
+  }
+
+  function openCoffeeLogs(coffee) {
+    if (!coffee) return;
+    if (coffee.isArchived) {
+      state.histFilter = 'all';
+      state.histRoasterFilter = 'all';
+      state.histSearch = coffee.name;
+      $('histSearch').value = coffee.name;
+    } else {
+      if (coffee.id !== state.activeCoffeeId) selectCoffee(coffee.id, { resetBrew: false });
+      state.histFilter = 'active';
+      state.histSearch = '';
+      $('histSearch').value = '';
+    }
+    state.dirty.journal = true;
+    setTab('journal');
+    setJournalSub('hist');
+  }
+
+  function openCoffeeCard(coffeeId, context = 'shelf') {
+    const c = state.coffees.find((x) => x.id === coffeeId);
+    if (!c) return;
+    state.coffeeCardId = c.id;
+    state.coffeeCardContext = context;
+    state.coffeeCardDelAsk = false;
+    renderCoffeeCard();
+    openModal('modalCoffeeCard');
+    scheduleOverflowRefresh();
+  }
+
+  function renderCoffeeCard() {
+    const c = state.coffees.find((x) => x.id === state.coffeeCardId);
+    if (!c) { closeModal('modalCoffeeCard', true); return; }
+
+    const rm = ROAST_META[c.roastLevel] || ROAST_META.medium;
+    const fresh = getFreshnessInfo(c.roastDate);
+    const vb = getVerBadgeInfo(c);
+    const bag = getBagStockMeta(c);
+    const p = c.params, dl = c.dialedIn;
+    const cLogs = state.logs.filter((l) => l.coffeeId === c.id);
+    const rated = cLogs.filter((l) => l.rating > 0);
+    const avgRating = rated.length ? (rated.reduce((a, b) => a + b.rating, 0) / rated.length).toFixed(1) : null;
+
+    const headEl = $('ccHead');
+    if (headEl) {
+      headEl.setAttribute('data-roast', c.roastLevel || 'medium');
+      if (!headEl.querySelector('.cc-v60-wm')) headEl.insertAdjacentHTML('afterbegin', V60_SPIRAL_WM_SVG.replace('today-v60-wm', 'today-v60-wm cc-v60-wm'));
+    }
+    $('ccName').textContent = c.name;
+    $('ccKicker').innerHTML = `
+      <span class="rec-roaster-lbl">${esc(c.roaster)}</span>
+      <span class="rec-kicker-dot" aria-hidden="true">·</span>
+      <span class="rec-roast-inline">${esc(c.roastLabel || rm.label)}</span>
+      ${fresh ? `<span class="badge ${fresh.cls} mono rec-fresh-inline" title="${esc(fresh.label)}">${fresh.shortHtml || fresh.html}</span>` : ''}
+      ${c.isArchived ? `<span class="badge badge-muted rec-fresh-inline">${ICONS.archiveSm} Skończona</span>` : ''}`;
+
+    const favBtn = $('btnCcFav');
+    if (favBtn) {
+      favBtn.classList.toggle('on', Boolean(c.isFavorite));
+      favBtn.textContent = c.isFavorite ? '★' : '☆';
+      favBtn.setAttribute('aria-pressed', String(Boolean(c.isFavorite)));
+      favBtn.title = c.isFavorite ? 'Usuń z ulubionych' : 'Dodaj do ulubionych';
+    }
+
+    const notesHtml = c.tastingNotes.length
+      ? `<div class="cc-section"><span class="lbl">Nuty sensoryczne</span><div class="rec-notes-row">${c.tastingNotes.map((n) => `<span class="note-tag">${esc(n)}</span>`).join('')}</div></div>`
+      : '';
+
+    const caff = getCoffeeCaffeineMgPerGram(c);
+    const hasExplicitCaff = c.caffeineMgPerGram != null || c.caffeineMgPer15g != null;
+    const passportFields = [
+      c.origin ? { lbl: 'Pochodzenie', val: esc(c.origin) } : null,
+      c.process && c.process !== 'Niepodana' ? { lbl: 'Obróbka', val: esc(c.process) } : null,
+      c.variety ? { lbl: 'Odmiana', val: esc(c.variety) } : null,
+      c.altitude ? { lbl: 'Wysokość', val: esc(c.altitude) } : null,
+      c.scaScore !== null ? { lbl: 'Punktacja SCA', val: `${esc(c.scaScore)} pkt`, mono: true } : null,
+      c.roastDate ? {
+        lbl: 'Data palenia',
+        val: `${esc(c.roastDate)}${fresh && !fresh.isMonthOnly && fresh.days !== null ? ` (${fresh.days} d)` : (fresh?.label ? ` (${esc(fresh.label)})` : '')}`,
+        mono: true,
+      } : null,
+      (state.settings.caffeineEnabled || hasExplicitCaff) ? {
+        lbl: 'Kofeina ziarna',
+        val: `${caff.estimated ? '~' : ''}${caff.mgPerG.toFixed(1)} mg/g · ~${Math.round(caff.mgPerG * 15)} mg/15g${caff.estimated ? ' (szac.)' : ''}`,
+        mono: true,
+        wide: true,
+      } : null,
+    ].filter(Boolean);
+
+    const passportHtml = passportFields.length ? `
+      <div class="cc-section">
+        <span class="lbl">Paszport ziarna</span>
+        <div class="cc-grid">
+          ${passportFields.map((f) => `
+            <div class="cc-field${f.wide ? ' wide' : ''}">
+              <span class="sub-xs">${f.lbl}</span>
+              <strong class="fs12 fw7 lh12${f.mono ? ' mono' : ''}">${f.val}</strong>
+            </div>`).join('')}
+        </div>
+      </div>` : '';
+
+    let bagHtml = '';
+    if (bag) {
+      const notEnough = !bag.isEmpty && bag.dose > bag.rem;
+      const cupWord = plPlural(bag.cupsLeft, 'porcja', 'porcje', 'porcji');
+      bagHtml = `<div class="bag-stock-wrap ${bag.isLow ? 'is-low' : bag.isWarn ? 'is-warn' : ''}">
+        <div class="row fs11">
+          <span class="fw7 ${bag.isLow ? 'c-bad' : bag.isWarn ? 'c-warn' : 'c-txt'}">Zapas paczki: ${fmtDose(bag.rem)} g / ${bag.bagGrams} g</span>
+          <span class="mono sub-xs fw7">${bag.isEmpty ? 'Paczka pusta' : (notEnough ? `Za mało na ${fmtDose(bag.dose)} g!` : `~${bag.cupsLeft} ${cupWord}`)}</span>
+        </div>
+        <div class="bag-bar-track"><div class="bag-bar-fill" style="width:${bag.pctLeft}%"></div></div>
+      </div>`;
+    }
+
+    const logsHtml = cLogs.length ? `
+      <button type="button" data-cc-act="logs" class="row-item clickable p-compact">
+        <span class="fs12 fw7">${ICONS.cup} Historia parzeń: <strong class="mono">${cLogs.length}</strong> ${plPlural(cLogs.length, 'wpis', 'wpisy', 'wpisów')}${avgRating ? ` · <span class="c-acc">★ ${avgRating}</span>` : ''}</span>
+        <span class="sub-xs fw7 c-acc">Dziennik →</span>
+      </button>` : '';
+
+    let dialedHtml = '';
+    if (dl) {
+      const dlGrind = state.settings.kg79Enabled
+        ? esc(compactClicksText(dl.grinderClicks || mapUmToKg79(dl.grindUm, kgOff()).shortLabel))
+        : `${dl.grindUm} µm`;
+      const dlTime = dl.brewTimeSec > 0 ? ` · ${fmtMMSS(dl.brewTimeSec)}` : '';
+      const dlRating = dl.rating > 0 ? ` · ★ ${dl.rating}` : '';
+      dialedHtml = `<div class="cc-dialed-box">
+        <div class="row gap6">
+          <span class="lbl c-dl">${ICONS.target} Twój wzorzec</span>
+          ${dlRating ? `<span class="sub-xs mono c-dl fw7">★ ${dl.rating}/5</span>` : ''}
+        </div>
+        <span class="sub-xs mono c-txt fw7 lh14">${fmtDose(dl.dose)}g/${dl.water}ml (1:${dl.ratio.toFixed(1)}) · ${dl.temp}°C · ${dlGrind} · ${esc(getProfileName(dl.pourProfile))}${hasMilk(dl) ? ` · +${dl.milkMl}ml ${ICONS.milk}` : ''}${dlTime}</span>
+      </div>`;
+    }
+
+    const curGrind = state.settings.kg79Enabled
+      ? esc(compactClicksText(getEffectiveGrinderDisplay(c) || mapUmToKg79(p.grindUm, kgOff()).shortLabel))
+      : `${p.grindUm} µm`;
+    const curParamsHtml = `<div class="row-item p-compact col-xs gap2 ai-s">
+      <span class="sub-xs">Bieżące ustawienia receptury</span>
+      <span class="sub-xs mono c-txt fw7 lh14">${fmtDose(p.dose)}g / ${getWater(c)}ml (1:${p.ratio.toFixed(1)}) · ${p.tempC}°C · ${curGrind} (${p.grindUm} µm) · ${esc(getProfileName(p.profile))}${hasMilk(p) ? ` · +${p.milkMl}ml ${ICONS.milk}` : ''}</span>
+    </div>`;
+
+    const fixHtml = c.suggestedFix ? `<div class="row-item fix-banner col-xs gap2 ai-s" style="padding:7px 9px">
+      <span class="fs11 fw8 c-fix">${ICONS.bulb} Oczekująca korekta: ${esc(c.suggestedFix.title)}</span>
+      <span class="sub-xs mono c-txt lh14">${esc(c.suggestedFix.summary)}</span>
+    </div>` : '';
+
+    const statusBlock = (bagHtml || logsHtml || dialedHtml || curParamsHtml || fixHtml) ? `
+      <div class="cc-section">
+        <span class="lbl">Stan paczki i parzenia</span>
+        ${bagHtml}${logsHtml}${dialedHtml}${curParamsHtml}${fixHtml}
+      </div>` : '';
+
+    const recKg79 = state.settings.kg79Enabled ? compactClicksText(mapUmToKg79(c.grindRecommendedUm, kgOff()).shortLabel) : '';
+    const windowsHtml = `
+      <div class="cc-section">
+        <span class="lbl c-acc">✦ Profil i strategia V60</span>
+        <div class="rec-strat-box"><p class="fs12 lh14 c-txt">${esc(c.strategySummary)}</p></div>
+        <div class="cc-win-grid">
+          <div class="cc-win-cell">
+            <span class="sub-xs">Ratio</span>
+            <strong class="fs12 mono c-ai">1:${c.ratioRecommended.toFixed(1)}</strong>
+            <span class="sub-xs mono">1:${c.ratioMin.toFixed(1)}–${c.ratioMax.toFixed(1)}</span>
+          </div>
+          <div class="cc-win-cell">
+            <span class="sub-xs">Temperatura</span>
+            <strong class="fs12 mono c-ai">${c.tempRecommended}°C</strong>
+            <span class="sub-xs mono">${c.tempMin}–${c.tempMax}°C</span>
+          </div>
+          <div class="cc-win-cell">
+            <span class="sub-xs">Mielenie</span>
+            <strong class="fs12 mono c-ai">${recKg79 ? esc(recKg79) : `${c.grindRecommendedUm} µm`}</strong>
+            <span class="sub-xs mono">${c.grindMinUm}–${c.grindMaxUm} µm</span>
+          </div>
+        </div>
+        <div class="row-item p-compact">
+          <span class="sub-xs">Rekomendowany profil zalewania</span>
+          <strong class="fs12 fw7">${esc(getProfileName(c.pourProfile))}</strong>
+        </div>
+        ${c.checklistExtras.length ? `
+          <div class="cc-tips">
+            ${c.checklistExtras.map((tip) => `<div class="cc-tip-item"><span class="cc-tip-dot" aria-hidden="true"></span><span>${esc(tip)}</span></div>`).join('')}
+          </div>` : ''}
+      </div>`;
+
+    const sourcesHtml = `
+      <div class="cc-section">
+        <div class="row gap6">
+          <span class="lbl">Weryfikacja i źródła</span>
+          <span class="badge ${vb.cls}">${vb.html}</span>
+        </div>
+        ${c.verificationNote ? `<p class="sub-xs lh14">${esc(c.verificationNote)}</p>` : ''}
+        ${c.sources.length ? `<div class="col-xs">${c.sources.map((s) =>
+          `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="row-item src-link"><span class="trunc">${esc(formatSourceLabel(s))}</span><span aria-hidden="true">↗</span></a>`
+        ).join('')}</div>` : ''}
+      </div>`;
+
+    $('ccBody').innerHTML = `${notesHtml}${passportHtml}${statusBlock}${windowsHtml}${sourcesHtml}`;
+    renderCoffeeCardFooter(c);
+  }
+
+  function renderCoffeeCardFooter(c) {
+    const foot = $('ccFoot');
+    if (!foot || !c) return;
+    const isSameRecipeCoffee = state.coffeeCardContext === 'recipe' && getRecipeCoffee()?.id === c.id;
+    const isActive = c.id === state.activeCoffeeId;
+
+    const mainBtns = [];
+    if (!c.isArchived) {
+      mainBtns.push(`<button type="button" data-cc-act="brew" class="btn btn-primary f1">${svgIco('icoPlay', 13)} Parz →</button>`);
+      if (!isActive) mainBtns.push(`<button type="button" data-cc-act="activate" class="btn btn-sec f0">☆ Aktywuj</button>`);
+    } else {
+      mainBtns.push(`<button type="button" data-cc-act="archive" class="btn btn-primary f1">${ICONS.resetSm} Przywróć na półkę</button>`);
+    }
+    if (!isSameRecipeCoffee) mainBtns.push(`<button type="button" data-cc-act="recipe" class="btn btn-sec f0">Receptura</button>`);
+    if (state.coffeeCardContext === 'topbar') mainBtns.push(`<button type="button" data-cc-act="go-shelf" class="btn btn-ghost f0">Zmień</button>`);
+
+    const utilHtml = state.coffeeCardDelAsk
+      ? `<div class="cc-foot-main"><button type="button" data-cc-act="del-yes" class="btn btn-del btn-sm f1">✓ Potwierdź usunięcie</button><button type="button" data-cc-act="del-no" class="btn btn-sec btn-sm f0">Anuluj</button></div>`
+      : `<div class="cc-foot-util">
+          <button type="button" data-cc-act="copy" class="cc-util-btn" title="Kopiuj przepis V60">${svgIco('icoCopy', 12)}<span>Przepis</span></button>
+          <button type="button" data-cc-act="edit" class="cc-util-btn">${svgIco('icoEdit', 12)}<span>Edytuj</span></button>
+          ${c.isArchived ? '' : `<button type="button" data-cc-act="archive" class="cc-util-btn" title="Oznacz paczkę jako skończoną">${ICONS.archiveSm}<span>Skończona</span></button>`}
+          <button type="button" data-cc-act="del-ask" class="cc-util-btn danger">${svgIco('icoTrash', 12)}<span>Usuń</span></button>
+        </div>`;
+
+    foot.innerHTML = `<div class="cc-foot-main">${mainBtns.join('')}</div>${utilHtml}`;
+  }
+
   /* 9B. MODAL + DODAJ / AKTUALIZUJ KAWĘ */
   const setAddTab = (mode) => { state.addTab = mode; toggleDualView(mode === 'json', 'addPanelJson', 'addPanelManual', 'addTabJson', 'addTabManual', true); };
 
@@ -7194,12 +8324,14 @@ input[type="range"].rng::-moz-range-thumb {
   function clearManualForm() {
     state.duplicateCoffeeId = null;
     MANUAL_ROWS.forEach((r) => r.fields.forEach((f) => { $(f.id).value = f.type === 'select' ? 'medium' : ''; }));
-    show('manErr', false); show('manDupBox', false);
+    setFoldOpen('manErr', false); setFoldOpen('manDupBox', false);
   }
 
   function jumpToExistingCoffee(coffeeId) {
     const target = state.coffees.find((x) => x.id === coffeeId);
     if (!target) return;
+    state.returnToCoffeeCardId = null;
+    state.returnToCoffeeCardContext = null;
     closeModal('modalAdd');
     state.search = ''; state.roasterFilter = 'all'; state.filter = target.isArchived ? 'archived' : 'all';
     $('shelfSearch').value = '';
@@ -7310,7 +8442,7 @@ input[type="range"].rng::-moz-range-thumb {
     if (editCoffee) {
       $('mAddT').textContent = `Edytuj: ${editCoffee.name}`;
       $('mAddSub').textContent = 'Zaktualizuj profil JSON lub dane kawy (wzorzec 🎯 zostanie zachowany)';
-      show('addModeSeg', false); show('btnCopyEditRecipe', true); show('updateApplySlidersRow', true);
+      show('addModeSeg', false); show('updateApplySlidersRow', true);
       $('tglUpdateApplySliders').checked = false;
       $('btnSaveJsonCoffee').textContent = '✓ Zapisz aktualizację';
       syncBagStockInputs(editCoffee.bagGrams, editCoffee.remainingGrams);
@@ -7321,7 +8453,7 @@ input[type="range"].rng::-moz-range-thumb {
     } else {
       $('mAddT').textContent = '+ Dodaj kawę pod V60';
       $('mAddSub').textContent = 'Wklej profil kawy w formacie JSON lub uzupełnij ręcznie';
-      show('addModeSeg', true); show('btnCopyEditRecipe', false); show('updateApplySlidersRow', false);
+      show('addModeSeg', true); show('updateApplySlidersRow', false);
       $('btnSaveJsonCoffee').textContent = '✓ Zapisz na półce';
       syncBagStockInputs(null, null);
     }
@@ -7651,8 +8783,7 @@ input[type="range"].rng::-moz-range-thumb {
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       const openModals = Array.from(document.querySelectorAll('.modal-bg:not(.hidden)'));
-      if (openModals.length) { closeModal(openModals[openModals.length - 1].id); return; }
-      if (state.ctxOpen) setCtxDrawer(false);
+      if (openModals.length) closeModal(openModals[openModals.length - 1].id);
     });
     document.addEventListener('click', (e) => {
       const t = e.target;
@@ -7669,11 +8800,7 @@ input[type="range"].rng::-moz-range-thumb {
     });
 
     onClick([
-      ['btnCtxPill', () => (!getActive() ? openAddCoffeeModal(null) : setCtxDrawer(!state.ctxOpen))],
-      ['ctxBackdrop', () => setCtxDrawer(false)],
-      ['btnCtxGoShelf', () => { setCtxDrawer(false); setTab('shelf'); }],
-      ['btnCtxGoRecipe', () => { const ac = getActive(); if (ac) { state.recipeCoffeeId = ac.id; state.dirty.recipe = true; } setCtxDrawer(false); setTab('recipe'); }],
-      ['btnCtxCopyRecipe', () => { copyRecipeToClipboard(getActive()); setCtxDrawer(false); }],
+      ['btnCtxPill', () => { const ac = getActive(); if (!ac) openAddCoffeeModal(null); else openCoffeeCard(ac.id, 'topbar'); }],
       ['btnCycleTheme', () => { const next = THEMES[(THEMES.findIndex((t) => t.id === state.theme) + 1) % THEMES.length]; applyTheme(next.id, true); toast(`Motyw: ${next.name}`, 'info', 1800); }],
       ['btnShelfFilterFab', () => { setToolbarMinimized('shelf', false); window.scrollTo({ top: 0, behavior: 'smooth' }); }],
       ['btnClearShelfTop', () => resetFilters('shelf')],
@@ -7684,11 +8811,9 @@ input[type="range"].rng::-moz-range-thumb {
       ['btnGoExistingCoffee', () => { if (state.duplicateCoffeeId) jumpToExistingCoffee(state.duplicateCoffeeId); }],
       ['btnManGoExisting', () => { if (state.duplicateCoffeeId) jumpToExistingCoffee(state.duplicateCoffeeId); }],
       ['btnCopyJsonTemplate', () => { if (copyTextFallback(buildAiPromptTemplate())) toast('Skopiowano szablon JSON dla AI do schowka!', 'ok', 2800); }],
-      ['btnCopyEditRecipe', () => copyRecipeToClipboard(state.editingCoffeeId ? state.coffees.find((x) => x.id === state.editingCoffeeId) : null)],
-      ['btnToggleStrat', () => { state.stratOpen = !state.stratOpen; renderRecipeMeta(getRecipeCoffee(), true); }],
-      ['btnToggleVer', () => { state.verOpen = !state.verOpen; renderRecipeMeta(getRecipeCoffee(), true); }],
+      ['btnToggleStrat', () => { state.stratOpen = !state.stratOpen; syncRecipeStrategyFold(); }],
+      ['btnRecipeOpenCard', () => { const c = getRecipeCoffee(); if (c) openCoffeeCard(c.id, 'recipe'); }],
       ['btnTogglePresetMenu', () => setPresetMenu(!state.presetMenuOpen)],
-      ['btnRecipeEditCoffee', () => { const c = getRecipeCoffee(); if (c) openAddCoffeeModal(c); }],
       ['btnRecipeFav', () => {
         const c = getRecipeCoffee(); if (!c) return;
         c.isFavorite = !c.isFavorite; persistState(); state.dirty.shelf = true;
@@ -7779,7 +8904,12 @@ input[type="range"].rng::-moz-range-thumb {
       }],
       ['subChkBtn', () => setBrewSub('chk')],
       ['subSwBtn', () => setBrewSub('sw')],
-      ['btnToggleChkTips', () => { state.chkTipsOpen = !state.chkTipsOpen; renderBrew(); }],
+      ['btnToggleChkTips', () => {
+        state.chkTipsOpen = !state.chkTipsOpen;
+        setFoldOpen('chkTipsBody', state.chkTipsOpen);
+        $('btnToggleChkTips')?.setAttribute('aria-expanded', String(state.chkTipsOpen));
+        if ($('chkTipsChev')) $('chkTipsChev').textContent = state.chkTipsOpen ? 'Zwiń ▴' : 'Rozwiń ▾';
+      }],
       ['btnChkCheckAll', () => {
         const keys = ['w', 'd', 'g', 'f'];
         if (hasMilk(getActive()?.params)) keys.push('m');
@@ -7855,54 +8985,9 @@ input[type="range"].rng::-moz-range-thumb {
       if (!coffee) return;
 
       if (act === 'fav') { coffee.isFavorite = !coffee.isFavorite; persistState(); animateListFlip($('shelfList'), '.coffee-card[data-id]', 'data-id', renderShelf, { pulseId: coffee.id }); return; }
-      if (act === 'archive') {
-        coffee.isArchived = !coffee.isArchived;
-        if (coffee.isArchived && state.activeCoffeeId === coffee.id) {
-          swReset(false);
-          resetBrewCaptureState();
-          state.activeCoffeeId = state.recipeCoffeeId = state.coffees.find((x) => !x.isArchived && x.id !== coffee.id)?.id || null;
-          syncDraftFromCoffee(getActive());
-        } else if (!coffee.isArchived && !state.activeCoffeeId) {
-          state.activeCoffeeId = state.recipeCoffeeId = coffee.id;
-          syncDraftFromCoffee(coffee);
-        }
-        markDirtyExcept('shelf'); persistState(); renderHeader();
-        animateListFlip($('shelfList'), '.coffee-card[data-id]', 'data-id', renderShelf, { pulseId: coffee.id });
-        toast(coffee.isArchived ? `Oznaczono „${coffee.name}” jako skończoną.` : `Przywrócono „${coffee.name}” na półkę.`, 'info');
-        return;
-      }
-      if (act === 'edit') { openAddCoffeeModal(coffee); return; }
-      if (act === 'del-ask' || act === 'del-no') {
-        const prev = state.delCoffeeId;
-        state.delCoffeeId = act === 'del-ask' ? coffee.id : null;
-        swapDelSlot($('shelfList'), 'data-id', prev, state.delCoffeeId, 'data-act', 'Usuń kawę'); return;
-      }
-      if (act === 'del-yes') {
-        const wasActive = state.activeCoffeeId === coffee.id;
-        if (wasActive) { swReset(false); resetBrewCaptureState(); }
-        state.coffees = state.coffees.filter((x) => x.id !== coffee.id);
-        state.delCoffeeId = null;
-        if (wasActive) {
-          const next = state.coffees.find((x) => !x.isArchived) || state.coffees[0] || null;
-          state.activeCoffeeId = state.recipeCoffeeId = next ? next.id : null;
-          syncDraftFromCoffee(next);
-        } else if (state.recipeCoffeeId === coffee.id) state.recipeCoffeeId = state.activeCoffeeId;
-        persistState(true); refreshUI(); toast(`Usunięto „${coffee.name}”.`, 'info'); return;
-      }
-      if (act === 'logs') {
-        if (coffee.isArchived) {
-          state.histFilter = 'all';
-          state.histRoasterFilter = 'all';
-          state.histSearch = coffee.name;
-          $('histSearch').value = coffee.name;
-        } else {
-          if (coffee.id !== state.activeCoffeeId) selectCoffee(coffee.id, { resetBrew: false });
-          state.histFilter = 'active';
-          state.histSearch = '';
-          $('histSearch').value = '';
-        }
-        state.dirty.journal = true; setTab('journal'); setJournalSub('hist'); return;
-      }
+      if (act === 'archive') { toggleArchiveCoffee(coffee, { animateShelf: true }); return; }
+      if (act === 'card') { openCoffeeCard(coffee.id, 'shelf'); return; }
+      if (act === 'logs') { openCoffeeLogs(coffee); return; }
       if (act === 'recipe') { state.recipeCoffeeId = coffee.id; state.recipeShuffleReturnId = null; state.dirty.recipe = true; setTab('recipe'); return; }
       if (act === 'brew') {
         if (coffee.isArchived) return;
@@ -7942,9 +9027,9 @@ input[type="range"].rng::-moz-range-thumb {
     });
     $('btnSaveManualCoffee').addEventListener('click', () => {
       const name = $('manName').value.trim();
-      show('manDupBox', false);
-      if (!name) { $('manErr').textContent = 'Podaj nazwę kawy (pole wymagane).'; show('manErr', true); $('manName').focus(); return; }
-      show('manErr', false);
+      setFoldOpen('manDupBox', false);
+      if (!name) { $('manErr').textContent = 'Podaj nazwę kawy (pole wymagane).'; setFoldOpen('manErr', true); $('manName').focus(); return; }
+      setFoldOpen('manErr', false);
       const rl = normRoast($('manRoast').value);
       const caffPerG = normCaffDec($('manCaffPerG')?.value, 40);
       const payload = {
@@ -7962,7 +9047,7 @@ input[type="range"].rng::-moz-range-thumb {
       if (dup) {
         state.duplicateCoffeeId = dup.id;
         $('manDupMsg').textContent = `Identyczna kawa „${dup.name}” (${dup.roaster} · ${dup.origin}) już znajduje się na Twojej półce${dup.isArchived ? ' (w sekcji 🫙 Skończone)' : ''}.`;
-        show('manDupBox', true); toast(formatDuplicateCoffeeMsg(dup), 'warn', 3600); return;
+        setFoldOpen('manDupBox', true); toast(formatDuplicateCoffeeMsg(dup), 'warn', 3600); return;
       }
       activateNewCoffee(normCoffee({ ...payload, id: `c-${Date.now()}`, createdAt: Date.now() }));
     });
@@ -8140,6 +9225,12 @@ input[type="range"].rng::-moz-range-thumb {
         setTab('recipe');
         return;
       }
+      if (act === 'card') {
+        const c = getActive();
+        if (c) openCoffeeCard(c.id, 'today');
+        return;
+      }
+      if (act === 'calendar') { openCalendarModal(); return; }
       if (act === 'shelf') { setTab('shelf'); return; }
       if (act === 'go-hist') { state.dirty.journal = true; setTab('journal'); setJournalSub('hist'); return; }
       if (act === 'pick-coffee') {
@@ -8193,7 +9284,18 @@ input[type="range"].rng::-moz-range-thumb {
       const actEl = e.target.closest('[data-caff-act]');
       if (actEl) {
         const act = actEl.dataset.caffAct;
-        if (act === 'toggle') { state.caffExtraOpen = !state.caffExtraOpen; renderCaffeineTodayCard(); return; }
+        if (act === 'toggle') {
+          state.caffExtraOpen = !state.caffExtraOpen;
+          const host = $('caffeineTodayCard');
+          const dr = host?.querySelector('.caff-extra-drawer');
+          if (dr) {
+            dr.classList.toggle('is-collapsed', !state.caffExtraOpen);
+            dr.setAttribute('aria-hidden', String(!state.caffExtraOpen));
+            actEl.setAttribute('aria-expanded', String(state.caffExtraOpen));
+            actEl.textContent = `+ Poza V60 ${state.caffExtraOpen ? '▴' : '▾'}`;
+          } else renderCaffeineTodayCard();
+          return;
+        }
         if (act === 'add-custom') {
           const nameEl = $('caffCustomName'), mgEl = $('caffCustomMg');
           const mg = parseInt(mgEl?.value, 10);
@@ -8353,7 +9455,114 @@ input[type="range"].rng::-moz-range-thumb {
     $('histSort').addEventListener('change', (e) => { state.histSort = e.target.value; renderJournal(); });
     $('histFilterChips').addEventListener('click', (e) => { const ch = e.target.closest('[data-hfilter]'); if (ch) switchHistFilter(ch.dataset.hfilter); });
 
+    const handleChartInteraction = (e) => {
+      const modeBtn = e.target.closest('[data-chart-mode]');
+      if (modeBtn) { state.histChartMode = modeBtn.dataset.chartMode; refreshHistoryChartOnly(true); return true; }
+      const metBtn = e.target.closest('[data-chart-metric]');
+      if (metBtn) { state.histChartMetric = metBtn.dataset.chartMetric; refreshHistoryChartOnly(true); return true; }
+      const rngBtn = e.target.closest('[data-chart-range]');
+      if (rngBtn) { state.histChartRange = Number(rngBtn.dataset.chartRange) || 0; refreshHistoryChartOnly(true); return true; }
+      const caffDaysBtn = e.target.closest('[data-chart-caff-days]');
+      if (caffDaysBtn) { state.histChartCaffDays = Number(caffDaysBtn.dataset.chartCaffDays) || 14; refreshHistoryChartOnly(true); return true; }
+      const logPt = e.target.closest('[data-chart-log]');
+      if (logPt) {
+        const lid = logPt.dataset.chartLog;
+        state.histChartSelectedLogId = String(state.histChartSelectedLogId) === String(lid) ? null : lid;
+        refreshHistoryChartOnly(false);
+        return true;
+      }
+      const dayPt = e.target.closest('[data-chart-day]');
+      if (dayPt) {
+        const dKey = dayPt.dataset.chartDay;
+        state.histChartSelectedDay = state.histChartSelectedDay === dKey ? null : dKey;
+        refreshHistoryChartOnly(false);
+        return true;
+      }
+      if (e.target.closest('[data-chart-clear-sel]')) {
+        state.histChartSelectedLogId = null;
+        state.histChartSelectedDay = null;
+        refreshHistoryChartOnly(false);
+        return true;
+      }
+      const jumpBtn = e.target.closest('[data-chart-jump-log]');
+      if (jumpBtn) { jumpToHistoryLog(jumpBtn.dataset.chartJumpLog); return true; }
+      const coffeeBtn = e.target.closest('[data-chart-coffee]');
+      if (coffeeBtn) {
+        const cid = coffeeBtn.dataset.chartCoffee;
+        if (state.histChartModalOpen) closeModal('modalChart', true);
+        openCoffeeCard(cid, 'history');
+        return true;
+      }
+      if (e.target.closest('[data-chart-act="expand"]')) { openChartModal(); return true; }
+      return false;
+    };
+    $('btnCalToday').addEventListener('click', () => {
+      const tk = toLocalDateKey(Date.now());
+      const [ty, tm] = tk.split('-').map(Number);
+      state.calYear = ty; state.calMonth = tm - 1; state.calSelectedKey = tk; state.calAnimDir = 0;
+      renderCalendarModal();
+    });
+    $('calBody').addEventListener('click', (e) => {
+      const navBtn = e.target.closest('[data-cal-nav]');
+      if (navBtn) {
+        const dir = Number(navBtn.dataset.calNav) || 0;
+        let nm = state.calMonth + dir, ny = state.calYear;
+        if (nm < 0) { nm = 11; ny -= 1; }
+        else if (nm > 11) { nm = 0; ny += 1; }
+        state.calYear = ny; state.calMonth = nm; state.calAnimDir = dir;
+        const tk = toLocalDateKey(Date.now());
+        const [ty, tm] = tk.split('-').map(Number);
+        state.calSelectedKey = (ny === ty && nm === tm - 1) ? tk : `${ny}-${String(nm + 1).padStart(2, '0')}-01`;
+        renderCalendarModal();
+        return;
+      }
+      const dayBtn = e.target.closest('[data-cal-day]');
+      if (dayBtn) {
+        const k = dayBtn.dataset.calDay;
+        const [dy, dm] = k.split('-').map(Number);
+        if (dy !== state.calYear || dm - 1 !== state.calMonth) {
+          state.calAnimDir = (dy > state.calYear || (dy === state.calYear && dm - 1 > state.calMonth)) ? 1 : -1;
+          state.calYear = dy; state.calMonth = dm - 1;
+        } else state.calAnimDir = 0;
+        state.calSelectedKey = k;
+        renderCalendarModal();
+        return;
+      }
+      const coffeeBtn = e.target.closest('[data-cal-coffee]');
+      if (coffeeBtn) {
+        const cid = coffeeBtn.dataset.calCoffee;
+        closeModal('modalCalendar', true);
+        openCoffeeCard(cid, 'calendar');
+        return;
+      }
+      const jumpBtn = e.target.closest('[data-cal-jump-log]');
+      if (jumpBtn) {
+        const lid = jumpBtn.dataset.calJumpLog;
+        closeModal('modalCalendar', true);
+        const coffeeMap = new Map(state.coffees.map((x) => [x.id, x]));
+        if (!getFilteredHistory(coffeeMap).some((l) => String(l.id) === String(lid))) {
+          state.histFilter = 'all'; state.histRoasterFilter = 'all'; state.histSearch = '';
+          if ($('histSearch')) $('histSearch').value = '';
+        }
+        state.dirty.journal = true;
+        setTab('journal'); setJournalSub('hist');
+        jumpToHistoryLog(lid);
+        return;
+      }
+      const addBtn = e.target.closest('[data-cal-add-log]');
+      if (addBtn) {
+        const k = addBtn.dataset.calAddLog;
+        state.returnToCalendarKey = k;
+        closeModal('modalCalendar', true);
+        openAddLogModal(null, k);
+      }
+    });
+
+    $('chartModalBody').addEventListener('click', (e) => { handleChartInteraction(e); });
+
     $('historyList').addEventListener('click', (e) => {
+      if (e.target.closest('[data-hist-calendar]')) { openCalendarModal(); return; }
+      if (handleChartInteraction(e)) return;
       const trendBtn = e.target.closest('[data-hist-trend-toggle]');
       if (trendBtn) {
         const nextOpen = trendBtn.getAttribute('aria-expanded') !== 'true';
@@ -8370,6 +9579,7 @@ input[type="range"].rng::-moz-range-thumb {
               b.title = nextOpen ? 'Ukryj wykres trendu' : 'Pokaż wykres trendu';
             }
           });
+          if (nextOpen) refreshHistoryChartOnly(true);
         } else renderJournal();
         return;
       }
@@ -8389,6 +9599,10 @@ input[type="range"].rng::-moz-range-thumb {
         return;
       }
       const coffee = state.coffees.find((x) => x.id === entry.coffeeId);
+      if (act === 'card') {
+        if (coffee) openCoffeeCard(coffee.id, 'history');
+        return;
+      }
       if (act === 'load') {
         if (!coffee) { toast('Ta kawa została usunięta z Półki.', 'warn'); return; }
         applySavedParams(coffee, entry, true); selectCoffee(coffee.id, { resetBrew: true }); setTab('recipe');
@@ -8495,6 +9709,82 @@ input[type="range"].rng::-moz-range-thumb {
     });
     $('btnCopyJson').addEventListener('click', () => { if (copyTextFallback(buildExportJson())) toast('Skopiowano kod kopii zapasowej JSON!', 'ok', 2500); });
 
+    // Karta kawy (#modalCoffeeCard)
+    $('btnCcFav').addEventListener('click', () => {
+      const c = state.coffees.find((x) => x.id === state.coffeeCardId);
+      if (!c) return;
+      c.isFavorite = !c.isFavorite;
+      persistState();
+      markDirtyExcept(null);
+      renderActiveTab(false);
+      renderCoffeeCard();
+      toast(c.isFavorite ? 'Dodano do ulubionych ★' : 'Usunięto z ulubionych', 'info', 1600);
+    });
+    $('modalCoffeeCard').addEventListener('click', (e) => {
+      const actEl = e.target.closest('[data-cc-act]');
+      if (!actEl) return;
+      const c = state.coffees.find((x) => x.id === state.coffeeCardId);
+      if (!c) return;
+      const act = actEl.dataset.ccAct;
+      if (act === 'brew') {
+        if (c.isArchived) return;
+        closeModal('modalCoffeeCard', true);
+        guardPendingBrewBeforeAction(() => {
+          if (c.id !== state.activeCoffeeId) selectCoffee(c.id, { resetBrew: true });
+          else if (state.swManualFinish) { resetBrewCaptureState(); swReset(false); }
+          setTab('brew');
+        });
+        return;
+      }
+      if (act === 'activate') {
+        if (c.isArchived || c.id === state.activeCoffeeId) return;
+        selectCoffee(c.id, { resetBrew: true });
+        toast(`Aktywna kawa: ${c.name}`, 'ok', 2000);
+        return;
+      }
+      if (act === 'recipe') {
+        state.recipeCoffeeId = c.id;
+        state.recipeShuffleReturnId = null;
+        state.dirty.recipe = true;
+        closeModal('modalCoffeeCard', true);
+        setTab('recipe');
+        return;
+      }
+      if (act === 'go-shelf') {
+        closeModal('modalCoffeeCard', true);
+        setTab('shelf');
+        return;
+      }
+      if (act === 'copy') { copyRecipeToClipboard(c); return; }
+      if (act === 'logs') {
+        closeModal('modalCoffeeCard', true);
+        openCoffeeLogs(c);
+        return;
+      }
+      if (act === 'edit') {
+        state.returnToCoffeeCardId = c.id;
+        state.returnToCoffeeCardContext = state.coffeeCardContext || 'shelf';
+        closeModal('modalCoffeeCard', true);
+        openAddCoffeeModal(c);
+        return;
+      }
+      if (act === 'archive') {
+        state.coffeeCardDelAsk = false;
+        toggleArchiveCoffee(c, { animateShelf: false });
+        renderCoffeeCard();
+        return;
+      }
+      if (act === 'del-ask' || act === 'del-no') {
+        state.coffeeCardDelAsk = act === 'del-ask';
+        renderCoffeeCardFooter(c);
+        return;
+      }
+      if (act === 'del-yes') {
+        closeModal('modalCoffeeCard', true);
+        deleteCoffeeById(c);
+      }
+    });
+
     document.addEventListener('visibilitychange', () => {
       syncWakeLock();
       if (!document.hidden && state.tab === 'brew' && state.brewSub === 'sw' && getActive()) renderStopwatch(true);
@@ -8519,7 +9809,7 @@ input[type="range"].rng::-moz-range-thumb {
 
     shell.addEventListener('touchstart', (e) => {
       active = false; axis = null;
-      if (e.touches.length !== 1 || state.ctxOpen || document.body.dataset.dialDragging === '1') return;
+      if (e.touches.length !== 1 || document.body.dataset.dialDragging === '1') return;
       if (document.querySelector('.modal-bg:not(.hidden)')) return;
       const pt = e.touches[0];
       if (pt.clientX < 20 || pt.clientX > window.innerWidth - 20) return;
