@@ -16,7 +16,7 @@
         "brewAlwaysDark": true,
         "slidersLocked": false,
         "ratioLocked": false,
-        "kg79Enabled": true,
+        "kg79Enabled": false,
         "kg79Offset": 2,
         "swManualMode": true,
         "caffeineEnabled": true,
@@ -395,7 +395,7 @@
         "1795633994721": 1795984820231
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1795985125244
+      "updatedAt": 1795985157538
     },
     {
       "id": "p-1795976872885-a6c",
@@ -936,5 +936,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795985125244
+  "updatedAt": 1795985157538
 }
