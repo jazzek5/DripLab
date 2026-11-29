@@ -444,34 +444,6 @@
           "fixResult": null,
           "manualMode": false,
           "manualSplitsSummary": null
-        },
-        {
-          "id": "1795442851100",
-          "createdAt": 1795442851100,
-          "coffeeId": "c-1795442811163",
-          "coffeeName": "Single Origin Kolumbia",
-          "roaster": "",
-          "date": "23.11, 15:07",
-          "dose": 19,
-          "water": 295,
-          "ratio": 15.5,
-          "temp": 88,
-          "grindUm": 820,
-          "grinderClicks": "",
-          "pourProfile": "two_pours",
-          "milkType": "cow",
-          "milkMl": 100,
-          "plannedWater": 295,
-          "brewTimeSec": 0,
-          "plannedTimeSec": null,
-          "caffeineMg": null,
-          "sharePct": 100,
-          "rating": 4,
-          "notes": "",
-          "suggestedFixSummary": null,
-          "fixResult": null,
-          "manualMode": false,
-          "manualSplitsSummary": null
         }
       ],
       "caffeineExtras": [],
@@ -635,10 +607,11 @@
       },
       "deletedLogIds": {
         "1795967313552": 1795984503798,
-        "1795442727893": 1795984800727
+        "1795442727893": 1795984800727,
+        "1795442851100": 1795984805543
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1795984800727
+      "updatedAt": 1795984805543
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1179,5 +1152,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795984800727
+  "updatedAt": 1795984805543
 }
