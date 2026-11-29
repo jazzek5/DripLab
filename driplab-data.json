@@ -54,34 +54,6 @@
           "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:41 (plan 0:40) · Zalanie 2: 0:36 (plan 0:35) · Przelanie: 1:41 (plan 0:40) · Dolej mleko: 0:29 (plan 0:15)"
         },
         {
-          "id": "1795967313552",
-          "createdAt": 1795967270366,
-          "coffeeId": "c-1795442370251",
-          "coffeeName": "Meksyk Swiss Water",
-          "roaster": "Coffee & Sons",
-          "date": "29.11, 16:47",
-          "dose": 12,
-          "water": 250,
-          "ratio": 20.8,
-          "temp": 87,
-          "grindUm": 920,
-          "grinderClicks": "2 kliki od COARSE",
-          "pourProfile": "single_pour",
-          "milkType": "cow",
-          "milkMl": 100,
-          "plannedWater": 250,
-          "brewTimeSec": 170,
-          "plannedTimeSec": 130,
-          "caffeineMg": 4,
-          "sharePct": 100,
-          "rating": 5,
-          "notes": "",
-          "suggestedFixSummary": null,
-          "fixResult": null,
-          "manualMode": true,
-          "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie ciągłe: 0:56 (plan 0:55) · Przelanie: 1:18 (plan 0:40) · Dolej mleko: 0:30 (plan 0:15)"
-        },
-        {
           "id": "1795942360970",
           "createdAt": 1795941991519,
           "coffeeId": "c-1795442811163",
@@ -531,31 +503,7 @@
         }
       ],
       "caffeineExtras": [],
-      "lastBrew": {
-        "id": "1795967313552",
-        "finishedAt": 1795967270366,
-        "coffeeId": "c-1795442370251",
-        "coffeeName": "Meksyk Swiss Water",
-        "roaster": "Coffee & Sons",
-        "dose": 12,
-        "water": 250,
-        "ratio": 20.8,
-        "temp": 87,
-        "grindUm": 920,
-        "grinderClicks": "2 kliki od COARSE",
-        "pourProfile": "single_pour",
-        "milkType": "cow",
-        "milkMl": 100,
-        "plannedWater": 250,
-        "kg79Clicks": 2,
-        "brewTimeSec": 170,
-        "plannedTimeSec": 130,
-        "caffeineMg": 4,
-        "sharePct": 100,
-        "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie ciągłe: 0:56 (plan 0:55) · Przelanie: 1:18 (plan 0:40) · Dolej mleko: 0:30 (plan 0:15)",
-        "savedLogId": "1795967313552"
-      },
+      "lastBrew": null,
       "ownCoffees": [],
       "coffeePrefs": {
         "c-1795894731959": {
@@ -668,30 +616,17 @@
             "milkType": "cow",
             "milkMl": 100
           },
-          "dialedIn": {
-            "logId": "1795967313552",
-            "dose": 12,
-            "water": 250,
-            "ratio": 20.8,
-            "temp": 87,
-            "grindUm": 920,
-            "grinderClicks": "2 kliki od COARSE",
-            "pourProfile": "single_pour",
-            "milkType": "cow",
-            "milkMl": 100,
-            "brewTimeSec": 170,
-            "rating": 5,
-            "sharedFrom": null,
-            "updatedAt": 1795984479186
-          },
+          "dialedIn": null,
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1795984479194
+          "updatedAt": 1795984503798
         }
       },
-      "deletedLogIds": {},
+      "deletedLogIds": {
+        "1795967313552": 1795984503798
+      },
       "createdAt": 1795967313554,
-      "updatedAt": 1795984479193
+      "updatedAt": 1795984503798
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1232,5 +1167,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795984479193
+  "updatedAt": 1795984503798
 }
