@@ -9,7 +9,7 @@
     "toasts": false,
     "brewAlwaysDark": true,
     "slidersLocked": false,
-    "ratioLocked": true,
+    "ratioLocked": false,
     "kg79Enabled": true,
     "kg79Offset": 2,
     "swManualMode": true,
@@ -858,5 +858,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795966873237
+  "updatedAt": 1795967071142
 }
