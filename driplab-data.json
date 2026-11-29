@@ -760,25 +760,40 @@
         },
         "c-1795442370251": {
           "params": {
-            "dose": 18,
-            "ratio": 14.5,
-            "exactWater": null,
-            "tempC": 85,
-            "grindUm": 960,
+            "dose": 12,
+            "ratio": 20.8,
+            "exactWater": 250,
+            "tempC": 87,
+            "grindUm": 710,
             "profile": "single_pour",
-            "grinder": "",
-            "milkType": "none",
-            "milkMl": 0
+            "grinder": "2 kliki od COARSE",
+            "milkType": "cow",
+            "milkMl": 100
           },
-          "dialedIn": null,
+          "dialedIn": {
+            "logId": "",
+            "dose": 12,
+            "water": 250,
+            "ratio": 20.8,
+            "temp": 87,
+            "grindUm": 710,
+            "grinderClicks": "2 kliki od COARSE",
+            "pourProfile": "single_pour",
+            "milkType": "cow",
+            "milkMl": 100,
+            "brewTimeSec": 0,
+            "rating": 0,
+            "sharedFrom": "Paweł",
+            "updatedAt": 1795976940618
+          },
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1795976927255
+          "updatedAt": 1795976940619
         }
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1795976936470
+      "updatedAt": 1795976940619
     }
   ],
   "sharedCoffees": [
@@ -1145,5 +1160,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795976936470
+  "updatedAt": 1795976940619
 }
