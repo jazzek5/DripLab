@@ -143,7 +143,7 @@ html, body {
   margin: 0; padding: 0; max-width: 100vw; overflow-x: hidden;
   background: var(--bg); color: var(--text);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.4; transition: background-color 0.16s ease, color 0.16s ease;
+  line-height: 1.4; transition: background-color var(--t-fast), color var(--t-fast);
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { border: 0; background: none; padding: 0; cursor: pointer; }
@@ -230,6 +230,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 9px 11px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); width: 100%;
 }
+.row-item.col, .row-item.col-xs { align-items: stretch; gap: 6px; }
+.row-item.ai-s { align-items: flex-start; }
+.row-item.gap2 { gap: 2px; }
+.row-item.gap4 { gap: 4px; }
 .row-item.clickable { cursor: pointer; }
 .row-item.clickable:hover { border-color: var(--border-2); }
 .row-item.clickable:active { transform: scale(0.99); }
@@ -278,9 +282,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .seg.seg-grid { gap: 6px; padding: 5px; background: var(--bg); }
 .seg.seg-grid .seg-btn {
   flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px 9px; min-height: 48px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--text); text-align: left; white-space: normal;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted); text-align: left; white-space: normal;
 }
-.seg.seg-grid .seg-btn.active { background: var(--accent-bg); border-color: var(--accent); color: var(--text); }
+.seg.seg-grid .seg-btn.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.seg.seg-grid .seg-btn .sub-xs { color: var(--muted); }
 
 .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .chips-scroll::-webkit-scrollbar { display: none; }
@@ -325,8 +330,8 @@ textarea.input { min-height: 0; resize: vertical; }
 .in-bare.acc { color: var(--accent); }
 .in-mini { padding: 2px 4px; border-radius: 7px; background: var(--bg); font-size: 12px; font-weight: 800; text-align: center; outline: none; transition: border-color var(--t-fast), box-shadow var(--t-fast); }
 .in-mini:focus { box-shadow: 0 0 0 2px var(--accent-bg); }
-.in-water-inline { width: 40px; border: 0; border-bottom: 1px dashed transparent; background: transparent; color: var(--accent); font-weight: 800; font-size: 15px; text-align: right; outline: none; padding: 0; transition: border-color var(--t-fast); }
-.in-water-inline:hover:not(:disabled) { border-bottom-color: var(--accent-bd); }
+.in-water-inline { width: 40px; border: 0; border-bottom: 1px dashed transparent; background: transparent; color: inherit; font-weight: 800; font-size: 15px; text-align: right; outline: none; padding: 0; transition: border-color var(--t-fast); }
+.in-water-inline:hover:not(:disabled) { border-bottom-color: var(--border-2); }
 .in-water-inline:focus { border-bottom-color: var(--accent); }
 .in-water-inline:disabled { opacity: 0.7; cursor: not-allowed; }
 .chk-box {
@@ -502,7 +507,6 @@ textarea.input { min-height: 0; resize: vertical; }
 .today-head[data-tod="evening"]::before { background: radial-gradient(circle at 84% 34%, rgba(196, 118, 66, 0.22) 0%, transparent 66%); }
 .today-head[data-tod="night"]::before { background: radial-gradient(circle at 84% 26%, rgba(124, 152, 214, 0.20) 0%, transparent 64%); }
 .today-head > * { position: relative; z-index: 1; }
-.today-kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); opacity: 0.92; }
 .today-greet { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
 .today-art { flex: 0 0 auto; width: 78px; height: 74px; display: flex; align-items: center; justify-content: center; margin: -4px -2px -4px 0; }
 .today-art svg { width: 78px; height: 74px; overflow: visible; }
@@ -661,6 +665,8 @@ input[type="range"].rng::-moz-range-thumb {
   border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
 }
 .note-tag::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.85; flex-shrink: 0; }
+[data-theme="cappuccino"] #tab-recipe { --text: #4e3627; color: var(--text); }
+#tab-recipe .rec-origin-line strong, #tab-recipe .note-tag { color: var(--muted); }
 .rec-meta-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
 .rec-logs-link {
   display: inline-flex; align-items: center; gap: 5px; padding: 2px 0;
@@ -798,6 +804,19 @@ input[type="range"].rng::-moz-range-thumb {
 }
 .bag-preset-btn:hover, .bag-preset-btn.active { border-color: var(--accent-bd); background: var(--accent-bg); color: var(--accent); }
 .bag-preset-btn:active { transform: scale(0.93); }
+.cc-bag-card { gap: 0; padding: 0; overflow: hidden; }
+.cc-bag-card:hover { border-color: var(--border-2); }
+.cc-bag-trigger {
+  width: 100%; display: flex; flex-direction: column; gap: 4px; padding: 6px 9px; text-align: left;
+  transition: background-color var(--t-fast), transform var(--t-fast);
+}
+.cc-bag-trigger:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.cc-bag-trigger:active { transform: scale(0.992); }
+.cc-bag-drawer {
+  max-height: 260px; padding: 8px 9px 9px; gap: 7px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 65%, var(--surface));
+}
 .log-delta-row {
   display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
   font-size: 10.5px; color: var(--muted);
@@ -1120,7 +1139,7 @@ input[type="range"].rng::-moz-range-thumb {
 #shelfTopDock, #histToolbar {
   position: fixed; top: calc(var(--top-h) + 8px); left: 50%; transform: translate3d(-50%, 0, 0);
   width: calc(100% - 24px); max-width: 496px; z-index: 25;
-  transition: transform 0.26s var(--ease-out), opacity 0.22s var(--ease-out);
+  transition: transform var(--t-med), opacity var(--t-med);
 }
 #shelfTopDock.is-tracking, #histToolbar.is-tracking { transition: none !important; will-change: transform, opacity; }
 #shelfTopDock.is-minimized, #histToolbar.is-minimized {
@@ -1129,7 +1148,7 @@ input[type="range"].rng::-moz-range-thumb {
 #shelfToolbar, #histToolbar { box-shadow: var(--shadow); }
 .shelf-filter-fab {
   transform: translateX(0) scale(1); opacity: 1;
-  transition: transform 0.26s var(--ease-out), opacity 0.2s var(--ease-out), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+  transition: transform var(--t-med), opacity var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
 }
 .shelf-filter-fab.is-offscreen { transform: translateX(110px) scale(0.9); opacity: 0; pointer-events: none; }
 .shelf-filter-fab:active:not(.is-offscreen) { transform: scale(0.94); }
@@ -1191,13 +1210,14 @@ input[type="range"].rng::-moz-range-thumb {
   backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
   display: flex; align-items: flex-end; justify-content: center; padding: 0;
   overflow-y: auto; overscroll-behavior: contain;
-  animation: viewFade var(--t-fast) both;
+  animation: viewFade var(--t-fast) backwards;
 }
 .modal-bg.is-closing { pointer-events: none; animation: viewFadeOut var(--t-fast) forwards; }
 .modal-box {
   width: 100%; max-width: 520px; max-height: 90dvh; margin: 0 auto; overflow: hidden;
   background: var(--surface); border: 1px solid var(--border); border-bottom: 0; border-radius: 22px 22px 0 0;
-  display: flex; flex-direction: column; box-shadow: var(--shadow); animation: sheetEnter var(--t-med) both;
+  display: flex; flex-direction: column; box-shadow: var(--shadow); animation: sheetEnter var(--t-med) backwards;
+  transition: transform var(--t-med), opacity var(--t-fast), filter var(--t-fast);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .modal-bg.is-closing .modal-box { animation: sheetExit var(--t-fast) forwards; }
@@ -1210,12 +1230,15 @@ input[type="range"].rng::-moz-range-thumb {
 .modal-body > * { flex-shrink: 0; }
 @media (min-width: 520px) {
   .modal-bg { align-items: center; padding: 16px; }
-  .modal-box { max-width: 490px; max-height: calc(100dvh - 32px); margin: auto; border-bottom: 1px solid var(--border); border-radius: 22px; padding-bottom: 0; animation: modalEnter var(--dur-med) var(--ease-spring) both; }
+  .modal-box { max-width: 490px; max-height: calc(100dvh - 32px); margin: auto; border-bottom: 1px solid var(--border); border-radius: 22px; padding-bottom: 0; animation: modalEnter var(--dur-med) var(--ease-spring) backwards; }
   .modal-bg.is-closing .modal-box { animation: modalExit var(--t-fast) forwards; }
   .modal-box::before { display: none; }
   .modal-head { padding: 17px 18px 13px; }
   .modal-body { padding: 14px 18px 18px; }
 }
+.modal-bg.is-stacked { z-index: 65; background: rgba(0, 0, 0, 0.24); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.modal-bg.is-behind { pointer-events: none; }
+.modal-bg.is-behind .modal-box { transform: scale(0.965) translateY(-4px); opacity: 0.52; filter: blur(1px); }
 
 /* Karta kawy (modal / bottom sheet) */
 .cc-head {
@@ -1381,30 +1404,39 @@ input[type="range"].rng::-moz-range-thumb {
 .fold-h.is-collapsed { max-width: 0 !important; opacity: 0 !important; margin-left: 0 !important; margin-right: 0 !important; transform: translateX(6px) scale(0.95); pointer-events: none; }
 
 #recFixCallout { max-height: 220px; }
-#recFixCallout.is-collapsed { margin-top: -10px !important; }
+#recPeerDialedBox { max-height: 280px; }
+#recFixCallout.is-collapsed, #recPeerDialedBox.is-collapsed, #kg79WarnBox.is-collapsed,
+#diagManualOpenBar.is-collapsed, #diagSaveCard.is-collapsed { margin-top: -10px !important; }
 #recCaffAlert { max-height: 120px; }
 #recCaffAlert.is-collapsed { margin-top: -6px !important; }
 .caff-extra-drawer { max-height: 360px; }
 .caff-extra-drawer.is-collapsed { margin-top: -8px !important; }
 #kg79CalibRow, #caffLimitRow, #caffBedtimeRow { max-height: 110px; }
-#kg79CalibRow.is-collapsed, #caffLimitRow.is-collapsed, #caffBedtimeRow.is-collapsed { margin-top: -6px !important; }
 #manErr { max-height: 120px; }
 #manDupBox { max-height: 220px; }
-#manErr.is-collapsed, #manDupBox.is-collapsed { margin-top: -6px !important; }
 #kg79WarnBox { max-height: 220px; }
 #kg79PourWarn { max-height: 120px; }
 #quickFixProposal { max-height: 340px; }
 #diagSuggestedFixBanner, #jsonValErr, #chkTipsBody { max-height: 240px; }
+#chkTipsBody.is-collapsed { margin-top: -5px !important; }
 #diagClogAlert { max-height: 160px; }
 #pasteJsonPanel { max-height: 220px; margin-top: 4px; }
+#pasteJsonPanel.is-collapsed { margin-top: -6px !important; }
+#profileAddForm { max-height: 380px; }
+.profile-edit-drawer { max-height: 360px; }
+#kg79CalibRow.is-collapsed, #caffLimitRow.is-collapsed, #caffBedtimeRow.is-collapsed,
+#manErr.is-collapsed, #manDupBox.is-collapsed, #kg79PourWarn.is-collapsed,
+#quickFixProposal.is-collapsed, #diagSuggestedFixBanner.is-collapsed, #diagClogAlert.is-collapsed,
+#jsonValErr.is-collapsed, #jsonDupBox.is-collapsed, #jsonPreviewCard.is-collapsed,
+#profileAddForm.is-collapsed, .profile-edit-drawer.is-collapsed { margin-top: -6px !important; }
 #jsonDupBox, #mLogManualSplitsSection { max-height: 220px; }
 #jsonPreviewCard { max-height: 280px; }
 #brewActualsBox { max-height: 110px; }
 #diagManualOpenBar { max-height: 92px; }
 #diagSaveCard { max-height: 760px; }
-#diagManualOpenBar.is-collapsed, #diagSaveCard.is-collapsed { margin-top: -10px !important; }
 #diagMilkMlWrap, #mLogMilkMlWrap { max-width: 96px; }
 #mLogFixSection { max-height: 260px; }
+#mLogFixSection.is-collapsed, #mLogManualSplitsSection.is-collapsed { margin-top: -12px !important; }
 
 .journal-fab-menu:not(.is-collapsed) .journal-fab-item:not(.hidden),
 .journal-fab-dock:not(.hidden) .journal-fab-trigger:not(.hidden),
@@ -1413,7 +1445,9 @@ input[type="range"].rng::-moz-range-thumb {
 .brew-fab-dock:not(.hidden) .brew-fab-clear,
 [data-log-act="del-yes"], [data-log-act="del-no"],
 [data-cc-act="del-yes"], [data-cc-act="del-no"],
+[data-prof-act="del-yes"], [data-prof-act="del-no"],
 #btnKg79BoostTemp:not(.hidden), #btnDiagCoarsenKg79:not(.hidden) { animation: popIn var(--dur-med) var(--ease-spring) both; }
+#brewStageDone:not(.hidden) { animation: viewEnter var(--t-med) both; }
 .journal-fab-menu:not(.is-collapsed) .journal-fab-item:nth-child(2) { animation-delay: 0.02s; }
 .recipe-fab-menu:not(.is-collapsed) .recipe-fab:nth-child(4) { animation-delay: 0.01s; }
 .recipe-fab-menu:not(.is-collapsed) .recipe-fab:nth-child(3) { animation-delay: 0.04s; }
@@ -1509,7 +1543,7 @@ input[type="range"].rng::-moz-range-thumb {
 }
 .brew-fab-clear.is-gone { width: 0 !important; opacity: 0 !important; margin-right: -9px !important; border-width: 0 !important; transform: scale(0.75); pointer-events: none; }
 .about-dedication { padding: 16px 15px; border-color: var(--accent-bd); background: linear-gradient(160deg, var(--surface-2) 0%, var(--accent-bg) 100%); gap: 9px; text-align: center; }
-.caff-live { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 800; color: var(--accent-2); white-space: nowrap; }
+.caff-live { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; }
 .caff-live.is-warn { color: var(--warn); }
 .caff-live.is-over { color: var(--danger); }
 .caff-alert {
@@ -1535,6 +1569,54 @@ input[type="range"].rng::-moz-range-thumb {
 .share-seg { display: inline-flex; gap: 3px; padding: 2px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); }
 .share-btn { padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 700; color: var(--muted); transition: background-color var(--t-fast), color var(--t-fast); }
 .share-btn.active { background: var(--accent); color: var(--on-accent); font-weight: 800; }
+.profile-btn { padding: 0; position: relative; }
+.profile-avatar-dot {
+  width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; color: #fffdf9; letter-spacing: 0.02em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.24), 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+.profile-avatar-lg {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #fffdf9; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16);
+}
+.profile-card-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 11px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--surface-2);
+  transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+}
+.profile-card-row.is-click { cursor: pointer; text-align: left; width: 100%; }
+.profile-card-row.is-click:hover { border-color: var(--accent-bd); }
+.profile-card-row.is-click:active { transform: scale(0.985); }
+.profile-card-row.active { border-color: var(--accent); background: linear-gradient(155deg, var(--accent-bg), var(--surface-2)); }
+.profile-edit-drawer { padding: 10px 11px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); gap: 8px; }
+.profile-color-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.profile-swatch {
+  width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+.profile-swatch:active { transform: scale(0.9); }
+.profile-swatch.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.prof-theme-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.prof-theme-btn {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 7px 6px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 11px; font-weight: 700; color: var(--muted); transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+}
+.prof-theme-btn.active { border-color: var(--accent); background: var(--accent-bg); color: var(--text); font-weight: 800; }
+.cc-dialed-peer {
+  display: flex; flex-direction: column; gap: 6px; padding: 9px 10px; border-radius: 11px;
+  border: 1px solid var(--dialed-bd); background: linear-gradient(155deg, var(--dialed-bg), var(--surface-2));
+}
+.peer-av-xs {
+  width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 800; color: #fffdf9; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.28);
+}
+.rec-peer-bar {
+  padding: 10px 12px; gap: 7px; border-color: var(--dialed-bd);
+  background: linear-gradient(155deg, var(--dialed-bg), var(--surface));
+}
+.cc-peer-share-btn { padding: 4px 8px; font-size: 11px; }
 .hidden { display: none !important; }
 </style>
 </head>
@@ -1599,6 +1681,7 @@ input[type="range"].rng::-moz-range-thumb {
     <symbol id="icoExpand" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></symbol>
     <symbol id="icoCalendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
     <symbol id="icoEye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icoSwap" viewBox="0 0 24 24" stroke-width="2.1"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
     <symbol id="appLogoArt" viewBox="0 0 512 512"><rect width="512" height="512" fill="#18120e"/></symbol>
   </defs>
 </svg>
@@ -1615,7 +1698,7 @@ input[type="range"].rng::-moz-range-thumb {
 <div id="appShell" class="shell">
   <!-- GÓRNY PASEK KONTEKSTOWY -->
   <header class="topbar">
-    <button id="btnLogoHome" type="button" data-open-modal="modalAbout" class="logo-btn" title="DripLab V60 — O aplikacji (v1.5)" aria-label="O aplikacji DripLab V60">
+    <button id="btnLogoHome" type="button" data-open-modal="modalAbout" class="logo-btn" title="DripLab V60 — O aplikacji (v1.6)" aria-label="O aplikacji DripLab V60">
       <svg width="36" height="36" viewBox="0 0 512 512" aria-hidden="true"><use href="#appLogoArt"/></svg>
     </button>
 
@@ -1632,6 +1715,10 @@ input[type="range"].rng::-moz-range-thumb {
 
     <button id="btnCycleTheme" type="button" class="btn-icon" title="Zmień motyw (Espresso / Cappuccino / Cold Brew)" aria-label="Zmień motyw">
       <svg id="themeBtnIcon" class="icon-svg" width="16" height="16" aria-hidden="true"><use href="#icoMoon"/></svg>
+    </button>
+
+    <button id="btnProfileSwitch" type="button" class="btn-icon profile-btn hidden" title="Zmień profil użytkownika" aria-label="Zmień profil użytkownika">
+      <span id="profileBtnAvatar" class="profile-avatar-dot"></span>
     </button>
 
     <button id="btnOpenSettings" type="button" data-open-modal="modalSettings" class="btn-icon btn-icon-sync" title="Ustawienia i kopia zapasowa" aria-label="Ustawienia">
@@ -1706,7 +1793,7 @@ input[type="range"].rng::-moz-range-thumb {
     <!-- 2. RECEPTURA V60 -->
     <section id="tab-recipe" class="tab hidden" aria-label="Receptura V60">
       <div id="recipeEmpty" class="empty-state hidden" style="margin:auto">
-        <div class="empty-icon">✦</div>
+        <div class="empty-icon"><i data-ico="icoSliders" data-s="24"></i></div>
         <h2 class="fs16 fw8">Brak aktywnej kawy</h2>
         <p class="muted">Dodaj kawę na Półce lub wybierz istniejącą, aby dostosować recepturę V60.</p>
         <div class="wrap jc-c w100">
@@ -1728,9 +1815,9 @@ input[type="range"].rng::-moz-range-thumb {
               <h2 id="recName" class="rec-title"></h2>
             </div>
             <div class="wrap gap5 f0 ai-c">
-              <button id="btnRecipeSetActive" type="button" class="btn btn-primary btn-sm hidden">☆ Aktywuj</button>
+              <button id="btnRecipeSetActive" type="button" class="btn btn-primary btn-sm hidden"><i data-ico="icoCheck" data-s="13"></i> Aktywuj</button>
               <button id="btnRecipeFav" type="button" class="btn-icon btn-icon-sm fav-btn" title="Ulubiona kawa" aria-label="Oznacz jako ulubioną" aria-pressed="false">☆</button>
-              <button id="btnRecipeShuffleActive" type="button" class="btn-icon btn-icon-sm hidden" title="Przełącz z aktywną kawą" aria-label="Przełącz z aktywną kawą">⇄</button>
+              <button id="btnRecipeShuffleActive" type="button" class="btn-icon btn-icon-sm hidden" title="Przełącz z aktywną kawą" aria-label="Przełącz z aktywną kawą"><i data-ico="icoSwap" data-s="14"></i></button>
             </div>
           </div>
 
@@ -1755,7 +1842,7 @@ input[type="range"].rng::-moz-range-thumb {
           <!-- Żywy pasek zapasu ziaren (widoczny tylko dla paczek z gramaturą, przeliczany na żywo z suwakiem dawki) -->
           <div id="recBagBox" class="bag-stock-wrap hidden">
             <div class="row fs11">
-              <span id="recBagMain" class="fw7"></span>
+              <span id="recBagMain" class="fw7 c-mut"></span>
               <span id="recBagBrews" class="mono sub-xs fw7"></span>
             </div>
             <div class="bag-bar-track"><div id="recBagFill" class="bag-bar-fill" style="width:100%"></div></div>
@@ -1788,6 +1875,8 @@ input[type="range"].rng::-moz-range-thumb {
           <button id="btnRecApplyFix" type="button" class="btn btn-sec btn-sm w100 b-fix fw8"></button>
         </div>
 
+        <div id="recPeerDialedBox" class="card rec-peer-bar col-xs fold-box is-collapsed" aria-hidden="true"></div>
+
         <!-- Parametry parzenia + żywa filiżanka -->
         <div class="card col-xs">
           <div class="row ai-c">
@@ -1804,7 +1893,7 @@ input[type="range"].rng::-moz-range-thumb {
             <div class="brew-params-controls">
               <div class="col-xs gap3">
                 <div class="row gap6">
-                  <span class="lbl fs9 nw">Dawka</span>
+                  <span class="lbl nw">Dawka</span>
                   <div class="wrap gap5 ai-c f0">
                     <button id="btnDoseMinus" type="button" class="btn-icon btn-icon-sm br9" aria-label="Zmniejsz dawkę">−</button>
                     <span id="doseReadout" class="mono ta-c fs15 fw8" style="min-width:64px;white-space:nowrap">
@@ -1823,13 +1912,13 @@ input[type="range"].rng::-moz-range-thumb {
 
               <div class="col-xs gap3">
                 <div class="row gap6">
-                  <span class="lbl fs9 nw">Woda</span>
+                  <span class="lbl nw">Woda</span>
                   <div class="wrap gap5 ai-c f0">
                     <button id="btnWaterMinus" type="button" class="btn-icon btn-icon-sm br9" aria-label="Zmniejsz ilość wody">−</button>
-                    <label class="wrap jc-c gap2" style="min-width:64px;align-items:baseline;cursor:text;white-space:nowrap">
+                    <label id="waterReadout" class="wrap jc-c gap2 mono fs15 fw8" style="min-width:64px;align-items:baseline;cursor:text;white-space:nowrap">
                       <span id="waterDialedIcon" class="hidden c-dl" title="Zgodne z wzorcem"><i data-ico="icoTarget" data-s="13"></i></span>
                       <input id="waterInput" type="number" inputmode="numeric" min="50" max="1200" step="1" class="mono in-water-inline" aria-label="Woda docelowa w ml" />
-                      <span class="sub-xs fw7">ml</span>
+                      <span class="fs12 fw7" style="opacity:.78">ml</span>
                     </label>
                     <button id="btnWaterPlus" type="button" class="btn-icon btn-icon-sm br9" aria-label="Zwiększ ilość wody">+</button>
                   </div>
@@ -1891,7 +1980,7 @@ input[type="range"].rng::-moz-range-thumb {
             <span class="lbl"><i data-ico="icoMilk" data-s="12"></i> Dodatek mleka</span>
             <div class="wrap gap6 ai-c f0">
               <button id="btnMilkMinus" type="button" class="btn-icon btn-icon-sm br9" aria-label="Zmniejsz ilość mleka">−</button>
-              <strong id="milkReadout" class="mono fs14 c-mut ta-c" style="min-width:52px"><span id="milkVal">0</span> ml</strong>
+              <strong id="milkReadout" class="mono fs15 fw8 c-mut ta-c" style="min-width:52px"><span id="milkVal">0</span> ml</strong>
               <button id="btnMilkPlus" type="button" class="btn-icon btn-icon-sm br9" aria-label="Zwiększ ilość mleka">+</button>
             </div>
           </div>
@@ -1909,7 +1998,7 @@ input[type="range"].rng::-moz-range-thumb {
           <div id="aiSlidersHost" class="col"></div>
           <div id="kg79WarnBox" class="row-item col-xs fold-box is-collapsed warn-banner" aria-hidden="true">
             <strong class="fs12 c-warn"><i data-ico="icoAlert" data-s="13"></i> Granica pyłu KG79 (≥ 4 kliki)</strong>
-            <p class="sub-xs c-txt lh14">Młynek KG79 przy 4 i więcej klikach generuje sporo drobnego pyłu (fines), który może przytkać filtr V60. Bezpieczniej jest zostać na 3 klikach i podbić temperaturę wody.</p>
+            <p class="sub-xs lh14">Młynek KG79 przy 4 i więcej klikach generuje sporo drobnego pyłu (fines), który może przytkać filtr V60. Bezpieczniej jest zostać na 3 klikach i podbić temperaturę wody.</p>
             <button id="btnKg79BoostTemp" type="button" class="btn btn-sec btn-sm w100 hidden b-warn" style="white-space:normal;text-align:center;line-height:1.3"></button>
           </div>
         </div>
@@ -1919,7 +2008,7 @@ input[type="range"].rng::-moz-range-thumb {
           <div class="row"><span class="lbl">Profil zalewania Hario V60</span></div>
           <div id="profileGrid" class="seg seg-grid"></div>
           <div id="kg79PourWarn" class="row-item col-xs fold-box is-collapsed warn-banner" aria-hidden="true">
-            <span class="sub-xs c-txt lh14"><i data-ico="icoBulb" data-s="13" data-c="c-warn"></i> Przy młynku KG79 wielokrotne zalewanie (3 zalania / 4:6) mocniej wzburza pył. Jeśli napar staje się gorzki lub długo spływa, przełącz na <strong>2 zalania</strong>.</span>
+            <span class="sub-xs lh14"><i data-ico="icoBulb" data-s="13" data-c="c-warn"></i> Przy młynku KG79 wielokrotne zalewanie (3 zalania / 4:6) mocniej wzburza pył. Jeśli napar staje się gorzki lub długo spływa, przełącz na <strong>2 zalania</strong>.</span>
             <button id="btnKg79Switch2Pours" type="button" class="btn btn-sec btn-sm w100">Przełącz na 2 zalania</button>
           </div>
         </div>
@@ -2104,7 +2193,7 @@ input[type="range"].rng::-moz-range-thumb {
                 <p id="stTip" class="brew-tip-2l">Wlej wodę kolistym ruchem i równomiernie zwilż kawę.</p>
               </div>
               <div id="brewStageDone" class="hidden col-xs ai-c jc-c ta-c gap3" style="display:flex">
-                <strong id="doneGreeting" class="c-ai lh12" style="font-size:clamp(1.05rem,4.3vw,1.3rem)">Smacznej kawy! ☕</strong>
+                <strong id="doneGreeting" class="c-ai lh12" style="font-size:clamp(1.05rem,4.3vw,1.3rem)">Smacznej kawy!</strong>
                 <span id="doneSummary" class="sub-xs mono c-txt fw7"></span>
               </div>
             </div>
@@ -2356,6 +2445,31 @@ input[type="range"].rng::-moz-range-thumb {
   </div>
 </div>
 
+<!-- MODAL 0D: PRZEŁĄCZNIK PROFILU UŻYTKOWNIKA -->
+<div id="modalProfiles" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="mProfT">
+  <div class="modal-box">
+    <div class="card-head modal-head">
+      <div class="min0 f1">
+        <h2 id="mProfT" class="fs16 fw8 trunc">Profile użytkowników</h2>
+        <p class="sub-xs trunc">Wybierz profil na tym telefonie</p>
+      </div>
+      <button type="button" data-close-modal="modalProfiles" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
+    </div>
+    <div class="modal-body">
+      <div id="profilesSwitchList" class="col-xs gap8"></div>
+      <div class="hr"></div>
+      <div class="col-xs gap6">
+        <span class="lbl">Motyw tego profilu</span>
+        <div id="profModalThemeRow" class="prof-theme-row" role="radiogroup" aria-label="Motyw aktywnego profilu"></div>
+      </div>
+      <div class="row gap8 mt2">
+        <button id="btnOpenAddProfileFromModal" type="button" class="btn btn-primary btn-sm f1">+ Dodaj profil</button>
+        <button id="btnManageProfilesFromModal" type="button" class="btn btn-sec btn-sm f1">Zarządzaj profilami</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL 1: + DODAJ / AKTUALIZUJ KAWĘ -->
 <div id="modalAdd" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="mAddT">
   <div class="modal-box">
@@ -2364,7 +2478,7 @@ input[type="range"].rng::-moz-range-thumb {
         <h2 id="mAddT" class="fs16 fw8 trunc">+ Dodaj kawę pod V60</h2>
         <p id="mAddSub" class="sub-xs">Wklej profil kawy w formacie JSON lub uzupełnij ręcznie</p>
       </div>
-      <button type="button" data-close-modal="modalAdd" class="btn-icon" aria-label="Zamknij"><i data-ico="icoClose" data-s="16"></i></button>
+      <button type="button" data-close-modal="modalAdd" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
     </div>
     <div class="modal-body">
       <div id="addModeSeg" class="seg" role="tablist">
@@ -2391,6 +2505,17 @@ input[type="range"].rng::-moz-range-thumb {
             <span class="sub-xs">Pozostało (g)</span>
             <input id="coffeeRemGrams" type="number" inputmode="decimal" min="0" max="5000" step="1" placeholder="auto" class="input mono fs12" style="padding:6px 9px" />
           </label>
+        </div>
+      </div>
+
+      <div id="coffeeScopeBox" class="row-item p-compact hidden">
+        <div class="min0 f1">
+          <strong class="fs12 db">Widoczność kawy</strong>
+          <span class="sub-xs">Wspólna półka czy tylko dla tego profilu</span>
+        </div>
+        <div id="coffeeScopeSeg" class="seg f0" style="width:auto;min-width:168px" role="group" aria-label="Widoczność kawy">
+          <button type="button" data-coffee-scope="shared" class="seg-btn active fs11">Wspólna</button>
+          <button type="button" data-coffee-scope="private" class="seg-btn fs11">Tylko moja</button>
         </div>
       </div>
 
@@ -2464,7 +2589,7 @@ input[type="range"].rng::-moz-range-thumb {
         <h2 id="mLogT" class="fs16 fw8 trunc">+ Dodaj wpis parzenia V60</h2>
         <p id="mLogSub" class="sub-xs">Zapisz wcześniejsze lub zewnętrzne parzenie bezpośrednio do historii</p>
       </div>
-      <button type="button" data-close-modal="modalAddLog" class="btn-icon" aria-label="Zamknij"><i data-ico="icoClose" data-s="16"></i></button>
+      <button type="button" data-close-modal="modalAddLog" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
     </div>
     <div class="modal-body">
       <div class="col-xs">
@@ -2543,11 +2668,47 @@ input[type="range"].rng::-moz-range-thumb {
     <div class="card-head modal-head">
       <div class="min0 f1">
         <h2 id="mSetT" class="fs16 fw8">Ustawienia i Kopia Zapasowa</h2>
-        <p class="sub-xs">Motyw aplikacji, preferencje stopera, chmura i eksport JSON</p>
+        <p class="sub-xs">Profile użytkowników, motyw, preferencje stopera, chmura i eksport JSON</p>
       </div>
-      <button type="button" data-close-modal="modalSettings" class="btn-icon" aria-label="Zamknij"><i data-ico="icoClose" data-s="16"></i></button>
+      <button type="button" data-close-modal="modalSettings" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
     </div>
     <div class="modal-body">
+      <div class="col-xs">
+        <div class="row">
+          <div class="wrap gap6 ai-c">
+            <span class="lbl">Profile użytkowników</span>
+            <span id="settingsProfilesCount" class="badge badge-muted mono">1</span>
+          </div>
+          <button id="btnToggleAddProfile" type="button" class="btn btn-sec btn-sm">+ Dodaj profil</button>
+        </div>
+
+        <div id="profileAddForm" class="profile-edit-drawer col-xs fold-box is-collapsed" aria-hidden="true">
+          <div class="col-xs gap4">
+            <label for="newProfileName" class="sub-xs fw7">Nazwa profilu</label>
+            <input id="newProfileName" type="text" maxlength="24" placeholder="np. Ania, Tomek..." class="input fs13" />
+          </div>
+          <div class="col-xs gap4">
+            <span class="sub-xs fw7">Kolor awatara</span>
+            <div id="newProfileColors" class="profile-color-row"></div>
+          </div>
+          <label class="row-item clickable p-compact">
+            <div class="min0 f1">
+              <strong class="fs12 db">Wspólna półka kaw</strong>
+              <span class="sub-xs">Wspólne ziarna i stan paczek, własne ustawienia i Dziennik</span>
+            </div>
+            <input id="newProfileShared" type="checkbox" checked class="chk-box" />
+          </label>
+          <div class="row gap8">
+            <button id="btnCreateProfile" type="button" class="btn btn-primary btn-sm f1">✓ Utwórz profil</button>
+            <button id="btnCancelAddProfile" type="button" class="btn btn-ghost btn-sm f0">Anuluj</button>
+          </div>
+        </div>
+
+        <div id="settingsProfilesList" class="col-xs gap6"></div>
+      </div>
+
+      <div class="hr"></div>
+
       <div class="col-xs">
         <div class="row"><span class="lbl">Wygląd i interfejs</span></div>
         <div id="themeGrid" class="g3" role="radiogroup" aria-label="Wybór motywu"></div>
@@ -2692,12 +2853,12 @@ input[type="range"].rng::-moz-range-thumb {
         <div class="min0 f1">
           <div class="wrap gap6">
             <h2 id="mAboutT" class="fs16 fw8">DripLab V60</h2>
-            <span class="badge badge-acc mono">Wersja 1.5</span>
+            <span class="badge badge-acc mono">Wersja 1.6</span>
           </div>
           <p class="sub-xs mt2">Osobisty asystent parzenia przelewowego</p>
         </div>
       </div>
-      <button type="button" data-close-modal="modalAbout" class="btn-icon" aria-label="Zamknij"><i data-ico="icoClose" data-s="16"></i></button>
+      <button type="button" data-close-modal="modalAbout" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
     </div>
     <div class="modal-body">
       <div class="card col-xs about-dedication">
@@ -2712,14 +2873,14 @@ input[type="range"].rng::-moz-range-thumb {
       </div>
       <div class="row-item col-xs gap6 ai-s">
         <div class="row w100">
-          <span class="lbl c-acc"><i data-ico="icoSparkle" data-s="11"></i> Co nowego w wersji 1.5</span>
-          <span class="badge badge-acc mono fs9">v1.4 → v1.5</span>
+          <span class="lbl c-acc"><i data-ico="icoSparkle" data-s="11"></i> Co nowego w wersji 1.6</span>
+          <span class="badge badge-acc mono fs9">v1.5 → v1.6</span>
         </div>
         <ul class="val-list c-txt lh14" style="margin:0 0 0 16px;gap:4px">
-          <li><strong>Zakładka startowa „Dziś” i dolna belka:</strong> ekran powitalny z motywem spirali Hario V60, podsumowaniem aktywnej kawy i kofeiny, wyśrodkowane <em>Parzenie</em> oraz mikroanimacje ikon nawigacji.</li>
-          <li><strong>Licznik kofeiny:</strong> szacowanie dawki w Recepturze i Dzienniku (także z profilu JSON), krzywa półtrwania z prognozą przed snem, wybór porcji (<em>Całość / ½ / ⅓</em>) i dodawanie napojów spoza V60.</li>
-          <li><strong>Stoper, Dziennik i mleko:</strong> odświeżona karta stopera z wyraźnym zegarem i masą etapu, przypomnienie o nieocenionym parzeniu, zapis faktycznej godziny parzenia oraz prostszy suwak dodatku mleka.</li>
-          <li><strong>Nowa ikona aplikacji:</strong> minimalistyczna, płaska złota spirala Hario V60 spójna z paletą DripLab (pasek górny, favicon i PWA).</li>
+          <li><strong>Profile użytkowników i wspólna półka:</strong> obsługa wielu profili z własnymi ustawieniami, motywem i dziennikiem, prywatne lub wspólne kawy oraz dzielenie się wzorcami z obsługą GitHub Sync.</li>
+          <li><strong>Kalendarz i rozbudowane wykresy:</strong> nowe okno Kalendarza parzeń, kofeiny i świeżości ziaren oraz wykresy z trybami <em>Ekstrakcja</em>, <em>Dial-in</em>, <em>Kofeina</em> i <em>Statystyki</em>.</li>
+          <li><strong>Karta kawy i zapas paczki:</strong> znak wodny spirali V60, stały dolny panel akcji oraz szybka edycja zapasu paczki bezpośrednio na Karcie kawy.</li>
+          <li><strong>Płynniejszy interfejs i wydajność:</strong> stos okien przy edycji z Karty kawy i Kalendarza, spójne ikony SVG, dopracowane kolory w Recepturze oraz optymalizacja suwaków i zapisu stanu.</li>
         </ul>
       </div>
       <div class="row-item col-xs gap4">
@@ -2735,10 +2896,10 @@ input[type="range"].rng::-moz-range-thumb {
   <div class="modal-box" style="max-width:440px">
     <div class="card-head modal-head">
       <div class="min0 f1">
-        <h3 id="mPendT" class="fs16 fw8">Nieocenione poprzednie parzenie</h3>
+        <h2 id="mPendT" class="fs16 fw8">Nieocenione poprzednie parzenie</h2>
         <p class="sub-xs">Zanim zaczniesz kolejne parzenie, możesz ocenić i zapisać poprzednią kawę w Dzienniku.</p>
       </div>
-      <button type="button" data-close-modal="modalPendingBrew" class="btn-icon" aria-label="Zamknij"><i data-ico="icoClose" data-s="16"></i></button>
+      <button type="button" data-close-modal="modalPendingBrew" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
     </div>
     <div class="modal-body">
       <div id="pendingBrewPreview" class="card col-xs last-brew-card"></div>
@@ -2758,6 +2919,15 @@ input[type="range"].rng::-moz-range-thumb {
   const LS_THEME = 'driplab_v60_theme_v1';
   const LS_STATE = 'driplab_v60_state_v1';
   const LS_GH_CFG = 'driplab_v60_gh_sync_v1';
+  const LS_ACTIVE_PROFILE = 'driplab_v60_active_profile_v1';
+
+  const PROFILE_COLORS = ['#c97b36', '#4f8a6e', '#5878a8', '#b5566a', '#8c6bb1', '#b88b32', '#3f8f9b'];
+  const BOOL_SETTINGS = ['sound', 'toasts', 'brewAlwaysDark', 'slidersLocked', 'ratioLocked', 'kg79Enabled', 'swManualMode', 'caffeineEnabled'];
+  const DEFAULT_SETTINGS = () => ({
+    sound: true, toasts: false, brewAlwaysDark: true, slidersLocked: false, ratioLocked: false,
+    kg79Enabled: true, kg79Offset: 0, swManualMode: false,
+    caffeineEnabled: true, caffeineDailyLimit: 400, bedtime: '23:00',
+  });
 
   const LIMITS = {
     dose: [10, 35], logDose: [5, 60], water: [50, 1200], ratio: [8, 25],
@@ -2778,9 +2948,7 @@ input[type="range"].rng::-moz-range-thumb {
   const ICONS = {
     edit: svgIco('icoEdit', 14),
     eye: svgIco('icoEye', 14),
-    eyeSm: svgIco('icoEye', 12),
     trash: svgIco('icoTrash', 15),
-    archive: svgIco('icoArchive', 14),
     archiveSm: svgIco('icoArchive', 12),
     note: svgIco('icoNote', 12),
     gear: svgIco('icoGear', 12),
@@ -2809,7 +2977,6 @@ input[type="range"].rng::-moz-range-thumb {
     resetSm: svgIco('icoReset', 13),
     chart: svgIco('icoChart', 12),
     expand: svgIco('icoExpand', 12),
-    calendar: svgIco('icoCalendar', 13),
     calendarSm: svgIco('icoCalendar', 11),
     bolt: svgIco('icoBolt', 11),
   };
@@ -2914,12 +3081,12 @@ input[type="range"].rng::-moz-range-thumb {
   ];
 
   const BREW_GREETINGS = [
-    'Smacznej kawy! ☕',
-    'Idealny przelew — na zdrowie! ✨',
-    'Aromatycznego łyku! 🌿',
-    'Kawa gotowa, miłego dnia! ☀️',
-    'Świetna robota, czas na relaks! 🤎',
-    'Perfekcyjnie zaparzona V60! 🎯',
+    'Smacznej kawy!',
+    'Idealny przelew — na zdrowie!',
+    'Aromatycznego łyku!',
+    'Kawa gotowa, miłego dnia!',
+    'Świetna robota, czas na relaks!',
+    'Perfekcyjnie zaparzona V60!',
   ];
 
   const COFFEE_EXPORT_KEYS = [
@@ -2955,21 +3122,19 @@ input[type="range"].rng::-moz-range-thumb {
     updatedAt: 0,
     dirty: { today: true, shelf: true, recipe: true, brew: true, journal: true },
     coffees: [], logs: [], caffeineExtras: [], activeCoffeeId: null, recipeCoffeeId: null, recipeShuffleReturnId: null,
-    settings: {
-      sound: true, toasts: false, brewAlwaysDark: true, slidersLocked: false, ratioLocked: false,
-      kg79Enabled: true, kg79Offset: 0, swManualMode: false,
-      caffeineEnabled: true, caffeineDailyLimit: 400, bedtime: '23:00',
-    },
+    profiles: [], sharedCoffees: [], deletedSharedCoffeeIds: {}, deletedProfileIds: {}, activeProfileId: 'p-default',
+    addCoffeeScope: 'shared', profileAddOpen: false, newProfileColor: PROFILE_COLORS[0], editingProfileId: null, delProfileAskId: null,
+    settings: DEFAULT_SETTINGS(),
     search: '', filter: 'all', roasterFilter: 'all', sort: 'fav', shelfToolbarMin: false, histToolbarMin: false,
     histSearch: '', histRoasterFilter: 'all', histSort: 'newest',
     stratOpen: false, chkTipsOpen: false, presetMenuOpen: false, journalMenuOpen: false, histTrendOpen: null, caffExtraOpen: false,
     histChartMode: 'extract', histChartMetric: 'grind', histChartRange: 12, histChartCaffDays: 14,
     histChartSelectedLogId: null, histChartSelectedDay: null, histChartModalOpen: false,
     calOpen: false, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(),
-    calSelectedKey: null, calAnimDir: 0, modalLogPresetDateKey: null, returnToCalendarKey: null,
+    calSelectedKey: null, calAnimDir: 0, modalLogPresetDateKey: null,
     chk: {}, stars: 0, saveAsDialed: false, diagSharePct: 100, modalLogStars: 0, modalLogDialed: false, modalLogFixResult: 'none', modalLogSharePct: 100,
     pendingFixId: null, delLogId: null, diagSaveOpen: false,
-    coffeeCardId: null, coffeeCardContext: null, coffeeCardDelAsk: false, returnToCoffeeCardId: null, returnToCoffeeCardContext: null,
+    coffeeCardId: null, coffeeCardContext: null, coffeeCardDelAsk: false, coffeeCardBagEdit: false,
     swRun: false, swAccMs: 0, swStart: null, swInt: null, swChimedIdx: -1, swTickKey: null,
     swManualIdx: 0, swManualStageStartSec: 0, swManualRemindedIdx: -1, swManualSplits: [], swPreviewIdx: 0,
     swManualFinish: false, swFinishGreeting: '', swExtractionSec: null,
@@ -3005,6 +3170,14 @@ input[type="range"].rng::-moz-range-thumb {
   const getProfileName = (id) => PROFILE_MAP[id]?.name || id;
   const compactClicksText = (str) => String(str || '').replace(/\s+od\s+(?:MAX\s+)?COARSE/i, '');
   const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+  const deepClone = (obj) => (obj == null ? obj : (typeof structuredClone === 'function' ? structuredClone(obj) : JSON.parse(JSON.stringify(obj))));
+  function getProfileInitials(name) {
+    const clean = String(name || '').trim().replace(/\s+/g, ' ');
+    if (!clean) return 'U';
+    const parts = clean.split(' ').filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return clean.slice(0, 1).toUpperCase();
+  }
 
   const renderEmptyState = ({ icon, title, desc, primaryHtml, secHtml = '', pad = '' }) => `
     <div class="empty-state"${pad ? ` style="padding:${pad}"` : ''}>
@@ -3077,18 +3250,25 @@ input[type="range"].rng::-moz-range-thumb {
   }
 
   const formatDuplicateCoffeeMsg = (dup) =>
-    `Kawa „${dup.name}” (${dup.roaster}) już jest na Twojej półce${dup.isArchived ? ' (w skończonych 🫙)' : ''}.`;
+    `Kawa „${dup.name}” (${dup.roaster}) już jest na Twojej półce${dup.isArchived ? ' (w skończonych)' : ''}.`;
 
   function upsertExistingCoffee(coffeeId, nextNormalized, applySliders) {
     const idx = state.coffees.findIndex((x) => x.id === coffeeId);
     if (idx === -1) return false;
     const prev = state.coffees[idx];
+    const now = Date.now();
+    const nextBag = nextNormalized.bagGrams !== undefined ? nextNormalized.bagGrams : (prev.bagGrams ?? null);
+    const nextRem = nextNormalized.remainingGrams !== undefined ? nextNormalized.remainingGrams : (prev.remainingGrams ?? null);
+    const bagChanged = nextBag !== (prev.bagGrams ?? null) || nextRem !== (prev.remainingGrams ?? null);
     state.coffees[idx] = {
       ...nextNormalized,
       id: prev.id, isFavorite: prev.isFavorite, isArchived: prev.isArchived,
+      scope: nextNormalized.scope === 'private' ? 'private' : 'shared',
+      metaUpdatedAt: now,
+      bagUpdatedAt: bagChanged ? now : (prev.bagUpdatedAt || prev.createdAt || now),
       roastDate: nextNormalized.roastDate || prev.roastDate || null,
-      bagGrams: nextNormalized.bagGrams !== undefined ? nextNormalized.bagGrams : (prev.bagGrams ?? null),
-      remainingGrams: nextNormalized.remainingGrams !== undefined ? nextNormalized.remainingGrams : (prev.remainingGrams ?? null),
+      bagGrams: nextBag,
+      remainingGrams: nextRem,
       createdAt: prev.createdAt, dialedIn: prev.dialedIn, suggestedFix: prev.suggestedFix || null,
       params: {
         ...prev.params,
@@ -3502,6 +3682,9 @@ input[type="range"].rng::-moz-range-thumb {
     const kgOn = Boolean(state.settings.kg79Enabled);
     const off = kgOff();
     const dialColor = TONE_COLOR[tone] || 'var(--accent)';
+    const sig = `${c.id}|${kgOn ? 1 : 0}|${off}|${tone}|${p.grindUm}|${p.grinder}|${c.grindMinUm}|${c.grindMaxUm}|${c.grindRecommendedUm}|${dl?.grindUm ?? ''}|${dl?.grinderClicks ?? ''}|${fix?.grindUm ?? ''}|${fix?.grinder ?? ''}`;
+    if (ui.lastSig === sig) return;
+    ui.lastSig = sig;
 
     let curNorm, bandStartNorm, bandEndNorm, aiNorm, dlNorm = null, fixNorm = null, activeTick = -1;
     if (kgOn) {
@@ -3697,6 +3880,7 @@ input[type="range"].rng::-moz-range-thumb {
       ...normBrewCore(raw),
       brewTimeSec: Math.max(0, Math.round(Number(raw.brewTimeSec) || 0)),
       rating: clamp(Math.round(Number(raw.rating ?? raw.stars) || 0), 0, 5),
+      sharedFrom: normNullableStr(raw.sharedFrom),
       updatedAt: Number(raw.updatedAt) || Date.now(),
     };
   }
@@ -3758,15 +3942,19 @@ input[type="range"].rng::-moz-range-thumb {
       caffeineMgPerGram = clamp(+(caffeineMgPer15g / 15).toFixed(1), 0, 40);
     }
 
+    const createdAt = Number(raw.createdAt) || Date.now();
     return {
       schemaVersion: 1,
       id: String(raw.id || `c-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`),
+      scope: raw.scope === 'private' ? 'private' : 'shared',
+      metaUpdatedAt: Number(raw.metaUpdatedAt) || createdAt,
+      bagUpdatedAt: Number(raw.bagUpdatedAt) || createdAt,
       isFavorite: Boolean(raw.isFavorite),
       isArchived: Boolean(raw.isArchived),
       roastDate: normRoastDate(raw.roastDate),
       bagGrams,
       remainingGrams,
-      createdAt: Number(raw.createdAt) || Date.now(),
+      createdAt,
       name: String(raw.name || 'Kawa bez nazwy').trim(),
       roaster: String(raw.roaster || 'Palarnia').trim(),
       origin: String(raw.origin || 'Single Origin').trim(),
@@ -3863,6 +4051,129 @@ input[type="range"].rng::-moz-range-thumb {
       createdAt: Number(raw.createdAt) || Date.now(),
     };
   }
+
+  function normSettingsObj(raw) {
+    const out = DEFAULT_SETTINGS();
+    if (!raw || typeof raw !== 'object') return out;
+    BOOL_SETTINGS.forEach((k) => { if (typeof raw[k] === 'boolean') out[k] = raw[k]; });
+    if (typeof raw.kg79Offset === 'number' && Number.isFinite(raw.kg79Offset)) {
+      out.kg79Offset = clamp(Math.round(raw.kg79Offset), ...LIMITS.kg79Offset);
+    }
+    if (raw.caffeineDailyLimit != null) out.caffeineDailyLimit = normCaffLimit(raw.caffeineDailyLimit);
+    if (raw.bedtime) out.bedtime = normBedtime(raw.bedtime);
+    return out;
+  }
+
+  function normCoffeeParams(raw, fallbackCoffee = null) {
+    const base = fallbackCoffee || {};
+    const milkType = normMilkType(raw?.milkType);
+    const ratioFallback = base.ratioRecommended || 15.8;
+    const tempFallback = base.tempRecommended || 90;
+    const grindFallback = base.grindRecommendedUm || 720;
+    const profFallback = base.pourProfile || 'two_pours';
+    return {
+      dose: clamp(+(Number(raw?.dose ?? 18)).toFixed(1), ...LIMITS.dose),
+      ratio: clamp(+(Number(raw?.ratio ?? ratioFallback)).toFixed(1), ...LIMITS.ratio),
+      exactWater: Number(raw?.exactWater) >= 50 ? clamp(Math.round(Number(raw.exactWater)), ...LIMITS.water) : null,
+      tempC: clamp(Math.round(Number(raw?.tempC ?? tempFallback)), ...LIMITS.temp),
+      grindUm: clamp(Math.round((Number(raw?.grindUm ?? grindFallback)) / 10) * 10, ...LIMITS.grindUm),
+      profile: normProfile(raw?.profile ?? profFallback),
+      grinder: String(raw?.grinder ?? ''),
+      milkType,
+      milkMl: milkType === 'none' ? 0 : clamp(Math.round(Number(raw?.milkMl ?? 60)), ...LIMITS.milk),
+    };
+  }
+
+  function extractCoffeePref(c) {
+    if (!c || typeof c !== 'object') return null;
+    return {
+      params: normCoffeeParams(c.params, c),
+      dialedIn: c.dialedIn ? normDialedIn(c.dialedIn) : null,
+      suggestedFix: c.suggestedFix ? normSuggestedFix(c.suggestedFix) : null,
+      isFavorite: Boolean(c.isFavorite),
+    };
+  }
+
+  function normCoffeePref(raw, fallbackCoffee = null) {
+    if (!raw || typeof raw !== 'object') return null;
+    return {
+      params: normCoffeeParams(raw.params, fallbackCoffee),
+      dialedIn: raw.dialedIn ? normDialedIn(raw.dialedIn) : null,
+      suggestedFix: raw.suggestedFix ? normSuggestedFix(raw.suggestedFix) : null,
+      isFavorite: Boolean(raw.isFavorite),
+      updatedAt: Number(raw.updatedAt) || 0,
+    };
+  }
+
+  function stripPersonalFromSharedCoffee(c) {
+    const nc = normCoffee(c);
+    nc.scope = 'shared';
+    nc.isFavorite = false;
+    nc.dialedIn = null;
+    nc.suggestedFix = null;
+    nc.params = normCoffeeParams({}, nc);
+    return nc;
+  }
+
+  function normTombstoneMap(raw) {
+    const out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    Object.entries(raw).forEach(([k, v]) => {
+      const ts = Number(v);
+      if (k && Number.isFinite(ts) && ts > 0) out[String(k)] = ts;
+    });
+    return out;
+  }
+
+  function createDefaultProfile(overrides = {}) {
+    const now = Date.now();
+    return {
+      id: String(overrides.id || 'p-default'),
+      name: String(overrides.name || 'Mój profil').trim().slice(0, 24) || 'Mój profil',
+      color: PROFILE_COLORS.includes(overrides.color) ? overrides.color : PROFILE_COLORS[0],
+      useSharedShelf: overrides.useSharedShelf !== false,
+      theme: THEME_MAP[overrides.theme] ? overrides.theme : 'espresso',
+      settings: normSettingsObj(overrides.settings),
+      activeCoffeeId: overrides.activeCoffeeId ? String(overrides.activeCoffeeId) : null,
+      logs: Array.isArray(overrides.logs) ? overrides.logs.map(normLog) : [],
+      caffeineExtras: Array.isArray(overrides.caffeineExtras) ? overrides.caffeineExtras.map(normCaffeineExtra).filter(Boolean) : [],
+      lastBrew: overrides.lastBrew ? normLastBrew(overrides.lastBrew) : null,
+      ownCoffees: Array.isArray(overrides.ownCoffees) ? overrides.ownCoffees.map((x) => ({ ...normCoffee(x), scope: 'private' })) : [],
+      coffeePrefs: (overrides.coffeePrefs && typeof overrides.coffeePrefs === 'object') ? overrides.coffeePrefs : {},
+      deletedLogIds: normTombstoneMap(overrides.deletedLogIds),
+      createdAt: Number(overrides.createdAt) || now,
+      updatedAt: Number(overrides.updatedAt) || now,
+    };
+  }
+
+  function normProfileObj(raw, idx = 0) {
+    if (!raw || typeof raw !== 'object') return createDefaultProfile({ color: PROFILE_COLORS[idx % PROFILE_COLORS.length] });
+    const rawPrefs = raw.coffeePrefs && typeof raw.coffeePrefs === 'object' ? raw.coffeePrefs : {};
+    const cleanPrefs = {};
+    Object.entries(rawPrefs).forEach(([cid, pr]) => {
+      const np = normCoffeePref(pr);
+      if (cid && np) cleanPrefs[String(cid)] = np;
+    });
+    return createDefaultProfile({
+      id: String(raw.id || `p-${Date.now()}-${idx}`),
+      name: String(raw.name || `Profil ${idx + 1}`).trim().slice(0, 24) || `Profil ${idx + 1}`,
+      color: PROFILE_COLORS.includes(raw.color) ? raw.color : PROFILE_COLORS[idx % PROFILE_COLORS.length],
+      useSharedShelf: raw.useSharedShelf !== false,
+      theme: THEME_MAP[raw.theme] ? raw.theme : 'espresso',
+      settings: raw.settings,
+      activeCoffeeId: raw.activeCoffeeId || null,
+      logs: raw.logs,
+      caffeineExtras: raw.caffeineExtras,
+      lastBrew: raw.lastBrew || null,
+      ownCoffees: raw.ownCoffees,
+      coffeePrefs: cleanPrefs,
+      deletedLogIds: raw.deletedLogIds,
+      createdAt: Number(raw.createdAt) || Date.now(),
+      updatedAt: Number(raw.updatedAt) || Date.now(),
+    });
+  }
+
+  const getActiveProfile = () => state.profiles.find((p) => p.id === state.activeProfileId) || state.profiles[0] || null;
 
   function getCoffeeCaffeineMgPerGram(c) {
     if (!c) return { mgPerG: 10.5, estimated: true };
@@ -4094,6 +4405,7 @@ input[type="range"].rng::-moz-range-thumb {
     const cur = coffee.remainingGrams != null ? coffee.remainingGrams : coffee.bagGrams;
     const next = Math.max(0, +(cur - (Number(dose) || 0)).toFixed(1));
     coffee.remainingGrams = next;
+    coffee.bagUpdatedAt = Date.now();
     state.dirty.shelf = true;
     return { remaining: next, low: next < Math.max(10, coffee.params.dose || 15) };
   }
@@ -4102,6 +4414,7 @@ input[type="range"].rng::-moz-range-thumb {
     if (!coffee || !(coffee.bagGrams > 0)) return;
     const cur = coffee.remainingGrams != null ? coffee.remainingGrams : coffee.bagGrams;
     coffee.remainingGrams = clamp(+(cur + (Number(dose) || 0)).toFixed(1), 0, coffee.bagGrams);
+    coffee.bagUpdatedAt = Date.now();
     state.dirty.shelf = true;
   }
 
@@ -4284,17 +4597,25 @@ input[type="range"].rng::-moz-range-thumb {
 
   const modalCloseTimers = new Map();
   let lastFocusedEl = null;
+  const getOpenModals = () => Array.from(document.querySelectorAll('.modal-bg:not(.hidden):not(.is-closing)'))
+    .sort((a, b) => (a.classList.contains('is-stacked') ? 1 : 0) - (b.classList.contains('is-stacked') ? 1 : 0));
   function hasOpenModal() {
     return Boolean(document.querySelector('.modal-bg:not(.hidden)'));
   }
   function openModal(id) {
     const el = $(id);
     if (!el) return;
-    if (!hasOpenModal()) lastFocusedEl = document.activeElement;
+    const prevModals = getOpenModals().filter((m) => m.id !== id);
+    if (prevModals.length === 0) lastFocusedEl = document.activeElement;
     if (modalCloseTimers.has(id)) { clearTimeout(modalCloseTimers.get(id)); modalCloseTimers.delete(id); }
-    el.classList.remove('is-closing');
+    el.classList.remove('is-closing', 'is-behind');
+    el.classList.toggle('is-stacked', prevModals.length > 0);
+    prevModals.forEach((m) => m.classList.add('is-behind'));
+    el.style.transition = ''; el.style.opacity = '';
     const box = el.querySelector('.modal-box');
     if (box) { box.style.transform = ''; box.style.opacity = ''; box.style.transition = ''; }
+    const body = el.querySelector('.modal-body');
+    if (body) body.scrollTop = 0;
     show(el, true);
     document.body.style.overflow = 'hidden';
     const focusTarget = el.querySelector('[data-close-modal], button, input, select, textarea');
@@ -4303,41 +4624,21 @@ input[type="range"].rng::-moz-range-thumb {
   function closeModal(id, instant = false) {
     const el = $(id);
     if (!el || el.classList.contains('hidden')) return;
+    if (!instant && el.classList.contains('is-closing')) return;
     if (modalCloseTimers.has(id)) { clearTimeout(modalCloseTimers.get(id)); modalCloseTimers.delete(id); }
+    const remaining = getOpenModals().filter((m) => m !== el);
+    if (remaining.length > 0) remaining[remaining.length - 1].classList.remove('is-behind');
     const finish = () => {
-      el.classList.remove('is-closing');
+      el.classList.remove('is-closing', 'is-stacked', 'is-behind');
+      el.style.transition = ''; el.style.opacity = '';
       const box = el.querySelector('.modal-box');
       if (box) { box.style.transform = ''; box.style.opacity = ''; box.style.transition = ''; }
       show(el, false);
       modalCloseTimers.delete(id);
-      if (id === 'modalAdd') {
-        state.editingCoffeeId = null;
-        const retId = state.returnToCoffeeCardId;
-        const retCtx = state.returnToCoffeeCardContext || 'shelf';
-        state.returnToCoffeeCardId = null;
-        state.returnToCoffeeCardContext = null;
-        if (retId && state.coffees.some((x) => x.id === retId)) {
-          if (!hasOpenModal()) {
-            document.body.style.overflow = '';
-            lastFocusedEl = null;
-          }
-          openCoffeeCard(retId, retCtx);
-          return;
-        }
-      }
+      if (id === 'modalAdd') state.editingCoffeeId = null;
       if (id === 'modalAddLog') {
         state.editingLogId = null;
         state.modalLogPresetDateKey = null;
-        const retCal = state.returnToCalendarKey;
-        state.returnToCalendarKey = null;
-        if (retCal) {
-          if (!hasOpenModal()) {
-            document.body.style.overflow = '';
-            lastFocusedEl = null;
-          }
-          openCalendarModal(retCal);
-          return;
-        }
       }
       if (id === 'modalPendingBrew') pendingBrewProceedAction = null;
       if (id === 'modalChart') {
@@ -4352,6 +4653,13 @@ input[type="range"].rng::-moz-range-thumb {
         state.coffeeCardId = null;
         state.coffeeCardContext = null;
         state.coffeeCardDelAsk = false;
+        state.coffeeCardBagEdit = false;
+      }
+      if (id === 'modalSettings') {
+        state.profileAddOpen = false;
+        state.editingProfileId = null;
+        state.delProfileAskId = null;
+        setFoldOpen('profileAddForm', false);
       }
       if (!hasOpenModal()) {
         document.body.style.overflow = '';
@@ -4431,9 +4739,7 @@ input[type="range"].rng::-moz-range-thumb {
     } catch (e) {}
   }
 
-  /* 4. SYNCHRONIZACJA Z CHMURĄ / GITHUB I LOCALSTORAGE */
-  const appId = typeof __app_id !== 'undefined' ? String(__app_id) : 'driplab-v60';
-  let fb = null, db = null, userUid = null, cloudReady = false, syncTimer = null;
+  /* 4. SYNCHRONIZACJA Z GITHUB I LOCALSTORAGE */
   let ghCfg = { repo: '', path: 'driplab-data.json', token: '', branch: '' };
   let ghFileSha = null, ghBusy = false, ghSyncTimer = null;
 
@@ -4484,8 +4790,8 @@ input[type="range"].rng::-moz-range-thumb {
     const nowTime = () => new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
     const cfg = {
       ok: { cls: 'dot ok', txt: isGh ? 'GitHub' : 'OK', msg: detail || (isGh ? `${ghCfg.repo}/${ghCfg.path} • ${nowTime()}` : `Zsynchronizowano • ${nowTime()}`) },
-      busy: { cls: 'dot busy', txt: 'Zapis...', msg: detail || (isGh ? `Wysyłanie ${ghCfg.path} na GitHub...` : 'Zapisywanie zmian w chmurze...') },
-      conn: { cls: 'dot busy', txt: 'Łączenie', msg: detail || (isGh ? `Łączenie z ${ghCfg.repo}...` : 'Łączenie z chmurą w tle...') },
+      busy: { cls: 'dot busy', txt: 'Zapis...', msg: detail || `Wysyłanie ${ghCfg.path} na GitHub...` },
+      conn: { cls: 'dot busy', txt: 'Łączenie', msg: detail || `Łączenie z ${ghCfg.repo}...` },
       local: { cls: 'dot', txt: 'Lokalnie', msg: detail || 'Zapis lokalny — podaj repozytorium i token GitHub poniżej, aby zapisywać do pliku.' },
     }[mode];
     const dot = $('cloudDot');
@@ -4519,11 +4825,11 @@ input[type="range"].rng::-moz-range-thumb {
     return { data: JSON.parse(decodeUtf8Base64(meta.content || '')), sha: ghFileSha };
   }
 
-  function applyRemoteData(data) {
-    hydrateFromObject(data);
+  function applyRemoteData(data, { skipUi = false } = {}) {
+    hydrateFromObject(data, { preserveLocalActiveProfile: true });
     applyTheme(state.theme, false);
     try { localStorage.setItem(LS_STATE, JSON.stringify(snapshotPayload())); } catch (e) {}
-    refreshUI(true);
+    if (!skipUi) refreshUI(true);
   }
 
   let ghPendingPush = false;
@@ -4536,10 +4842,10 @@ input[type="range"].rng::-moz-range-thumb {
     try {
       if (!ghFileSha || forcePullFirst) {
         const remote = await ghFetchFile();
-        if (remote?.data && ((Number(remote.data.updatedAt) || 0) > state.updatedAt || (!state.coffees.length && !state.logs.length))) {
-          applyRemoteData(remote.data);
-          setCloudBadge('ok', `Pobrano nowsze dane z ${ghCfg.path}`);
-          return;
+        if (remote?.data) {
+          const localSnap = snapshotPayload();
+          const merged = mergeStoreWithRemote(localSnap, remote.data);
+          applyRemoteData(merged, { skipUi: false });
         }
       }
       const body = {
@@ -4571,7 +4877,7 @@ input[type="range"].rng::-moz-range-thumb {
     try {
       const remote = await ghFetchFile();
       if (remote?.missing) {
-        if (state.coffees.length || state.logs.length) {
+        if (state.coffees.length || state.logs.length || state.profiles.length > 1) {
           await ghPushFile(false);
           if (notify) toast(`Utworzono plik ${ghCfg.path} w repozytorium GitHub!`);
         } else {
@@ -4581,22 +4887,20 @@ input[type="range"].rng::-moz-range-thumb {
         return;
       }
       if (remote?.data) {
-        const remoteTs = Number(remote.data.updatedAt) || 0;
-        const localEmpty = !state.coffees.length && !state.logs.length;
-        const remoteNewer = remoteTs > state.updatedAt;
-        if (remoteNewer || localEmpty) {
+        let hadSavedActive = false;
+        try { hadSavedActive = Boolean(localStorage.getItem(LS_ACTIVE_PROFILE)); } catch (e) {}
+        const localEmpty = !state.coffees.length && !state.logs.length && state.profiles.length <= 1;
+        if (localEmpty) {
           applyRemoteData(remote.data);
-          if (notify) toast(`Pobrano dane z GitHub (${state.coffees.length} kaw, ${state.logs.length} parzeń)!`);
-        } else if (notify && remoteTs < state.updatedAt) {
-          const ok = typeof window.confirm === 'function'
-            ? window.confirm('Lokalne dane są nowsze niż plik w GitHub. Czy na pewno chcesz nadpisać je starszą wersją z chmury?')
-            : false;
-          if (ok) {
-            applyRemoteData(remote.data);
-            toast(`Pobrano dane z GitHub (${state.coffees.length} kaw, ${state.logs.length} parzeń)!`);
-          } else {
-            toast('Zachowano nowsze lokalne dane.', 'info');
+          if (state.profiles.length >= 2 && !hadSavedActive) {
+            renderProfilesModal();
+            openModal('modalProfiles');
           }
+          if (notify) toast(`Pobrano dane z GitHub (${state.coffees.length} kaw, ${state.logs.length} parzeń)!`);
+        } else {
+          const merged = mergeStoreWithRemote(snapshotPayload(), remote.data);
+          applyRemoteData(merged);
+          if (notify) toast(`Zsynchronizowano z GitHub (${state.profiles.length} ${plPlural(state.profiles.length, 'profil', 'profile', 'profili')})!`);
         }
         setCloudBadge('ok');
       }
@@ -4606,44 +4910,386 @@ input[type="range"].rng::-moz-range-thumb {
     }
   }
 
-  const snapshotPayload = () => {
-    const cutoff30d = Date.now() - 30 * 86400000;
+  function ensureDefaultProfile() {
+    if (!Array.isArray(state.profiles) || !state.profiles.length) {
+      state.profiles = [createDefaultProfile({ id: 'p-default', name: 'Mój profil', theme: state.theme, settings: state.settings, updatedAt: state.updatedAt || 0 })];
+    }
+    if (!state.profiles.some((p) => p.id === state.activeProfileId)) {
+      state.activeProfileId = state.profiles[0].id;
+    }
+  }
+
+  function coffeePrefEquals(a, b) {
+    if (a === b) return true;
+    if (!a || !b) return false;
+    if (Boolean(a.isFavorite) !== Boolean(b.isFavorite)) return false;
+    const pa = a.params, pb = b.params;
+    if (!pa || !pb || pa.dose !== pb.dose || pa.ratio !== pb.ratio || pa.exactWater !== pb.exactWater ||
+      pa.tempC !== pb.tempC || pa.grindUm !== pb.grindUm || pa.profile !== pb.profile ||
+      pa.grinder !== pb.grinder || pa.milkType !== pb.milkType || pa.milkMl !== pb.milkMl) return false;
+    const da = a.dialedIn, db = b.dialedIn;
+    if (Boolean(da) !== Boolean(db)) return false;
+    if (da && (da.updatedAt !== db.updatedAt || da.rating !== db.rating || da.brewTimeSec !== db.brewTimeSec ||
+      da.grinderClicks !== db.grinderClicks || da.logId !== db.logId || da.sharedFrom !== db.sharedFrom || !dialedEquals(da, db))) return false;
+    const fa = a.suggestedFix, fb = b.suggestedFix;
+    if (Boolean(fa) !== Boolean(fb)) return false;
+    if (fa && (fa.createdAt !== fb.createdAt || fa.fixId !== fb.fixId || fa.title !== fb.title || fa.summary !== fb.summary ||
+      fa.ratio !== fb.ratio || fa.tempC !== fb.tempC || fa.grindUm !== fb.grindUm || fa.grinder !== fb.grinder ||
+      fa.profile !== fb.profile || Boolean(fa.forNextBrew) !== Boolean(fb.forNextBrew))) return false;
+    return true;
+  }
+
+  function syncActiveProfileToStore({ clone = false } = {}) {
+    ensureDefaultProfile();
+    const p = getActiveProfile();
+    if (!p) return;
+    const now = Date.now();
+    const cutoff30d = now - 30 * 86400000;
+    p.theme = THEME_MAP[state.theme] ? state.theme : 'espresso';
+    p.settings = normSettingsObj(state.settings);
+    p.activeCoffeeId = state.activeCoffeeId;
+    const rawLogs = Array.isArray(state.logs) ? state.logs.slice(0, 200) : [];
+    const rawExtras = Array.isArray(state.caffeineExtras) ? state.caffeineExtras.filter((x) => (x.createdAt || 0) >= cutoff30d).slice(0, 100) : [];
+    p.logs = clone ? deepClone(rawLogs) : rawLogs;
+    p.caffeineExtras = clone ? deepClone(rawExtras) : rawExtras;
+    p.lastBrew = state.lastBrew ? normLastBrew(state.lastBrew) : null;
+    p.updatedAt = Math.max(Number(p.updatedAt) || 0, Number(state.updatedAt) || 0);
+
+    if (p.useSharedShelf) {
+      const sharedMap = new Map();
+      const coffeeIdSet = new Set();
+      const nextOwn = [];
+      const nextPrefs = clone ? deepClone(p.coffeePrefs || {}) : { ...(p.coffeePrefs || {}) };
+      state.coffees.forEach((c) => {
+        coffeeIdSet.add(c.id);
+        if (c.scope === 'private') {
+          nextOwn.push(clone ? deepClone(c) : c);
+          return;
+        }
+        sharedMap.set(c.id, stripPersonalFromSharedCoffee(c));
+        const curPref = extractCoffeePref(c);
+        const prevPref = nextPrefs[c.id];
+        const changed = !prevPref || !coffeePrefEquals(prevPref, curPref);
+        nextPrefs[c.id] = {
+          ...curPref,
+          updatedAt: changed ? Math.max(now, Number(state.updatedAt) || 0) : (Number(prevPref?.updatedAt) || 0),
+        };
+      });
+      state.sharedCoffees.forEach((sc) => {
+        if (sharedMap.has(sc.id)) return;
+        const delTs = Number(state.deletedSharedCoffeeIds?.[sc.id]) || 0;
+        const scTs = Math.max(Number(sc.metaUpdatedAt) || 0, Number(sc.bagUpdatedAt) || 0, Number(sc.createdAt) || 0);
+        if (delTs > scTs) return;
+        if (!coffeeIdSet.has(sc.id)) sharedMap.set(sc.id, stripPersonalFromSharedCoffee(sc));
+      });
+      Object.entries(state.deletedSharedCoffeeIds || {}).forEach(([cid, delTs]) => {
+        const sc = sharedMap.get(cid);
+        if (!sc) return;
+        const scTs = Math.max(Number(sc.metaUpdatedAt) || 0, Number(sc.bagUpdatedAt) || 0, Number(sc.createdAt) || 0);
+        if (Number(delTs) > scTs) sharedMap.delete(cid);
+      });
+      state.sharedCoffees = Array.from(sharedMap.values());
+      p.ownCoffees = nextOwn;
+      p.coffeePrefs = nextPrefs;
+    } else {
+      p.ownCoffees = state.coffees.map((c) => (clone ? deepClone({ ...c, scope: 'private' }) : (c.scope === 'private' ? c : { ...c, scope: 'private' })));
+    }
+  }
+
+  function loadProfileIntoState(profileId) {
+    ensureDefaultProfile();
+    const p = state.profiles.find((x) => x.id === profileId) || state.profiles[0];
+    state.activeProfileId = p.id;
+    if (p.useSharedShelf) {
+      const seenIds = new Set();
+      const sharedLoaded = (state.sharedCoffees || []).map((sc) => {
+        seenIds.add(sc.id);
+        const base = stripPersonalFromSharedCoffee(sc);
+        const pref = p.coffeePrefs?.[sc.id];
+        if (pref) {
+          base.params = deepClone(normCoffeeParams(pref.params, base));
+          base.dialedIn = pref.dialedIn ? deepClone(normDialedIn(pref.dialedIn)) : null;
+          base.suggestedFix = pref.suggestedFix ? deepClone(normSuggestedFix(pref.suggestedFix)) : null;
+          base.isFavorite = Boolean(pref.isFavorite);
+        }
+        return base;
+      });
+      const ownLoaded = (p.ownCoffees || [])
+        .filter((x) => x && !seenIds.has(x.id))
+        .map((x) => deepClone({ ...normCoffee(x), scope: 'private' }));
+      state.coffees = [...sharedLoaded, ...ownLoaded];
+    } else {
+      state.coffees = (p.ownCoffees || []).map((x) => deepClone({ ...normCoffee(x), scope: 'private' }));
+    }
+
+    state.logs = Array.isArray(p.logs) ? deepClone(p.logs.map(normLog)) : [];
+    state.caffeineExtras = Array.isArray(p.caffeineExtras) ? deepClone(p.caffeineExtras.map(normCaffeineExtra).filter(Boolean)) : [];
+    state.lastBrew = p.lastBrew ? deepClone(normLastBrew(p.lastBrew)) : null;
+    state.settings = normSettingsObj(p.settings);
+    state.theme = THEME_MAP[p.theme] ? p.theme : 'espresso';
+    state.activeCoffeeId = state.coffees.some((c) => c.id === p.activeCoffeeId)
+      ? p.activeCoffeeId
+      : (state.coffees.find((c) => !c.isArchived)?.id || state.coffees[0]?.id || null);
+    state.recipeCoffeeId = state.coffees.some((c) => c.id === state.recipeCoffeeId) ? state.recipeCoffeeId : state.activeCoffeeId;
+    state.recipeShuffleReturnId = null;
+    state.updatedAt = Math.max(Number(p.updatedAt) || 0, ...state.profiles.map((x) => Number(x.updatedAt) || 0));
+    syncDraftFromCoffee(getActive(), state.capturedWater, state.capturedMilkMl);
+  }
+
+  function normalizeStorePayload(d) {
+    const now = Date.now();
+    if (d && Array.isArray(d.profiles) && d.profiles.length > 0) {
+      const profiles = d.profiles.map((p, i) => normProfileObj(p, i));
+      const sharedCoffees = Array.isArray(d.sharedCoffees) ? d.sharedCoffees.map(stripPersonalFromSharedCoffee) : [];
+      const deletedSharedCoffeeIds = normTombstoneMap(d.deletedSharedCoffeeIds);
+      const deletedProfileIds = normTombstoneMap(d.deletedProfileIds);
+      return {
+        schemaVersion: 2,
+        method: 'V60',
+        profiles,
+        sharedCoffees,
+        deletedSharedCoffeeIds,
+        deletedProfileIds,
+        updatedAt: Number(d.updatedAt) || Math.max(...profiles.map((p) => p.updatedAt || 0), now),
+      };
+    }
+
+    // Migracja ze starszego formatu v1 -> v2 (1 domyślny profil)
+    const rawCoffees = Array.isArray(d?.coffees) ? d.coffees : Array.isArray(d?.shelf) ? d.shelf : [];
+    const rawLogs = Array.isArray(d?.logs) ? d.logs : Array.isArray(d?.journal) ? d.journal : [];
+    const ts = Number(d?.updatedAt) || 0;
+    const sharedCoffees = [];
+    const coffeePrefs = {};
+    rawCoffees.forEach((rawC) => {
+      const nc = normCoffee(rawC);
+      sharedCoffees.push(stripPersonalFromSharedCoffee(nc));
+      const pref = extractCoffeePref(nc);
+      if (pref) coffeePrefs[nc.id] = { ...pref, updatedAt: nc.metaUpdatedAt || nc.createdAt || ts || now };
+    });
+    const prof = createDefaultProfile({
+      id: 'p-default',
+      name: 'Mój profil',
+      color: PROFILE_COLORS[0],
+      useSharedShelf: true,
+      theme: THEME_MAP[d?.theme] ? d.theme : 'espresso',
+      settings: normSettingsObj(d?.settings),
+      activeCoffeeId: d?.activeCoffeeId || (sharedCoffees[0]?.id || null),
+      logs: rawLogs.map(normLog),
+      caffeineExtras: Array.isArray(d?.caffeineExtras) ? d.caffeineExtras.map(normCaffeineExtra).filter(Boolean) : [],
+      lastBrew: d?.lastBrew ? normLastBrew(d.lastBrew) : null,
+      ownCoffees: [],
+      coffeePrefs,
+      deletedLogIds: {},
+      createdAt: ts || now,
+      updatedAt: ts || 0,
+    });
     return {
-      method: 'V60', theme: state.theme, activeCoffeeId: state.activeCoffeeId,
-      settings: { ...state.settings }, coffees: state.coffees,
-      logs: Array.isArray(state.logs) ? state.logs.slice(0, 200) : [],
-      caffeineExtras: Array.isArray(state.caffeineExtras) ? state.caffeineExtras.filter((x) => (x.createdAt || 0) >= cutoff30d).slice(0, 100) : [],
-      lastBrew: state.lastBrew || null,
+      schemaVersion: 2,
+      method: 'V60',
+      profiles: [prof],
+      sharedCoffees,
+      deletedSharedCoffeeIds: {},
+      deletedProfileIds: {},
+      updatedAt: ts,
+    };
+  }
+
+  function pruneTombstones(map, maxAgeDays = 90) {
+    const cutoff = Date.now() - maxAgeDays * 86400000;
+    const out = {};
+    Object.entries(map || {}).forEach(([k, ts]) => {
+      const n = Number(ts) || 0;
+      if (n >= cutoff) out[k] = n;
+    });
+    return out;
+  }
+
+  function mergeCoffeeListsById(localList, remoteList, tombstones = {}, stripShared = false) {
+    const map = new Map();
+    const put = (item, fromRemote) => {
+      const nc = stripShared ? stripPersonalFromSharedCoffee(item) : normCoffee(item);
+      const delTs = Number(tombstones[nc.id]) || 0;
+      const itemTs = Math.max(nc.metaUpdatedAt || 0, nc.bagUpdatedAt || 0, nc.createdAt || 0);
+      if (delTs > itemTs) return;
+      const prev = map.get(nc.id);
+      if (!prev) { map.set(nc.id, nc); return; }
+      const takeMetaRemote = (nc.metaUpdatedAt || 0) > (prev.metaUpdatedAt || 0);
+      const takeBagRemote = (nc.bagUpdatedAt || 0) > (prev.bagUpdatedAt || 0);
+      const metaSrc = (fromRemote ? takeMetaRemote : !takeMetaRemote) ? nc : prev;
+      const bagSrc = (fromRemote ? takeBagRemote : !takeBagRemote) ? nc : prev;
+      const merged = stripShared ? stripPersonalFromSharedCoffee(metaSrc) : normCoffee(metaSrc);
+      if ((nc.bagUpdatedAt || 0) === (prev.bagUpdatedAt || 0)) {
+        if (prev.bagGrams != null && nc.bagGrams != null && prev.bagGrams === nc.bagGrams) {
+          merged.bagGrams = nc.bagGrams;
+          merged.remainingGrams = Math.min(prev.remainingGrams ?? prev.bagGrams, nc.remainingGrams ?? nc.bagGrams);
+        } else {
+          merged.bagGrams = bagSrc.bagGrams;
+          merged.remainingGrams = bagSrc.remainingGrams;
+        }
+        merged.isArchived = Boolean(prev.isArchived || nc.isArchived);
+      } else {
+        merged.bagGrams = bagSrc.bagGrams;
+        merged.remainingGrams = bagSrc.remainingGrams;
+        merged.isArchived = bagSrc.isArchived;
+      }
+      merged.metaUpdatedAt = Math.max(prev.metaUpdatedAt || 0, nc.metaUpdatedAt || 0);
+      merged.bagUpdatedAt = Math.max(prev.bagUpdatedAt || 0, nc.bagUpdatedAt || 0);
+      map.set(nc.id, merged);
+    };
+    (localList || []).forEach((x) => put(x, false));
+    (remoteList || []).forEach((x) => put(x, true));
+    return Array.from(map.values());
+  }
+
+  function mergeStoreWithRemote(localRaw, remoteRaw) {
+    const loc = normalizeStorePayload(localRaw);
+    const rem = normalizeStorePayload(remoteRaw);
+    const delShared = { ...loc.deletedSharedCoffeeIds };
+    Object.entries(rem.deletedSharedCoffeeIds || {}).forEach(([k, v]) => {
+      delShared[k] = Math.max(Number(delShared[k]) || 0, Number(v) || 0);
+    });
+    const delProfs = { ...loc.deletedProfileIds };
+    Object.entries(rem.deletedProfileIds || {}).forEach(([k, v]) => {
+      delProfs[k] = Math.max(Number(delProfs[k]) || 0, Number(v) || 0);
+    });
+
+    const sharedCoffees = mergeCoffeeListsById(loc.sharedCoffees, rem.sharedCoffees, delShared, true);
+    const locMap = new Map(loc.profiles.map((p) => [p.id, p]));
+    const remMap = new Map(rem.profiles.map((p) => [p.id, p]));
+    const allProfIds = new Set([...locMap.keys(), ...remMap.keys()]);
+    const mergedProfiles = [];
+    const cutoff30d = Date.now() - 30 * 86400000;
+
+    allProfIds.forEach((pid) => {
+      const lp = locMap.get(pid);
+      const rp = remMap.get(pid);
+      const maxTs = Math.max(lp?.updatedAt || 0, rp?.updatedAt || 0, lp?.createdAt || 0, rp?.createdAt || 0);
+      if ((delProfs[pid] || 0) > maxTs) return;
+      if (!lp) { mergedProfiles.push(deepClone(rp)); return; }
+      if (!rp) { mergedProfiles.push(deepClone(lp)); return; }
+
+      const isActive = pid === state.activeProfileId;
+      const locTs = Number(lp.updatedAt) || 0;
+      const remTs = Number(rp.updatedAt) || 0;
+      const useRemoteScalar = isActive ? remTs > locTs : remTs >= locTs;
+      const scalarSrc = useRemoteScalar ? rp : lp;
+
+      const delLogs = { ...(lp.deletedLogIds || {}) };
+      Object.entries(rp.deletedLogIds || {}).forEach(([lid, dts]) => {
+        delLogs[lid] = Math.max(Number(delLogs[lid]) || 0, Number(dts) || 0);
+      });
+
+      const logMap = new Map();
+      const pushLogs = (arr, fromRemote) => (arr || []).forEach((l) => {
+        const lid = String(l.id);
+        const delTs = Number(delLogs[lid]) || 0;
+        if (delTs > (Number(l.createdAt) || 0)) return;
+        if (!logMap.has(lid) || (fromRemote && useRemoteScalar)) logMap.set(lid, deepClone(l));
+      });
+      pushLogs(lp.logs, false);
+      pushLogs(rp.logs, true);
+      const logs = Array.from(logMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 200);
+
+      const exMap = new Map();
+      const pushExtras = (arr) => (arr || []).forEach((x) => {
+        if ((x.createdAt || 0) >= cutoff30d) exMap.set(String(x.id), deepClone(x));
+      });
+      if (!isActive && remTs > locTs) {
+        pushExtras(rp.caffeineExtras);
+      } else {
+        pushExtras(lp.caffeineExtras);
+        pushExtras(rp.caffeineExtras);
+      }
+      const caffeineExtras = Array.from(exMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 100);
+
+      const coffeePrefs = {};
+      const prefKeys = new Set([...Object.keys(lp.coffeePrefs || {}), ...Object.keys(rp.coffeePrefs || {})]);
+      prefKeys.forEach((cid) => {
+        const a = lp.coffeePrefs?.[cid], b = rp.coffeePrefs?.[cid];
+        if (!a) { coffeePrefs[cid] = deepClone(b); return; }
+        if (!b) { coffeePrefs[cid] = deepClone(a); return; }
+        const pickB = (b.updatedAt || 0) > (a.updatedAt || 0) || ((b.updatedAt || 0) === (a.updatedAt || 0) && !isActive && remTs >= locTs);
+        const mergedPref = deepClone(pickB ? b : a);
+        const otherPref = pickB ? a : b;
+        const winPrefTs = Number(mergedPref.updatedAt) || 0;
+        const winDlTs = Number(mergedPref.dialedIn?.updatedAt) || 0;
+        const otherDlTs = Number(otherPref.dialedIn?.updatedAt) || 0;
+        if (otherPref.dialedIn && otherDlTs > Math.max(winPrefTs, winDlTs)) {
+          mergedPref.dialedIn = deepClone(otherPref.dialedIn);
+        }
+        coffeePrefs[cid] = mergedPref;
+      });
+
+      const ownCoffees = (!isActive && remTs > locTs)
+        ? deepClone(rp.ownCoffees || [])
+        : mergeCoffeeListsById(lp.ownCoffees, rp.ownCoffees, {}, false).map((x) => ({ ...x, scope: 'private' }));
+
+      const lastBrew = ((rp.lastBrew?.finishedAt || 0) > (lp.lastBrew?.finishedAt || 0)) ? deepClone(rp.lastBrew) : deepClone(lp.lastBrew);
+
+      mergedProfiles.push(normProfileObj({
+        ...scalarSrc,
+        id: pid,
+        logs,
+        caffeineExtras,
+        lastBrew,
+        ownCoffees,
+        coffeePrefs,
+        deletedLogIds: pruneTombstones(delLogs, 90),
+        createdAt: Math.min(lp.createdAt || Date.now(), rp.createdAt || Date.now()),
+        updatedAt: Math.max(locTs, remTs),
+      }));
+    });
+
+    if (!mergedProfiles.length) mergedProfiles.push(createDefaultProfile());
+    return {
+      schemaVersion: 2,
+      method: 'V60',
+      profiles: mergedProfiles,
+      sharedCoffees,
+      deletedSharedCoffeeIds: pruneTombstones(delShared, 90),
+      deletedProfileIds: pruneTombstones(delProfs, 90),
+      updatedAt: Math.max(loc.updatedAt || 0, rem.updatedAt || 0, Date.now()),
+    };
+  }
+
+  const snapshotPayload = () => {
+    syncActiveProfileToStore({ clone: false });
+    return {
+      schemaVersion: 2,
+      method: 'V60',
+      profiles: state.profiles,
+      sharedCoffees: state.sharedCoffees,
+      deletedSharedCoffeeIds: pruneTombstones(state.deletedSharedCoffeeIds, 90),
+      deletedProfileIds: pruneTombstones(state.deletedProfileIds, 90),
       updatedAt: state.updatedAt,
     };
   };
 
-  const BOOL_SETTINGS = ['sound', 'toasts', 'brewAlwaysDark', 'slidersLocked', 'ratioLocked', 'kg79Enabled', 'swManualMode', 'caffeineEnabled'];
-  function hydrateFromObject(d) {
+  function hydrateFromObject(d, { preserveLocalActiveProfile = true } = {}) {
     if (!d || typeof d !== 'object') return;
-    const rawCoffees = Array.isArray(d.coffees) ? d.coffees : Array.isArray(d.shelf) ? d.shelf : null;
-    const rawLogs = Array.isArray(d.logs) ? d.logs : Array.isArray(d.journal) ? d.journal : null;
-    if (rawCoffees) state.coffees = rawCoffees.map(normCoffee);
-    if (rawLogs) state.logs = rawLogs.map(normLog);
-    if (Array.isArray(d.caffeineExtras)) state.caffeineExtras = d.caffeineExtras.map(normCaffeineExtra).filter(Boolean);
-    if ('lastBrew' in d) state.lastBrew = d.lastBrew ? normLastBrew(d.lastBrew) : null;
-    if (d.settings) {
-      BOOL_SETTINGS.forEach((k) => { if (typeof d.settings[k] === 'boolean') state.settings[k] = d.settings[k]; });
-      if (typeof d.settings.kg79Offset === 'number' && Number.isFinite(d.settings.kg79Offset)) {
-        state.settings.kg79Offset = clamp(Math.round(d.settings.kg79Offset), ...LIMITS.kg79Offset);
-      }
-      if (d.settings.caffeineDailyLimit != null) state.settings.caffeineDailyLimit = normCaffLimit(d.settings.caffeineDailyLimit);
-      if (d.settings.bedtime) state.settings.bedtime = normBedtime(d.settings.bedtime);
+    const store = normalizeStorePayload(d);
+    state.profiles = store.profiles;
+    state.sharedCoffees = store.sharedCoffees;
+    state.deletedSharedCoffeeIds = store.deletedSharedCoffeeIds;
+    state.deletedProfileIds = store.deletedProfileIds;
+
+    let preferredId = state.activeProfileId;
+    if (preserveLocalActiveProfile) {
+      try {
+        const savedId = localStorage.getItem(LS_ACTIVE_PROFILE);
+        if (savedId) preferredId = savedId;
+      } catch (e) {}
+    } else if (d.activeProfileId) {
+      preferredId = String(d.activeProfileId);
     }
-    if (THEME_MAP[d.theme]) state.theme = d.theme;
-    state.activeCoffeeId = state.coffees.some((c) => c.id === d.activeCoffeeId) ? d.activeCoffeeId : (state.coffees[0]?.id || null);
-    state.recipeCoffeeId = state.coffees.some((c) => c.id === state.recipeCoffeeId) ? state.recipeCoffeeId : state.activeCoffeeId;
-    state.updatedAt = Number(d.updatedAt) || Date.now();
-    syncDraftFromCoffee(getActive(), state.capturedWater, state.capturedMilkMl);
+    const targetId = state.profiles.some((p) => p.id === preferredId) ? preferredId : state.profiles[0].id;
+    loadProfileIntoState(targetId);
   }
 
   function loadLocal() {
-    try { const raw = localStorage.getItem(LS_STATE); if (raw) hydrateFromObject(JSON.parse(raw)); } catch (e) {}
+    try { const raw = localStorage.getItem(LS_STATE); if (raw) hydrateFromObject(JSON.parse(raw), { preserveLocalActiveProfile: true }); } catch (e) {}
+    ensureDefaultProfile();
+    if (!state.coffees.length && state.sharedCoffees.length) loadProfileIntoState(state.activeProfileId);
   }
 
   let localSaveTimer = null;
@@ -4652,65 +5298,24 @@ input[type="range"].rng::-moz-range-thumb {
     try {
       localStorage.setItem(LS_STATE, JSON.stringify(snapshotPayload()));
       localStorage.setItem(LS_THEME, state.theme);
+      if (state.activeProfileId) localStorage.setItem(LS_ACTIVE_PROFILE, state.activeProfileId);
     } catch (e) {}
   }
 
-  function persistState(immediateCloud = false) {
+  function persistState(immediateCloud = false, localDebounceMs = 180) {
     state.updatedAt = Date.now();
     if (immediateCloud) flushLocalState();
-    else { clearTimeout(localSaveTimer); localSaveTimer = setTimeout(flushLocalState, 180); }
+    else { clearTimeout(localSaveTimer); localSaveTimer = setTimeout(flushLocalState, localDebounceMs); }
 
-    if (isGhConfigured()) {
-      clearTimeout(syncTimer); clearTimeout(ghSyncTimer);
-      if (immediateCloud) ghPushFile(false);
-      else ghSyncTimer = setTimeout(() => ghPushFile(false), 1200);
-      return;
-    }
-    if (!cloudReady || !userUid || !fb) return;
-    clearTimeout(syncTimer);
-    const push = async () => {
-      if (!userUid || isGhConfigured()) return;
-      setCloudBadge('busy');
-      try {
-        await fb.setDoc(fb.doc(db, 'artifacts', appId, 'users', userUid, 'driplab', 'state'), snapshotPayload());
-        setCloudBadge('ok');
-      } catch (e) { setCloudBadge('local'); }
-    };
-    if (immediateCloud) push();
-    else syncTimer = setTimeout(push, 550);
+    if (!isGhConfigured()) return;
+    clearTimeout(ghSyncTimer);
+    if (immediateCloud) ghPushFile(false);
+    else ghSyncTimer = setTimeout(() => ghPushFile(false), 1200);
   }
 
   async function initCloudLazy() {
-    if (isGhConfigured()) { clearTimeout(syncTimer); cloudReady = false; await ghPullNow(false); return; }
-    try {
-      const rawCfg = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
-      if (!rawCfg) { setCloudBadge('local'); return; }
-      setCloudBadge('conn');
-      const [aMod, auMod, fsMod] = await Promise.all([
-        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
-        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
-        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js'),
-      ]);
-      if (isGhConfigured()) return;
-      fb = { ...aMod, ...auMod, ...fsMod };
-      const app = fb.initializeApp(typeof rawCfg === 'string' ? JSON.parse(rawCfg) : rawCfg);
-      const auth = fb.getAuth(app);
-      db = fb.getFirestore(app);
-      const tok = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-      const cred = tok ? await fb.signInWithCustomToken(auth, tok) : await fb.signInAnonymously(auth);
-      if (!cred?.user || isGhConfigured()) { if (!isGhConfigured()) setCloudBadge('local'); return; }
-      userUid = cred.user.uid; cloudReady = true;
-      fb.onSnapshot(fb.doc(db, 'artifacts', appId, 'users', userUid, 'driplab', 'state'), (snap) => {
-        if (isGhConfigured()) return;
-        if (!snap.exists()) { if (state.coffees.length || state.logs.length) persistState(true); else setCloudBadge('ok'); return; }
-        const cd = snap.data();
-        const cloudHasData = cd.coffees?.length || cd.shelf?.length || cd.logs?.length || cd.journal?.length;
-        if ((Number(cd.updatedAt) || 0) > state.updatedAt || (!state.coffees.length && !state.logs.length && cloudHasData)) {
-          applyRemoteData(cd);
-        }
-        setCloudBadge('ok');
-      }, () => { cloudReady = false; setCloudBadge('local'); });
-    } catch (e) { cloudReady = false; setCloudBadge('local'); }
+    if (isGhConfigured()) { await ghPullNow(false); return; }
+    setCloudBadge('local');
   }
 
   /* 5. SMART PASTE PARSER I WALIDATOR PROFILU JSON */
@@ -4806,6 +5411,7 @@ input[type="range"].rng::-moz-range-thumb {
   }
 
   /* 6. BUDOWA STATYCZNYCH KONTROLEK */
+  let profileGridItems = [];
   function buildStaticControls() {
     document.querySelectorAll('i[data-ico]').forEach((el) => {
       el.outerHTML = svgIco(el.dataset.ico, Number(el.dataset.s) || 14, el.dataset.c || '');
@@ -4826,6 +5432,13 @@ input[type="range"].rng::-moz-range-thumb {
         </div>
         <span class="sub-xs">${pr.sub}</span>
       </button>`).join('');
+    profileGridItems = Array.from($('profileGrid').children).map((el) => ({
+      el,
+      id: el.dataset.profile,
+      ai: el.querySelector('.rec-ai'),
+      dl: el.querySelector('.rec-dialed'),
+      fx: el.querySelector('.rec-fix'),
+    }));
 
     const renderBrewGrid = (p, o = {}) => `
       <div class="g3">
@@ -4884,7 +5497,7 @@ input[type="range"].rng::-moz-range-thumb {
       ${i > 0 ? '<div class="hr"></div>' : ''}
       <div class="grind-dial-card">
         <div class="grind-dial-info">
-          <div class="wrap gap6 ai-c min0"><span class="fs13 fw8">${w.label}</span><span id="st-${w.key}" class="param-hint hidden"></span></div>
+          <div class="wrap gap6 ai-c min0"><span class="lbl">${w.label}</span><span id="st-${w.key}" class="param-hint hidden"></span></div>
           <div class="seg grind-mode-seg" role="group" aria-label="Wybór młynka">
             <button id="btnModeKg79" type="button" class="seg-btn active fs10">${ICONS.gear}<span>KG79</span></button>
             <button id="btnModeUm" type="button" class="seg-btn fs10">${ICONS.ruler}<span>µm</span></button>
@@ -4913,7 +5526,7 @@ input[type="range"].rng::-moz-range-thumb {
       ${i > 0 ? '<div class="hr"></div>' : ''}
       <div class="col-xs">
         <div class="row">
-          <div class="wrap gap6 ai-c"><label for="rng-${w.key}" class="fs13 fw8">${w.label}</label><span id="st-${w.key}" class="param-hint hidden"></span></div>
+          <div class="wrap gap6 ai-c"><label for="rng-${w.key}" class="lbl">${w.label}</label><span id="st-${w.key}" class="param-hint hidden"></span></div>
           <strong id="val-${w.key}" class="mono fs14 param-val"></strong>
         </div>
         <div id="rngWrap-${w.key}" class="rng-wrap">
@@ -5162,18 +5775,18 @@ input[type="range"].rng::-moz-range-thumb {
         swPrev.fin = isFinished;
       }
       if (isFinished) {
-        $('doneGreeting').textContent = state.swFinishGreeting || 'Smacznej kawy! ☕';
+        $('doneGreeting').textContent = state.swFinishGreeting || 'Smacznej kawy!';
         const finWater = state.capturedWater ?? getWater(c), finMilk = state.capturedMilkMl ?? p.milkMl;
         const dispSec = state.swExtractionSec !== null ? state.swExtractionSec : sec;
         const finRatio = clamp(+(finWater / Math.max(1, p.dose)).toFixed(1), ...LIMITS.ratio);
-        const caffSuffix = state.settings.caffeineEnabled ? ` · ${ICONS.bolt} ~${estimateBrewCaffeine(c, p.dose, 100).mg} mg` : '';
+        const caffSuffix = state.settings.caffeineEnabled ? ` · ~${estimateBrewCaffeine(c, p.dose, 100).mg} mg` : '';
         const sumEl = $('doneSummary');
         if (sumEl) sumEl.innerHTML = `${fmtMMSS(dispSec)} · ${finWater} ml · 1:${finRatio.toFixed(1)}${milkOn && finMilk > 0 ? ` · +${finMilk} ml ${ICONS.milk}` : ''}${caffSuffix}`;
         if (document.activeElement !== $('swActualWater')) $('swActualWater').value = String(finWater);
         show('swActualMilkWrap', milkOn);
         if (milkOn && document.activeElement !== $('swActualMilk')) $('swActualMilk').value = String(finMilk);
       } else {
-        $('stTitle').innerHTML = `${activeIdx + 1}. ${cur.isMilk ? `${ICONS.milk} ` : ''}${esc(cur.name)}`;
+        $('stTitle').textContent = `${activeIdx + 1}. ${cur.name}`;
         $('stRange').textContent = cur.isMilk ? 'Po spływie' : `${fmtMin(cur.start)}–${fmtMin(cur.end)}`;
         $('stTip').textContent = cur.tip;
       }
@@ -5378,6 +5991,7 @@ input[type="range"].rng::-moz-range-thumb {
   }
 
   function renderHeader() {
+    renderProfileTopbar();
     syncPendingBrewBadges();
     const c = getActive();
     if (!c) {
@@ -5489,6 +6103,7 @@ input[type="range"].rng::-moz-range-thumb {
               ${c.tastingNotes?.length ? `<p class="sub-xs ellip mt2 c-acc2 fw6">✦ ${c.tastingNotes.map(esc).join(' · ')}</p>` : ''}
               <div class="wrap gap4 mt4">
                 <span class="badge ${rm.badge}">${esc(rm.short)}</span>
+                ${state.profiles.length >= 2 && getActiveProfile()?.useSharedShelf && c.scope === 'private' ? '<span class="badge badge-muted">Tylko moja</span>' : ''}
                 ${fresh ? `<span class="badge ${fresh.cls} mono">${fresh.html}</span>` : ''}
                 ${c.scaScore !== null ? `<span class="badge badge-acc mono">SCA ${esc(c.scaScore)}</span>` : ''}
                 ${st ? `<button type="button" data-act="logs" class="badge badge-muted badge-link mono" title="Pokaż parzenia tej kawy w Dzienniku">${ICONS.cup} ${st.count}${avg ? ` · ★ ${avg}` : ''}</button>` : ''}
@@ -5630,6 +6245,32 @@ input[type="range"].rng::-moz-range-thumb {
     if ($('stratChev')) $('stratChev').textContent = state.stratOpen ? 'Zwiń ▴' : 'Rozwiń ▾';
   }
 
+  function renderPeerDialedBanner(c) {
+    const host = $('recPeerDialedBox');
+    if (!host) return;
+    const peers = (!c || c.dialedIn || c.scope === 'private') ? [] : getOtherProfilesDialedIn(c);
+    if (!peers.length) {
+      setFoldOpen('recPeerDialedBox', false);
+      return;
+    }
+    host.innerHTML = peers.map((peer) => `
+      <div class="col-xs gap5">
+        <div class="row gap6">
+          <div class="wrap gap6 ai-c min0 f1">
+            <span class="peer-av-xs" style="background:${esc(peer.profileColor)}">${esc(getProfileInitials(peer.profileName))}</span>
+            <span class="lbl c-dl">Wzorzec: ${esc(peer.profileName)}</span>
+            ${peer.dialedIn.rating > 0 ? `<span class="sub-xs mono c-dl fw7">★ ${peer.dialedIn.rating}/5</span>` : ''}
+          </div>
+        </div>
+        <span class="sub-xs mono c-txt fw7 lh14">${formatDialedSummaryLine(peer.dialedIn)}</span>
+        <div class="wrap gap6">
+          <button type="button" data-rec-peer-act="load" data-peer-pid="${esc(peer.profileId)}" class="btn btn-sec btn-sm f1">Wczytaj</button>
+          <button type="button" data-rec-peer-act="adopt" data-peer-pid="${esc(peer.profileId)}" class="btn btn-primary btn-sm f1">${ICONS.target} Zapisz jako mój</button>
+        </div>
+      </div>`).join('<div class="hr"></div>');
+    setFoldOpen('recPeerDialedBox', true);
+  }
+
   // Rozdzielony renderer Receptury: meta karty kawy (rzadko) vs suwaki/filiżanka/pokrętło (często)
   let lastRecMetaSig = '';
   function renderRecipeMeta(c, force = false) {
@@ -5638,9 +6279,13 @@ input[type="range"].rng::-moz-range-thumb {
     const cLogs = state.logs.filter((l) => l.coffeeId === c.id);
     const rated = cLogs.filter((l) => l.rating > 0);
     const avgRating = rated.length ? (rated.reduce((a, b) => a + b.rating, 0) / rated.length).toFixed(1) : '';
-    const metaSig = `${c.id}|${c.name}|${c.roaster}|${c.origin}|${c.process}|${c.variety}|${c.altitude}|${c.scaScore}|${c.roastDate}|${c.roastLevel}|${c.roastLabel}|${c.isFavorite}|${c.isArchived}|${c.bagGrams}|${c.remainingGrams}|${cLogs.length}|${avgRating}|${isDiff}|${state.recipeShuffleReturnId}|${Boolean(c.dialedIn)}|${Boolean(c.suggestedFix)}|${state.stratOpen}|${c.verificationStatus}|${c.tastingNotes.join(',')}|${c.sources.length}`;
+    const peerDialedList = (!c.dialedIn && c.scope !== 'private') ? getOtherProfilesDialedIn(c) : [];
+    const peerSig = peerDialedList.map((p) => `${p.profileId}:${p.dialedIn.updatedAt || 0}`).join(',');
+    const metaSig = `${c.id}|${c.name}|${c.roaster}|${c.origin}|${c.process}|${c.variety}|${c.altitude}|${c.scaScore}|${c.roastDate}|${c.roastLevel}|${c.roastLabel}|${c.isFavorite}|${c.isArchived}|${c.bagGrams}|${c.remainingGrams}|${cLogs.length}|${avgRating}|${isDiff}|${state.recipeShuffleReturnId}|${Boolean(c.dialedIn)}|${Boolean(c.suggestedFix)}|${state.stratOpen}|${c.verificationStatus}|${c.tastingNotes.join(',')}|${c.sources.length}|${state.settings.kg79Enabled}|${kgOff()}|${peerSig}`;
     if (!force && lastRecMetaSig === metaSig) return;
     lastRecMetaSig = metaSig;
+
+    renderPeerDialedBanner(c);
 
     $('recHeroCard')?.setAttribute('data-roast', c.roastLevel || 'medium');
     $('recName').textContent = c.name;
@@ -5676,7 +6321,7 @@ input[type="range"].rng::-moz-range-thumb {
     } else if (isDiff) {
       show(setActiveBtn, true);
       setActiveBtn.disabled = false; setActiveBtn.className = 'btn btn-primary btn-sm';
-      setActiveBtn.textContent = '☆ Aktywuj'; setActiveBtn.title = 'Ustaw tę kawę jako aktywną do parzenia';
+      setActiveBtn.innerHTML = `${svgIco('icoCheck', 13)} Aktywuj`; setActiveBtn.title = 'Ustaw tę kawę jako aktywną do parzenia';
     } else {
       show(setActiveBtn, false);
     }
@@ -5714,8 +6359,11 @@ input[type="range"].rng::-moz-range-thumb {
     $('recVerBadge').innerHTML = vb.html;
   }
 
-  let prevCupSig = null, lastCupRippleAt = 0;
+  let prevCupSig = null, prevCupFullSig = '', lastCupRippleAt = 0;
   function updateCupVisual(curWater, ratio, activeMilkMl, tempC = 92) {
+    const fullSig = `${curWater}|${Number(ratio).toFixed(2)}|${activeMilkMl}|${tempC}|${state.theme}`;
+    if (fullSig === prevCupFullSig) return;
+    prevCupFullSig = fullSig;
     const totalLiquidMl = curWater + activeMilkMl;
     const liquidH = Math.round(clamp(totalLiquidMl / 500, 0.09, 1) * 104);
     const liquidY = 144 - liquidH;
@@ -5820,6 +6468,7 @@ input[type="range"].rng::-moz-range-thumb {
     }
   }
 
+  let lastRecCaffSig = '';
   function renderRecipeParams(c) {
     if (!c) return;
     const p = c.params, dl = c.dialedIn, fix = c.suggestedFix;
@@ -5881,29 +6530,34 @@ input[type="range"].rng::-moz-range-thumb {
       const caffOn = Boolean(state.settings.caffeineEnabled);
       show(caffEl, caffOn);
       if (caffOn) {
-        const brewCaff = estimateBrewCaffeine(c, p.dose, 100);
-        const cs = getTodayCaffeineStats(brewCaff.mg);
-        const overLimit = cs.limit > 0 && cs.withExtraTotalMg > cs.limit;
-        const nearLimit = !overLimit && cs.limit > 0 && cs.withExtraTotalMg >= cs.limit * 0.85;
-        const bedWarn = brewCaff.mg >= 20 && cs.withExtraBedtimeMg > 50;
-        caffEl.className = `caff-live mono${overLimit ? ' is-over' : (nearLimit || bedWarn) ? ' is-warn' : ''}`;
-        caffEl.innerHTML = `${ICONS.bolt} ${brewCaff.estimated ? '≈' : '~'}${brewCaff.mg} mg`;
-        caffEl.title = brewCaff.estimated
-          ? `Szacowana kofeina z ${fmtDose(p.dose)} g kawy (~${brewCaff.mgPerG.toFixed(1)} mg/g, brak danych w profilu JSON)`
-          : `Kofeina z ${fmtDose(p.dose)} g kawy (${brewCaff.mgPerG.toFixed(1)} mg/g wg profilu JSON)`;
-        const alertInner = $('recCaffAlertInner');
-        if (alertInner) {
-          const showAlert = overLimit || bedWarn;
-          setFoldOpen('recCaffAlert', showAlert);
-          if (showAlert) {
-            alertInner.classList.toggle('is-over', overLimit);
-            const parts = [];
-            if (overLimit) parts.push(`Z tą kawą przekroczysz dzienny limit (<strong class="mono">${cs.withExtraTotalMg} / ${cs.limit} mg</strong>)`);
-            if (bedWarn) parts.push(overLimit ? `o ${cs.bedtimeStr} zostanie ~${cs.withExtraBedtimeMg} mg` : `O ${cs.bedtimeStr} w organizmie zostanie ok. <strong class="mono">~${cs.withExtraBedtimeMg} mg</strong> aktywnej kofeiny`);
-            alertInner.innerHTML = `<span class="${overLimit ? 'c-bad' : 'c-warn'} f0" style="margin-top:1px">${ICONS.bolt}</span><span>${parts.join(' · ')}.</span>`;
+        const caffSig = `${c.id}|${p.dose}|${c.caffeineMgPerGram ?? ''}|${c.roastLevel}|${state.logs.length}|${state.caffeineExtras.length}|${state.settings.caffeineDailyLimit}|${state.settings.bedtime}|${Math.floor(Date.now() / 60000)}`;
+        if (lastRecCaffSig !== caffSig) {
+          lastRecCaffSig = caffSig;
+          const brewCaff = estimateBrewCaffeine(c, p.dose, 100);
+          const cs = getTodayCaffeineStats(brewCaff.mg);
+          const overLimit = cs.limit > 0 && cs.withExtraTotalMg > cs.limit;
+          const nearLimit = !overLimit && cs.limit > 0 && cs.withExtraTotalMg >= cs.limit * 0.85;
+          const bedWarn = brewCaff.mg >= 20 && cs.withExtraBedtimeMg > 50;
+          caffEl.className = `caff-live mono${overLimit ? ' is-over' : (nearLimit || bedWarn) ? ' is-warn' : ''}`;
+          caffEl.innerHTML = `${ICONS.bolt} ${brewCaff.estimated ? '≈' : '~'}${brewCaff.mg} mg`;
+          caffEl.title = brewCaff.estimated
+            ? `Szacowana kofeina z ${fmtDose(p.dose)} g kawy (~${brewCaff.mgPerG.toFixed(1)} mg/g, brak danych w profilu JSON)`
+            : `Kofeina z ${fmtDose(p.dose)} g kawy (${brewCaff.mgPerG.toFixed(1)} mg/g wg profilu JSON)`;
+          const alertInner = $('recCaffAlertInner');
+          if (alertInner) {
+            const showAlert = overLimit || bedWarn;
+            setFoldOpen('recCaffAlert', showAlert);
+            if (showAlert) {
+              alertInner.classList.toggle('is-over', overLimit);
+              const parts = [];
+              if (overLimit) parts.push(`Z tą kawą przekroczysz dzienny limit (<strong class="mono">${cs.withExtraTotalMg} / ${cs.limit} mg</strong>)`);
+              if (bedWarn) parts.push(overLimit ? `o ${cs.bedtimeStr} zostanie ~${cs.withExtraBedtimeMg} mg` : `O ${cs.bedtimeStr} w organizmie zostanie ok. <strong class="mono">~${cs.withExtraBedtimeMg} mg</strong> aktywnej kofeiny`);
+              alertInner.innerHTML = `<span class="${overLimit ? 'c-bad' : 'c-warn'} f0" style="margin-top:1px">${ICONS.bolt}</span><span>${parts.join(' · ')}.</span>`;
+            }
           }
         }
       } else {
+        lastRecCaffSig = '';
         setFoldOpen('recCaffAlert', false);
       }
     }
@@ -5920,7 +6574,7 @@ input[type="range"].rng::-moz-range-thumb {
     show('doseDialedIcon', isDoseDl);
     $('doseReadout').style.color = isDoseDl ? 'var(--dialed)' : '';
     show('waterDialedIcon', isWaterDl);
-    $('waterInput').style.color = isWaterDl ? 'var(--dialed)' : '';
+    if ($('waterReadout')) $('waterReadout').style.color = isWaterDl ? 'var(--dialed)' : '';
     $('rngWrapDose')?.setAttribute('data-tone', isDoseDl ? 'dialed' : '');
     $('rngWrapWater')?.setAttribute('data-tone', isWaterDl ? 'dialed' : '');
 
@@ -5928,13 +6582,13 @@ input[type="range"].rng::-moz-range-thumb {
     updateCupVisual(curWater, p.ratio, milkOn ? p.milkMl : 0, p.tempC);
     renderRecipeBagStock(c);
 
-    document.querySelectorAll('#profileGrid [data-profile]').forEach((el) => {
-      const pr = el.dataset.profile;
-      el.classList.toggle('active', pr === p.profile);
-      show(el.querySelector('.rec-ai'), pr === c.pourProfile);
-      show(el.querySelector('.rec-dialed'), Boolean(dl && dl.pourProfile === pr));
-      show(el.querySelector('.rec-fix'), Boolean(fix && fix.profile === pr));
-    });
+    for (const item of profileGridItems) {
+      const pr = item.id;
+      item.el.classList.toggle('active', pr === p.profile);
+      show(item.ai, pr === c.pourProfile);
+      show(item.dl, Boolean(dl && dl.pourProfile === pr));
+      show(item.fx, Boolean(fix && fix.profile === pr));
+    }
     setFoldOpen('kg79PourWarn', Boolean(kgOn && (p.profile === 'three_pours' || p.profile === 'method_46')));
 
     const curMilk = milkOn ? p.milkMl : 0;
@@ -5955,6 +6609,9 @@ input[type="range"].rng::-moz-range-thumb {
 
     const setParamVal = (el, tone, text) => {
       if (!el) return;
+      const pvSig = `${tone}|${text}`;
+      if (el.dataset.pvSig === pvSig) return;
+      el.dataset.pvSig = pvSig;
       el.setAttribute('data-tone', tone);
       const ico = tone === 'fix' ? ICONS.bulb : tone === 'dialed' ? ICONS.target : tone === 'ai' ? '<span aria-hidden="true">✦</span>' : '';
       el.innerHTML = ico ? `${ico}<span>${esc(text)}</span>` : esc(text);
@@ -6174,6 +6831,8 @@ input[type="range"].rng::-moz-range-thumb {
   }
 
   function renderSettings() {
+    renderProfileTopbar();
+    renderSettingsProfiles();
     const brewDark = state.settings.brewAlwaysDark !== false;
     $('tglSound').checked = state.settings.sound;
     $('tglToasts').checked = Boolean(state.settings.toasts);
@@ -7184,13 +7843,16 @@ input[type="range"].rng::-moz-range-thumb {
       : 'Czas na pierwszą filiżankę';
 
     const c = getActive();
+    const ap = getActiveProfile();
+    const multiProf = state.profiles.length >= 2 && ap;
+    const customGreet = multiProf && ap.name && ap.name !== 'Mój profil' ? `${greet}, ${esc(ap.name)}` : greet;
     const headEl = $('todayHead');
     if (headEl) {
       headEl.setAttribute('data-tod', tod);
       headEl.innerHTML = `
         <div class="col-xs gap3 min0 f1">
           <button type="button" data-today-act="calendar" class="today-cal-btn" title="Otwórz Kalendarz parzeń">${ICONS.calendarSm}<span>${esc(dateCap)}</span><span aria-hidden="true">›</span></button>
-          <h1 class="today-greet">${greet}</h1>
+          <h1 class="today-greet">${customGreet}</h1>
           <span class="sub-xs">${esc(subTxt)}</span>
         </div>
         <div class="today-art">${buildTodayRitualSvg(c)}</div>`;
@@ -7357,10 +8019,12 @@ input[type="range"].rng::-moz-range-thumb {
   }
 
   function refreshUI(withSettings = false) {
+    lastRecCaffSig = '';
     if (withSettings) renderSettings();
     renderActiveTab(true);
     if (state.coffeeCardId) renderCoffeeCard();
     if (state.calOpen) renderCalendarModal();
+    if (!$('modalProfiles')?.classList.contains('hidden')) renderProfilesModal();
   }
 
   /* 8B. WSKAŹNIKI PRZEWINIĘCIA (BEZ LAYOUT THRASHING) */
@@ -8049,6 +8713,7 @@ input[type="range"].rng::-moz-range-thumb {
   function toggleArchiveCoffee(coffee, { animateShelf = false } = {}) {
     if (!coffee) return;
     coffee.isArchived = !coffee.isArchived;
+    coffee.bagUpdatedAt = Date.now();
     if (coffee.isArchived && state.activeCoffeeId === coffee.id) {
       swReset(false);
       resetBrewCaptureState();
@@ -8070,6 +8735,14 @@ input[type="range"].rng::-moz-range-thumb {
     if (!coffee) return;
     const wasActive = state.activeCoffeeId === coffee.id;
     if (wasActive) { swReset(false); resetBrewCaptureState(); }
+    const ap = getActiveProfile();
+    if (ap?.useSharedShelf && coffee.scope !== 'private') {
+      state.deletedSharedCoffeeIds[coffee.id] = Date.now();
+      state.sharedCoffees = state.sharedCoffees.filter((x) => x.id !== coffee.id);
+      state.profiles.forEach((pr) => { if (pr.coffeePrefs) delete pr.coffeePrefs[coffee.id]; });
+    } else if (ap) {
+      ap.ownCoffees = ap.ownCoffees.filter((x) => x.id !== coffee.id);
+    }
     state.coffees = state.coffees.filter((x) => x.id !== coffee.id);
     if (wasActive) {
       const next = state.coffees.find((x) => !x.isArchived) || state.coffees[0] || null;
@@ -8105,6 +8778,7 @@ input[type="range"].rng::-moz-range-thumb {
     state.coffeeCardId = c.id;
     state.coffeeCardContext = context;
     state.coffeeCardDelAsk = false;
+    state.coffeeCardBagEdit = false;
     renderCoffeeCard();
     openModal('modalCoffeeCard');
     scheduleOverflowRefresh();
@@ -8133,6 +8807,7 @@ input[type="range"].rng::-moz-range-thumb {
       <span class="rec-roaster-lbl">${esc(c.roaster)}</span>
       <span class="rec-kicker-dot" aria-hidden="true">·</span>
       <span class="rec-roast-inline">${esc(c.roastLabel || rm.label)}</span>
+      ${state.profiles.length >= 2 && getActiveProfile()?.useSharedShelf && c.scope === 'private' ? '<span class="badge badge-muted rec-fresh-inline">Tylko moja</span>' : ''}
       ${fresh ? `<span class="badge ${fresh.cls} mono rec-fresh-inline" title="${esc(fresh.label)}">${fresh.shortHtml || fresh.html}</span>` : ''}
       ${c.isArchived ? `<span class="badge badge-muted rec-fresh-inline">${ICONS.archiveSm} Skończona</span>` : ''}`;
 
@@ -8182,15 +8857,58 @@ input[type="range"].rng::-moz-range-thumb {
       </div>` : '';
 
     let bagHtml = '';
-    if (bag) {
-      const notEnough = !bag.isEmpty && bag.dose > bag.rem;
-      const cupWord = plPlural(bag.cupsLeft, 'porcja', 'porcje', 'porcji');
-      bagHtml = `<div class="bag-stock-wrap ${bag.isLow ? 'is-low' : bag.isWarn ? 'is-warn' : ''}">
-        <div class="row fs11">
-          <span class="fw7 ${bag.isLow ? 'c-bad' : bag.isWarn ? 'c-warn' : 'c-txt'}">Zapas paczki: ${fmtDose(bag.rem)} g / ${bag.bagGrams} g</span>
-          <span class="mono sub-xs fw7">${bag.isEmpty ? 'Paczka pusta' : (notEnough ? `Za mało na ${fmtDose(bag.dose)} g!` : `~${bag.cupsLeft} ${cupWord}`)}</span>
+    if (!c.isArchived) {
+      const isBagEdit = Boolean(state.coffeeCardBagEdit);
+      const doseStep = Math.max(1, +(Number(c.params?.dose) || 18).toFixed(1));
+      const notEnough = Boolean(bag && !bag.isEmpty && bag.dose > bag.rem);
+      const cupWord = bag ? plPlural(bag.cupsLeft, 'porcja', 'porcje', 'porcji') : '';
+      const bagStateCls = bag ? (bag.isLow ? 'is-low' : bag.isWarn ? 'is-warn' : '') : '';
+      const bagHeaderHtml = bag
+        ? `<div class="row fs11 w100 gap6">
+            <span class="fw7 ${bag.isLow ? 'c-bad' : bag.isWarn ? 'c-warn' : 'c-txt'}">Zapas paczki: ${fmtDose(bag.rem)} g / ${bag.bagGrams} g</span>
+            <span class="wrap gap5 ai-c f0">
+              <span class="mono sub-xs fw7">${bag.isEmpty ? 'Paczka pusta' : (notEnough ? `Za mało na ${fmtDose(bag.dose)} g!` : `~${bag.cupsLeft} ${cupWord}`)}</span>
+              <span class="c-mut f0" aria-hidden="true">${svgIco('icoEdit', 11)}</span>
+            </span>
+          </div>
+          <div class="bag-bar-track"><div class="bag-bar-fill" style="width:${bag.pctLeft}%"></div></div>`
+        : `<div class="row fs11 w100 gap6">
+            <span class="sub-xs fw7">Zapas paczki: Nie ustawiono</span>
+            <span class="sub-xs fw7 c-acc f0">Ustaw ›</span>
+          </div>`;
+      bagHtml = `<div class="bag-stock-wrap cc-bag-card ${bagStateCls}">
+        <button type="button" data-cc-act="toggle-bag-edit" class="cc-bag-trigger" aria-expanded="${isBagEdit}" aria-controls="ccBagEditFold" title="Kliknij, aby zmienić zapas paczki">${bagHeaderHtml}</button>
+        <div id="ccBagEditFold" class="cc-bag-drawer col-xs fold-box ${isBagEdit ? '' : 'is-collapsed'}" aria-hidden="${!isBagEdit}">
+          <div class="row gap6">
+            <span class="sub-xs fw7">Rozmiar paczki</span>
+            <div class="wrap gap4" id="ccBagPresets">
+              <button type="button" data-cc-act="bag-preset" data-bag-val="250" class="bag-preset-btn mono${c.bagGrams === 250 ? ' active' : ''}">250g</button>
+              <button type="button" data-cc-act="bag-preset" data-bag-val="500" class="bag-preset-btn mono${c.bagGrams === 500 ? ' active' : ''}">500g</button>
+              <button type="button" data-cc-act="bag-preset" data-bag-val="1000" class="bag-preset-btn mono${c.bagGrams === 1000 ? ' active' : ''}">1kg</button>
+              <button type="button" data-cc-act="bag-preset" data-bag-val="0" class="bag-preset-btn${!c.bagGrams ? ' active' : ''}">Brak</button>
+            </div>
+          </div>
+          <div class="g2">
+            <label class="col-xs gap2">
+              <span class="sub-xs">Waga paczki (g)</span>
+              <input id="ccBagTotalInput" type="number" inputmode="numeric" min="0" max="5000" step="10" value="${c.bagGrams || ''}" placeholder="np. 250" class="input mono fs12" style="padding:6px 8px;min-height:34px" />
+            </label>
+            <label class="col-xs gap2">
+              <span class="sub-xs">Pozostało (g)</span>
+              <input id="ccBagRemInput" type="number" inputmode="decimal" min="0" max="5000" step="0.5" value="${bag ? bag.rem : ''}" placeholder="auto" class="input mono fs12" style="padding:6px 8px;min-height:34px" />
+            </label>
+          </div>
+          <div class="wrap gap4 ai-c">
+            <span class="sub-xs">Szybka korekta:</span>
+            <button type="button" data-cc-act="bag-delta" data-bag-delta="-${doseStep}" class="bag-preset-btn mono" title="Odejmij 1 porcję (${fmtDose(doseStep)} g)">−${fmtDose(doseStep)}g</button>
+            <button type="button" data-cc-act="bag-delta" data-bag-delta="${doseStep}" class="bag-preset-btn mono" title="Dodaj 1 porcję (${fmtDose(doseStep)} g)">+${fmtDose(doseStep)}g</button>
+            <button type="button" data-cc-act="bag-full" class="bag-preset-btn" title="Ustaw pełną wagę paczki">Pełna</button>
+          </div>
+          <div class="row gap6">
+            <button type="button" data-cc-act="bag-cancel" class="btn btn-sec btn-sm f0">Anuluj</button>
+            <button type="button" data-cc-act="bag-save" class="btn btn-primary btn-sm f1">Zapisz zapas</button>
+          </div>
         </div>
-        <div class="bag-bar-track"><div class="bag-bar-fill" style="width:${bag.pctLeft}%"></div></div>
       </div>`;
     }
 
@@ -8201,20 +8919,49 @@ input[type="range"].rng::-moz-range-thumb {
       </button>` : '';
 
     let dialedHtml = '';
+    const ap = getActiveProfile();
+    const canShareDialed = Boolean(dl && state.profiles.length >= 2 && ap?.useSharedShelf && c.scope !== 'private');
     if (dl) {
-      const dlGrind = state.settings.kg79Enabled
-        ? esc(compactClicksText(dl.grinderClicks || mapUmToKg79(dl.grindUm, kgOff()).shortLabel))
-        : `${dl.grindUm} µm`;
-      const dlTime = dl.brewTimeSec > 0 ? ` · ${fmtMMSS(dl.brewTimeSec)}` : '';
-      const dlRating = dl.rating > 0 ? ` · ★ ${dl.rating}` : '';
+      const sharePeers = canShareDialed ? state.profiles.filter((pr) => pr.id !== state.activeProfileId && pr.useSharedShelf) : [];
+      const samePeers = [], diffPeers = [];
+      sharePeers.forEach((pr) => {
+        const peerDl = pr.coffeePrefs?.[c.id]?.dialedIn;
+        if (peerDl && dialedEquals(peerDl, dl)) samePeers.push(pr);
+        else diffPeers.push(pr);
+      });
+      const sameBadgeHtml = samePeers.length
+        ? `<span class="badge badge-muted">${samePeers.map((pr) => `<span class="peer-av-xs" style="background:${esc(pr.color || PROFILE_COLORS[0])}">${esc(getProfileInitials(pr.name))}</span> ${esc(pr.name)}`).join(' · ')} · Wspólny</span>`
+        : '';
+      const diffBtnsHtml = diffPeers.map((pr) => `<button type="button" data-cc-act="share-dialed" data-peer-pid="${esc(pr.id)}" class="btn btn-sec btn-sm cc-peer-share-btn"><span class="peer-av-xs" style="background:${esc(pr.color || PROFILE_COLORS[0])}">${esc(getProfileInitials(pr.name))}</span> ${svgIco('icoShare', 11)} Udostępnij: ${esc(pr.name)}</button>`).join('');
+      const shareFooterHtml = (sameBadgeHtml || diffBtnsHtml) ? `<div class="wrap gap5 mt2">${sameBadgeHtml}${diffBtnsHtml}</div>` : '';
       dialedHtml = `<div class="cc-dialed-box">
         <div class="row gap6">
-          <span class="lbl c-dl">${ICONS.target} Twój wzorzec</span>
-          ${dlRating ? `<span class="sub-xs mono c-dl fw7">★ ${dl.rating}/5</span>` : ''}
+          <div class="wrap gap5 ai-c min0 f1">
+            <span class="lbl c-dl">${ICONS.target} Twój wzorzec</span>
+            ${dl.sharedFrom && !samePeers.length ? `<span class="badge badge-muted">od ${esc(dl.sharedFrom)}</span>` : ''}
+          </div>
+          ${dl.rating > 0 ? `<span class="sub-xs mono c-dl fw7 f0">★ ${dl.rating}/5</span>` : ''}
         </div>
-        <span class="sub-xs mono c-txt fw7 lh14">${fmtDose(dl.dose)}g/${dl.water}ml (1:${dl.ratio.toFixed(1)}) · ${dl.temp}°C · ${dlGrind} · ${esc(getProfileName(dl.pourProfile))}${hasMilk(dl) ? ` · +${dl.milkMl}ml ${ICONS.milk}` : ''}${dlTime}</span>
+        <span class="sub-xs mono c-txt fw7 lh14">${formatDialedSummaryLine(dl)}</span>
+        ${shareFooterHtml}
       </div>`;
     }
+
+    const peerDialedList = getOtherProfilesDialedIn(c).filter((peer) => !(dl && dialedEquals(dl, peer.dialedIn)));
+    const peerDialedHtml = peerDialedList.map((peer) => `<div class="cc-dialed-peer">
+        <div class="row gap6">
+          <div class="wrap gap6 ai-c min0 f1">
+            <span class="peer-av-xs" style="background:${esc(peer.profileColor)}">${esc(getProfileInitials(peer.profileName))}</span>
+            <span class="lbl c-dl">Wzorzec: ${esc(peer.profileName)}</span>
+          </div>
+          ${peer.dialedIn.rating > 0 ? `<span class="sub-xs mono c-dl fw7 f0">★ ${peer.dialedIn.rating}/5</span>` : ''}
+        </div>
+        <span class="sub-xs mono c-txt fw7 lh14">${formatDialedSummaryLine(peer.dialedIn)}</span>
+        <div class="wrap gap6">
+          <button type="button" data-cc-act="peer-load" data-peer-pid="${esc(peer.profileId)}" class="btn btn-sec btn-sm f1">Wczytaj do receptury</button>
+          <button type="button" data-cc-act="peer-adopt" data-peer-pid="${esc(peer.profileId)}" class="btn btn-primary btn-sm f1">${ICONS.target} Zapisz jako mój</button>
+        </div>
+      </div>`).join('');
 
     const curGrind = state.settings.kg79Enabled
       ? esc(compactClicksText(getEffectiveGrinderDisplay(c) || mapUmToKg79(p.grindUm, kgOff()).shortLabel))
@@ -8229,10 +8976,10 @@ input[type="range"].rng::-moz-range-thumb {
       <span class="sub-xs mono c-txt lh14">${esc(c.suggestedFix.summary)}</span>
     </div>` : '';
 
-    const statusBlock = (bagHtml || logsHtml || dialedHtml || curParamsHtml || fixHtml) ? `
+    const statusBlock = (bagHtml || logsHtml || dialedHtml || peerDialedHtml || curParamsHtml || fixHtml) ? `
       <div class="cc-section">
         <span class="lbl">Stan paczki i parzenia</span>
-        ${bagHtml}${logsHtml}${dialedHtml}${curParamsHtml}${fixHtml}
+        ${bagHtml}${logsHtml}${dialedHtml}${peerDialedHtml}${curParamsHtml}${fixHtml}
       </div>` : '';
 
     const recKg79 = state.settings.kg79Enabled ? compactClicksText(mapUmToKg79(c.grindRecommendedUm, kgOff()).shortLabel) : '';
@@ -8283,6 +9030,36 @@ input[type="range"].rng::-moz-range-thumb {
     renderCoffeeCardFooter(c);
   }
 
+  function saveCoffeeCardBagStock(c) {
+    if (!c) return;
+    const rawBag = Number($('ccBagTotalInput')?.value);
+    if (!Number.isFinite(rawBag) || rawBag < 50) {
+      c.bagGrams = null;
+      c.remainingGrams = null;
+    } else {
+      const nextBag = clamp(Math.round(rawBag), 50, 5000);
+      const rawRemStr = String($('ccBagRemInput')?.value || '').trim();
+      const nextRem = (rawRemStr !== '' && Number.isFinite(Number(rawRemStr)))
+        ? clamp(+(Number(rawRemStr)).toFixed(1), 0, nextBag)
+        : nextBag;
+      c.bagGrams = nextBag;
+      c.remainingGrams = nextRem;
+    }
+    c.bagUpdatedAt = Date.now();
+    state.coffeeCardBagEdit = false;
+    lastRecMetaSig = '';
+    persistState(true);
+    markDirtyExcept(null);
+    refreshUI();
+    toast(
+      c.bagGrams >= 50
+        ? `Zaktualizowano zapas: ${fmtDose(c.remainingGrams)} g / ${c.bagGrams} g`
+        : 'Usunięto śledzenie zapasu paczki.',
+      'ok',
+      2200
+    );
+  }
+
   function renderCoffeeCardFooter(c) {
     const foot = $('ccFoot');
     if (!foot || !c) return;
@@ -8292,7 +9069,7 @@ input[type="range"].rng::-moz-range-thumb {
     const mainBtns = [];
     if (!c.isArchived) {
       mainBtns.push(`<button type="button" data-cc-act="brew" class="btn btn-primary f1">${svgIco('icoPlay', 13)} Parz →</button>`);
-      if (!isActive) mainBtns.push(`<button type="button" data-cc-act="activate" class="btn btn-sec f0">☆ Aktywuj</button>`);
+      if (!isActive) mainBtns.push(`<button type="button" data-cc-act="activate" class="btn btn-sec f0">${svgIco('icoCheck', 13)} Aktywuj</button>`);
     } else {
       mainBtns.push(`<button type="button" data-cc-act="archive" class="btn btn-primary f1">${ICONS.resetSm} Przywróć na półkę</button>`);
     }
@@ -8330,9 +9107,8 @@ input[type="range"].rng::-moz-range-thumb {
   function jumpToExistingCoffee(coffeeId) {
     const target = state.coffees.find((x) => x.id === coffeeId);
     if (!target) return;
-    state.returnToCoffeeCardId = null;
-    state.returnToCoffeeCardContext = null;
-    closeModal('modalAdd');
+    closeModal('modalAdd', true);
+    closeModal('modalCoffeeCard', true);
     state.search = ''; state.roasterFilter = 'all'; state.filter = target.isArchived ? 'archived' : 'all';
     $('shelfSearch').value = '';
     if (!target.isArchived && target.id !== state.activeCoffeeId) selectCoffee(target.id, { resetBrew: true });
@@ -8401,14 +9177,41 @@ input[type="range"].rng::-moz-range-thumb {
     state.duplicateCoffeeId = null; setFoldOpen('jsonDupBox', false); $('btnSaveJsonCoffee').disabled = false;
   }
 
+  function syncCoffeeScopeSeg(scope = 'shared') {
+    state.addCoffeeScope = scope === 'private' ? 'private' : 'shared';
+    document.querySelectorAll('#coffeeScopeSeg [data-coffee-scope]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.coffeeScope === state.addCoffeeScope);
+    });
+  }
+
+  function resolveCoffeeSaveScope() {
+    const ap = getActiveProfile();
+    if (!ap || !ap.useSharedShelf) return 'private';
+    return state.profiles.length >= 2 ? (state.addCoffeeScope === 'private' ? 'private' : 'shared') : 'shared';
+  }
+
   function saveParsedJsonCoffee() {
     const parsed = state.parsedImportCoffee; if (!parsed) return;
     const dup = findDuplicateCoffee(parsed, state.editingCoffeeId);
     if (dup) { runLiveJsonValidation(); toast(formatDuplicateCoffeeMsg(dup), 'warn', 3600); return; }
-    const withBag = { ...parsed, ...readBagStockInputs() };
+    const targetScope = resolveCoffeeSaveScope();
+    const withBag = { ...parsed, ...readBagStockInputs(), scope: targetScope };
 
     if (state.editingCoffeeId) {
+      const prevCoffee = state.coffees.find((x) => x.id === state.editingCoffeeId);
+      const prevScope = prevCoffee?.scope || 'shared';
       const ok = upsertExistingCoffee(state.editingCoffeeId, withBag, $('tglUpdateApplySliders').checked);
+      if (ok && prevCoffee) {
+        const ap = getActiveProfile();
+        if (ap?.useSharedShelf && prevScope !== 'private' && targetScope === 'private') {
+          state.deletedSharedCoffeeIds[prevCoffee.id] = Date.now();
+          state.sharedCoffees = state.sharedCoffees.filter((x) => x.id !== prevCoffee.id);
+          state.profiles.forEach((pr) => { if (pr.coffeePrefs) delete pr.coffeePrefs[prevCoffee.id]; });
+        } else if (ap?.useSharedShelf && prevScope === 'private' && targetScope === 'shared') {
+          delete state.deletedSharedCoffeeIds[prevCoffee.id];
+          ap.ownCoffees = ap.ownCoffees.filter((x) => x.id !== prevCoffee.id);
+        }
+      }
       state.editingCoffeeId = null;
       closeModal('modalAdd');
       if (ok) {
@@ -8419,7 +9222,8 @@ input[type="range"].rng::-moz-range-thumb {
       }
       return;
     }
-    activateNewCoffee(normCoffee({ ...withBag, id: `c-${Date.now()}`, createdAt: Date.now() }));
+    const now = Date.now();
+    activateNewCoffee(normCoffee({ ...withBag, id: `c-${now}`, createdAt: now, metaUpdatedAt: now, bagUpdatedAt: now }));
   }
 
   function activateNewCoffee(c) {
@@ -8439,9 +9243,13 @@ input[type="range"].rng::-moz-range-thumb {
     state.editingCoffeeId = editCoffee ? editCoffee.id : null;
     clearJsonPanel(); clearManualForm();
     setAddTab('json');
+    const ap = getActiveProfile();
+    const canChooseScope = Boolean(state.profiles.length >= 2 && ap?.useSharedShelf);
+    show('coffeeScopeBox', canChooseScope);
+    syncCoffeeScopeSeg(editCoffee ? (editCoffee.scope === 'private' ? 'private' : 'shared') : 'shared');
     if (editCoffee) {
       $('mAddT').textContent = `Edytuj: ${editCoffee.name}`;
-      $('mAddSub').textContent = 'Zaktualizuj profil JSON lub dane kawy (wzorzec 🎯 zostanie zachowany)';
+      $('mAddSub').textContent = 'Zaktualizuj profil JSON lub dane kawy (Twój wzorzec zostanie zachowany)';
       show('addModeSeg', false); show('updateApplySlidersRow', true);
       $('tglUpdateApplySliders').checked = false;
       $('btnSaveJsonCoffee').textContent = '✓ Zapisz aktualizację';
@@ -8508,8 +9316,396 @@ input[type="range"].rng::-moz-range-thumb {
     if (copyTextFallback(txt)) toast('Skopiowano przepis V60 do schowka!', 'ok', 2400);
   }
 
+  function switchProfile(targetId) {
+    ensureDefaultProfile();
+    const target = state.profiles.find((p) => p.id === targetId);
+    if (!target || target.id === state.activeProfileId) return;
+    if (state.swRun) {
+      const ok = typeof window.confirm === 'function'
+        ? window.confirm('Stoper parzenia jest uruchomiony. Zatrzymać go i przełączyć profil?')
+        : true;
+      if (!ok) return;
+    }
+    syncActiveProfileToStore({ clone: true });
+    swReset(false);
+    resetBrewCaptureState();
+    Object.assign(state, {
+      search: '', filter: 'all', roasterFilter: 'all',
+      histSearch: '', histFilter: 'all', histRoasterFilter: 'all',
+      delLogId: null, histChartSelectedLogId: null, histChartSelectedDay: null,
+      coffeeCardId: null, coffeeCardContext: null, coffeeCardDelAsk: false, coffeeCardBagEdit: false,
+      recipeShuffleReturnId: null, editingProfileId: null, delProfileAskId: null,
+    });
+    lastRecMetaSig = '';
+    if ($('shelfSearch')) $('shelfSearch').value = '';
+    if ($('histSearch')) $('histSearch').value = '';
+    try { localStorage.setItem(LS_ACTIVE_PROFILE, target.id); } catch (e) {}
+    loadProfileIntoState(target.id);
+    applyTheme(state.theme, false);
+    flushLocalState();
+    refreshUI(true);
+    toast(`Profil: ${target.name}`, 'ok', 2000);
+  }
+
+  function createNewProfile(nameRaw, colorRaw, useSharedShelf = true) {
+    const cleanName = String(nameRaw || '').trim().slice(0, 24);
+    if (!cleanName) { toast('Podaj nazwę profilu.', 'warn'); return null; }
+    syncActiveProfileToStore({ clone: true });
+    const id = `p-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`;
+    const color = PROFILE_COLORS.includes(colorRaw) ? colorRaw : PROFILE_COLORS[state.profiles.length % PROFILE_COLORS.length];
+    const prof = createDefaultProfile({
+      id,
+      name: cleanName,
+      color,
+      useSharedShelf: Boolean(useSharedShelf),
+      theme: state.theme,
+      settings: normSettingsObj(state.settings),
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+    state.profiles.push(prof);
+    state.profileAddOpen = false;
+    persistState(true);
+    refreshUI(true);
+    toast(`Utworzono profil „${cleanName}”`, 'ok', 2200);
+    return prof;
+  }
+
+  function deleteProfileById(profileId) {
+    if (state.profiles.length <= 1) { toast('Musi pozostać co najmniej jeden profil.', 'warn'); return false; }
+    const target = state.profiles.find((p) => p.id === profileId);
+    if (!target) return false;
+    syncActiveProfileToStore({ clone: true });
+    const wasActive = target.id === state.activeProfileId;
+    state.deletedProfileIds[target.id] = Date.now();
+    state.profiles = state.profiles.filter((p) => p.id !== target.id);
+    state.editingProfileId = null;
+    state.delProfileAskId = null;
+    if (wasActive) {
+      swReset(false);
+      resetBrewCaptureState();
+      lastRecMetaSig = '';
+      const nextId = state.profiles[0].id;
+      try { localStorage.setItem(LS_ACTIVE_PROFILE, nextId); } catch (e) {}
+      loadProfileIntoState(nextId);
+      applyTheme(state.theme, false);
+    }
+    persistState(true);
+    refreshUI(true);
+    toast(`Usunięto profil „${target.name}”.`, 'info');
+    return true;
+  }
+
+  function setProfileUseSharedShelf(profileId, nextShared) {
+    const target = state.profiles.find((p) => p.id === profileId);
+    if (!target || Boolean(target.useSharedShelf) === Boolean(nextShared)) return;
+    syncActiveProfileToStore({ clone: true });
+    target.useSharedShelf = Boolean(nextShared);
+    target.updatedAt = Date.now();
+    if (target.id === state.activeProfileId) {
+      swReset(false);
+      resetBrewCaptureState();
+      lastRecMetaSig = '';
+      loadProfileIntoState(target.id);
+    }
+    persistState(true);
+    refreshUI(true);
+    toast(nextShared ? `Profil „${target.name}”: Wspólna półka włączona` : `Profil „${target.name}”: Osobna półka`, 'info', 2200);
+  }
+
+  function dialedEquals(a, b) {
+    if (!a || !b) return false;
+    return Math.abs((Number(a.dose) || 0) - (Number(b.dose) || 0)) < 0.05
+      && Math.round(Number(a.water) || 0) === Math.round(Number(b.water) || 0)
+      && Math.round(Number(a.temp) || 0) === Math.round(Number(b.temp) || 0)
+      && Math.round(Number(a.grindUm) || 0) === Math.round(Number(b.grindUm) || 0)
+      && normProfile(a.pourProfile) === normProfile(b.pourProfile)
+      && normMilkType(a.milkType) === normMilkType(b.milkType)
+      && Math.round(Number(a.milkMl) || 0) === Math.round(Number(b.milkMl) || 0);
+  }
+
+  function formatDialedSummaryLine(dl) {
+    if (!dl) return '';
+    const dlGrind = state.settings.kg79Enabled
+      ? esc(compactClicksText(dl.grinderClicks || mapUmToKg79(dl.grindUm, kgOff()).shortLabel))
+      : `${dl.grindUm} µm`;
+    const dlTime = dl.brewTimeSec > 0 ? ` · ${fmtMMSS(dl.brewTimeSec)}` : '';
+    return `${fmtDose(dl.dose)}g/${dl.water}ml (1:${dl.ratio.toFixed(1)}) · ${dl.temp}°C · ${dlGrind} · ${esc(getProfileName(dl.pourProfile))}${hasMilk(dl) ? ` · +${dl.milkMl}ml ${ICONS.milk}` : ''}${dlTime}`;
+  }
+
+  function getOtherProfilesDialedIn(coffee) {
+    if (!coffee || state.profiles.length < 2 || coffee.scope === 'private') return [];
+    const cKey = coffeeIdentityKey(coffee);
+    const out = [];
+    state.profiles.forEach((p) => {
+      if (p.id === state.activeProfileId) return;
+      let dl = p.useSharedShelf ? p.coffeePrefs?.[coffee.id]?.dialedIn : null;
+      if (!dl && Array.isArray(p.ownCoffees)) {
+        const matchOwn = p.ownCoffees.find((oc) => (oc.id === coffee.id || coffeeIdentityKey(oc) === cKey) && oc.dialedIn);
+        if (matchOwn) dl = matchOwn.dialedIn;
+      }
+      if (dl) {
+        out.push({
+          profileId: p.id,
+          profileName: p.name,
+          profileColor: p.color || PROFILE_COLORS[0],
+          dialedIn: dl,
+        });
+      }
+    });
+    return out;
+  }
+
+  function loadPeerDialedInToRecipe(coffee, peerProfileId, { navigateToRecipe = false } = {}) {
+    if (!coffee) return false;
+    const peer = getOtherProfilesDialedIn(coffee).find((x) => x.profileId === peerProfileId);
+    if (!peer) return false;
+    if (state.settings.slidersLocked && state.recipeCoffeeId === coffee.id) {
+      toast('Odblokuj suwaki w Recepturze, aby wczytać wzorzec.', 'warn');
+      return false;
+    }
+    applySavedParams(coffee, peer.dialedIn, false);
+    state.recipeCoffeeId = coffee.id;
+    state.recipeShuffleReturnId = null;
+    if (coffee.id === state.activeCoffeeId) syncDraftFromCoffee(coffee);
+    lastRecMetaSig = '';
+    persistState(true);
+    if (navigateToRecipe) {
+      closeModal('modalCoffeeCard', true);
+      markDirtyExcept(null);
+      setTab('recipe');
+    } else {
+      refreshUI();
+    }
+    toast(`Wczytano wzorzec (${peer.profileName})!`, 'dialed', 2200);
+    return true;
+  }
+
+  function adoptPeerDialedIn(coffee, peerProfileId, { applyToSliders = true } = {}) {
+    if (!coffee) return false;
+    const peer = getOtherProfilesDialedIn(coffee).find((x) => x.profileId === peerProfileId);
+    if (!peer) return false;
+    const nextDl = normDialedIn({
+      ...deepClone(peer.dialedIn),
+      logId: '',
+      sharedFrom: peer.profileName,
+      updatedAt: Date.now(),
+    });
+    coffee.dialedIn = nextDl;
+    if (applyToSliders && !state.settings.slidersLocked) applySavedParams(coffee, nextDl, false);
+    if (coffee.id === state.activeCoffeeId) syncDraftFromCoffee(coffee);
+    lastRecMetaSig = '';
+    persistState(true);
+    refreshUI();
+    toast(`Zapisano wzorzec od: ${peer.profileName}!`, 'dialed', 2400);
+    return true;
+  }
+
+  function shareDialedInToProfile(coffee, targetProfileId) {
+    if (!coffee?.dialedIn || coffee.scope === 'private') return false;
+    const ap = getActiveProfile();
+    const target = state.profiles.find((p) => p.id === targetProfileId);
+    if (!ap || !target || target.id === ap.id) return false;
+    if (!target.useSharedShelf) {
+      toast(`Profil „${target.name}” ma wyłączoną wspólną półkę.`, 'warn');
+      return false;
+    }
+    syncActiveProfileToStore({ clone: true });
+    target.coffeePrefs = target.coffeePrefs || {};
+    const existingPref = target.coffeePrefs[coffee.id];
+    const existingDl = existingPref?.dialedIn;
+    if (existingDl && !dialedEquals(existingDl, coffee.dialedIn)) {
+      const ok = typeof window.confirm === 'function'
+        ? window.confirm(`Profil „${target.name}” ma już zapisany inny wzorzec dla tej kawy. Czy chcesz go zastąpić Twoim wzorcem?`)
+        : true;
+      if (!ok) return false;
+    }
+    const now = Date.now();
+    const sharedDl = normDialedIn({
+      ...deepClone(coffee.dialedIn),
+      logId: '',
+      sharedFrom: ap.name,
+      updatedAt: now,
+    });
+    if (existingPref) {
+      existingPref.dialedIn = sharedDl;
+    } else {
+      target.coffeePrefs[coffee.id] = {
+        params: normCoffeeParams({
+          dose: coffee.dialedIn.dose,
+          ratio: coffee.dialedIn.ratio,
+          exactWater: coffee.dialedIn.water,
+          tempC: coffee.dialedIn.temp,
+          grindUm: coffee.dialedIn.grindUm,
+          profile: coffee.dialedIn.pourProfile,
+          grinder: coffee.dialedIn.grinderClicks || '',
+          milkType: coffee.dialedIn.milkType || 'none',
+          milkMl: coffee.dialedIn.milkMl || 0,
+        }, coffee),
+        dialedIn: sharedDl,
+        suggestedFix: null,
+        isFavorite: false,
+        updatedAt: now,
+      };
+    }
+    target.updatedAt = now;
+    persistState(true);
+    refreshUI();
+    toast(`Udostępniono wzorzec profilowi „${target.name}”!`, 'dialed', 2400);
+    return true;
+  }
+
+  let lastProfTopbarSig = '';
+  function renderProfileTopbar() {
+    ensureDefaultProfile();
+    const multi = state.profiles.length >= 2;
+    const ap = multi ? getActiveProfile() : null;
+    const sig = `${multi ? 1 : 0}|${ap?.id || ''}|${ap?.name || ''}|${ap?.color || ''}`;
+    if (sig === lastProfTopbarSig) return;
+    lastProfTopbarSig = sig;
+    show('btnCycleTheme', !multi);
+    show('btnProfileSwitch', multi);
+    if (multi && ap) {
+      const av = $('profileBtnAvatar'), btn = $('btnProfileSwitch');
+      if (av) {
+        av.textContent = getProfileInitials(ap.name);
+        av.style.background = ap.color || PROFILE_COLORS[0];
+      }
+      if (btn) {
+        const lbl = `Profil: ${ap.name} (kliknij, aby zmienić)`;
+        btn.title = lbl;
+        btn.setAttribute('aria-label', lbl);
+      }
+    }
+  }
+
+  function renderProfilesModal() {
+    ensureDefaultProfile();
+    const listEl = $('profilesSwitchList');
+    if (listEl) {
+      listEl.innerHTML = state.profiles.map((p) => {
+        const active = p.id === state.activeProfileId;
+        const logsCnt = active ? state.logs.length : (p.logs?.length || 0);
+        const shelfBadge = p.useSharedShelf ? 'Wspólna półka' : 'Osobna półka';
+        return `<button type="button" data-switch-profile="${esc(p.id)}" class="profile-card-row is-click ${active ? 'active' : ''}">
+          <div class="wrap gap10 ai-c min0 f1" style="flex-wrap:nowrap">
+            <span class="profile-avatar-lg" style="background:${esc(p.color || PROFILE_COLORS[0])}">${esc(getProfileInitials(p.name))}</span>
+            <div class="col-xs gap2 min0 f1">
+              <strong class="fs14 fw8 ellip">${esc(p.name)}</strong>
+              <span class="sub-xs trunc">${shelfBadge} · ${logsCnt} ${plPlural(logsCnt, 'parzenie', 'parzenia', 'parzeń')}</span>
+            </div>
+          </div>
+          ${active ? '<span class="badge badge-acc f0">Aktywny</span>' : '<span class="sub-xs fw7 c-acc f0">Przełącz →</span>'}
+        </button>`;
+      }).join('');
+    }
+    const themeRow = $('profModalThemeRow');
+    if (themeRow) {
+      themeRow.innerHTML = THEMES.map((t) => `
+        <button type="button" data-prof-theme="${t.id}" class="prof-theme-btn ${state.theme === t.id ? 'active' : ''}" role="radio" aria-checked="${state.theme === t.id}">
+          <svg class="icon-svg" width="13" height="13" aria-hidden="true"><use href="${t.icon}"/></svg>
+          <span>${t.name}</span>
+        </button>`).join('');
+    }
+  }
+
+  function renderProfileDelSlotHtml(canDelete, isDelAsk) {
+    if (!canDelete) return '<span class="sub-xs muted">Nie można usunąć jedynego profilu.</span>';
+    return isDelAsk
+      ? '<div class="row gap6"><button type="button" data-prof-act="del-yes" class="btn btn-del btn-sm f1">✓ Potwierdź usunięcie profilu</button><button type="button" data-prof-act="del-no" class="btn btn-sec btn-sm f0">Anuluj</button></div>'
+      : '<button type="button" data-prof-act="del-ask" class="btn btn-ghost btn-sm c-bad">Usuń ten profil</button>';
+  }
+
+  function syncProfileAddFormUI() {
+    setFoldOpen('profileAddForm', Boolean(state.profileAddOpen));
+    const addBtn = $('btnToggleAddProfile');
+    if (addBtn) addBtn.textContent = state.profileAddOpen ? 'Anuluj' : '+ Dodaj profil';
+    const colHost = $('newProfileColors');
+    if (colHost) {
+      const selCol = PROFILE_COLORS.includes(state.newProfileColor) ? state.newProfileColor : PROFILE_COLORS[0];
+      colHost.innerHTML = PROFILE_COLORS.map((col) =>
+        `<button type="button" data-new-prof-color="${col}" class="profile-swatch ${selCol === col ? 'active' : ''}" style="background:${col}" aria-label="Kolor ${col}" aria-pressed="${selCol === col}"></button>`
+      ).join('');
+    }
+  }
+
+  let lastSettingsProfSig = '';
+  function renderSettingsProfiles() {
+    ensureDefaultProfile();
+    const cntEl = $('settingsProfilesCount');
+    if (cntEl) cntEl.textContent = String(state.profiles.length);
+
+    syncProfileAddFormUI();
+
+    const host = $('settingsProfilesList');
+    if (!host) return;
+    const sig = `${state.activeProfileId}|${state.logs.length}|` +
+      state.profiles.map((p) => `${p.id}:${p.name}:${p.color}:${p.useSharedShelf ? 1 : 0}:${p.logs?.length || 0}`).join(';');
+    if (sig === lastSettingsProfSig && host.children.length > 0) return;
+    lastSettingsProfSig = sig;
+    host.innerHTML = state.profiles.map((p) => {
+      const isActive = p.id === state.activeProfileId;
+      const isEditing = state.editingProfileId === p.id;
+      const isDelAsk = state.delProfileAskId === p.id;
+      const canDelete = state.profiles.length > 1;
+      const logsCnt = isActive ? state.logs.length : (p.logs?.length || 0);
+      return `<div class="col-xs gap6" data-prof-item="${esc(p.id)}">
+        <div class="profile-card-row ${isActive ? 'active' : ''}">
+          <div class="wrap gap8 ai-c min0 f1" style="flex-wrap:nowrap">
+            <span class="profile-avatar-lg" style="background:${esc(p.color || PROFILE_COLORS[0])}">${esc(getProfileInitials(p.name))}</span>
+            <div class="col-xs gap2 min0 f1">
+              <div class="wrap gap6 ai-c">
+                <strong class="fs13 fw8 ellip">${esc(p.name)}</strong>
+                ${isActive ? '<span class="badge badge-acc">Aktywny</span>' : ''}
+              </div>
+              <span class="sub-xs trunc">${p.useSharedShelf ? 'Wspólna półka' : 'Osobna półka'} · ${logsCnt} ${plPlural(logsCnt, 'parzenie', 'parzenia', 'parzeń')}</span>
+            </div>
+          </div>
+          <div class="wrap gap5 f0 ai-c">
+            ${!isActive ? `<button type="button" data-prof-act="switch" class="btn btn-sec btn-sm" style="padding:5px 9px">Przełącz</button>` : ''}
+            <button type="button" data-prof-act="toggle-edit" class="btn-icon btn-icon-sm" title="Edytuj profil" aria-label="Edytuj profil ${esc(p.name)}" aria-expanded="${isEditing}">${ICONS.edit}</button>
+          </div>
+        </div>
+        <div class="profile-edit-drawer col-xs fold-box ${isEditing ? '' : 'is-collapsed'}" aria-hidden="${!isEditing}">
+          <div class="col-xs gap4">
+            <label class="sub-xs fw7">Nazwa profilu</label>
+            <div class="row gap6">
+              <input type="text" data-prof-name-input="${esc(p.id)}" value="${esc(p.name)}" maxlength="24" class="input fs12 f1" style="padding:6px 9px" />
+              <button type="button" data-prof-act="save-name" class="btn btn-primary btn-sm f0">Zapisz</button>
+            </div>
+          </div>
+          <div class="col-xs gap4">
+            <span class="sub-xs fw7">Kolor awatara</span>
+            <div class="profile-color-row">
+              ${PROFILE_COLORS.map((col) =>
+                `<button type="button" data-prof-act="pick-color" data-prof-color="${col}" class="profile-swatch ${p.color === col ? 'active' : ''}" style="background:${col}" aria-label="Kolor ${col}"></button>`
+              ).join('')}
+            </div>
+          </div>
+          <label class="row-item clickable p-compact">
+            <div class="min0 f1">
+              <strong class="fs12 db">Wspólna półka kaw</strong>
+              <span class="sub-xs">Wyłącz, jeśli ten profil ma mieć zupełnie własną półkę</span>
+            </div>
+            <input type="checkbox" data-prof-act="toggle-shared" ${p.useSharedShelf ? 'checked' : ''} class="chk-box" />
+          </label>
+          <div data-prof-del-slot="1">${renderProfileDelSlotHtml(canDelete, isDelAsk)}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
   function importBackupObject(rawObj) {
     if (!rawObj || typeof rawObj !== 'object') { toast('Nieprawidłowy format pliku kopii zapasowej.', 'err'); return false; }
+    if (Array.isArray(rawObj.profiles) && rawObj.profiles.length > 0) {
+      const merged = mergeStoreWithRemote(snapshotPayload(), rawObj);
+      hydrateFromObject(merged, { preserveLocalActiveProfile: true });
+      applyTheme(state.theme, false);
+      persistState(true);
+      refreshUI(true);
+      toast(`Zaimportowano kopię (${state.profiles.length} ${plPlural(state.profiles.length, 'profil', 'profile', 'profili')}, ${state.coffees.length} kaw).`, 'ok', 3600);
+      return true;
+    }
     const inCoffees = Array.isArray(rawObj.coffees) ? rawObj.coffees : Array.isArray(rawObj.shelf) ? rawObj.shelf : null;
     const inLogs = Array.isArray(rawObj.logs) ? rawObj.logs : Array.isArray(rawObj.journal) ? rawObj.journal : null;
     if (!inCoffees && !inLogs) { toast('Plik nie zawiera danych Półki ani Dziennika DripLab.', 'err'); return false; }
@@ -8747,7 +9943,7 @@ input[type="range"].rng::-moz-range-thumb {
   function commitRecipeChange(c, withHeader = true, coalesce = false) {
     if (c.id === state.activeCoffeeId) syncDraftFromCoffee(c);
     markDirtyExcept('recipe');
-    persistState();
+    persistState(false, coalesce ? 340 : 180);
     if (coalesce) {
       pendingRecipeCommit = { c, withHeader: Boolean(withHeader || pendingRecipeCommit?.withHeader) };
       if (!recipeCommitRaf) {
@@ -8782,7 +9978,7 @@ input[type="range"].rng::-moz-range-thumb {
     // Wspólna delegacja dla modali, nawigacji i przycisków "+ Dodaj / Półka"
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      const openModals = Array.from(document.querySelectorAll('.modal-bg:not(.hidden)'));
+      const openModals = getOpenModals();
       if (openModals.length) closeModal(openModals[openModals.length - 1].id);
     });
     document.addEventListener('click', (e) => {
@@ -8802,6 +9998,7 @@ input[type="range"].rng::-moz-range-thumb {
     onClick([
       ['btnCtxPill', () => { const ac = getActive(); if (!ac) openAddCoffeeModal(null); else openCoffeeCard(ac.id, 'topbar'); }],
       ['btnCycleTheme', () => { const next = THEMES[(THEMES.findIndex((t) => t.id === state.theme) + 1) % THEMES.length]; applyTheme(next.id, true); toast(`Motyw: ${next.name}`, 'info', 1800); }],
+      ['btnProfileSwitch', () => { renderProfilesModal(); openModal('modalProfiles'); }],
       ['btnShelfFilterFab', () => { setToolbarMinimized('shelf', false); window.scrollTo({ top: 0, behavior: 'smooth' }); }],
       ['btnClearShelfTop', () => resetFilters('shelf')],
       ['addTabJson', () => setAddTab('json')],
@@ -9042,14 +10239,16 @@ input[type="range"].rng::-moz-range-thumb {
         verificationStatus: 'estimated', verificationNote: 'Profil utworzony ręcznie — parametry startowe dobrane według stopnia palenia.',
         ...(ROAST_DEFAULTS[rl] || ROAST_DEFAULTS.medium),
         ...readBagStockInputs(),
+        scope: resolveCoffeeSaveScope(),
       };
       const dup = findDuplicateCoffee(payload, state.editingCoffeeId);
       if (dup) {
         state.duplicateCoffeeId = dup.id;
-        $('manDupMsg').textContent = `Identyczna kawa „${dup.name}” (${dup.roaster} · ${dup.origin}) już znajduje się na Twojej półce${dup.isArchived ? ' (w sekcji 🫙 Skończone)' : ''}.`;
+        $('manDupMsg').textContent = `Identyczna kawa „${dup.name}” (${dup.roaster} · ${dup.origin}) już znajduje się na Twojej półce${dup.isArchived ? ' (w sekcji Skończone)' : ''}.`;
         setFoldOpen('manDupBox', true); toast(formatDuplicateCoffeeMsg(dup), 'warn', 3600); return;
       }
-      activateNewCoffee(normCoffee({ ...payload, id: `c-${Date.now()}`, createdAt: Date.now() }));
+      const now = Date.now();
+      activateNewCoffee(normCoffee({ ...payload, id: `c-${now}`, createdAt: now, metaUpdatedAt: now, bagUpdatedAt: now }));
     });
 
     // Receptura: dawka, woda, mleko, suwaki i pokrętło
@@ -9552,8 +10751,6 @@ input[type="range"].rng::-moz-range-thumb {
       const addBtn = e.target.closest('[data-cal-add-log]');
       if (addBtn) {
         const k = addBtn.dataset.calAddLog;
-        state.returnToCalendarKey = k;
-        closeModal('modalCalendar', true);
         openAddLogModal(null, k);
       }
     });
@@ -9630,6 +10827,11 @@ input[type="range"].rng::-moz-range-thumb {
         if (coffee?.dialedIn && String(coffee.dialedIn.logId) === String(entry.id)) coffee.dialedIn = null;
         if (coffee) refundCoffeeBagStock(coffee, entry.dose);
         if (state.lastBrew && String(state.lastBrew.savedLogId) === String(entry.id)) state.lastBrew = null;
+        const ap = getActiveProfile();
+        if (ap) {
+          ap.deletedLogIds = ap.deletedLogIds || {};
+          ap.deletedLogIds[String(entry.id)] = Date.now();
+        }
         state.logs = state.logs.filter((x) => String(x.id) !== String(entry.id));
         state.delLogId = null; persistState(true); refreshUI(); toast('Usunięto wpis z historii.', 'info');
       }
@@ -9647,6 +10849,133 @@ input[type="range"].rng::-moz-range-thumb {
       updateModalLogRatio();
     });
     $('mLogFixSection').addEventListener('click', (e) => { const btn = e.target.closest('[data-mfix-res]'); if (btn) { state.modalLogFixResult = btn.dataset.mfixRes; renderModalLogControls(); } });
+
+    // Widoczność kawy (Wspólna / Tylko moja) i Profile użytkowników
+    $('coffeeScopeSeg').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-coffee-scope]');
+      if (btn) syncCoffeeScopeSeg(btn.dataset.coffeeScope);
+    });
+    $('modalProfiles').addEventListener('click', (e) => {
+      const swBtn = e.target.closest('[data-switch-profile]');
+      if (swBtn) {
+        switchProfile(swBtn.dataset.switchProfile);
+        closeModal('modalProfiles');
+        return;
+      }
+      const thBtn = e.target.closest('[data-prof-theme]');
+      if (thBtn) {
+        const t = THEME_MAP[thBtn.dataset.profTheme];
+        if (t) {
+          applyTheme(t.id, true);
+          renderProfilesModal();
+          toast(`Motyw: ${t.name}`, 'info', 1600);
+        }
+        return;
+      }
+      if (e.target.closest('#btnOpenAddProfileFromModal')) {
+        closeModal('modalProfiles', true);
+        state.profileAddOpen = true;
+        state.newProfileColor = PROFILE_COLORS[state.profiles.length % PROFILE_COLORS.length];
+        renderSettings();
+        openModal('modalSettings');
+        setTimeout(() => $('newProfileName')?.focus(), 140);
+        return;
+      }
+      if (e.target.closest('#btnManageProfilesFromModal')) {
+        closeModal('modalProfiles', true);
+        openModal('modalSettings');
+      }
+    });
+    $('btnToggleAddProfile').addEventListener('click', () => {
+      state.profileAddOpen = !state.profileAddOpen;
+      if (state.profileAddOpen) state.newProfileColor = PROFILE_COLORS[state.profiles.length % PROFILE_COLORS.length];
+      syncProfileAddFormUI();
+      if (state.profileAddOpen) setTimeout(() => $('newProfileName')?.focus(), 80);
+    });
+    $('btnCancelAddProfile').addEventListener('click', () => {
+      state.profileAddOpen = false;
+      if ($('newProfileName')) $('newProfileName').value = '';
+      syncProfileAddFormUI();
+    });
+    $('btnCreateProfile').addEventListener('click', () => {
+      const created = createNewProfile($('newProfileName')?.value, state.newProfileColor, $('newProfileShared')?.checked);
+      if (created && $('newProfileName')) $('newProfileName').value = '';
+    });
+    $('newProfileName').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); $('btnCreateProfile')?.click(); }
+    });
+    $('newProfileColors').addEventListener('click', (e) => {
+      const sw = e.target.closest('[data-new-prof-color]');
+      if (!sw) return;
+      state.newProfileColor = sw.dataset.newProfColor;
+      syncProfileAddFormUI();
+    });
+    $('settingsProfilesList').addEventListener('click', (e) => {
+      const actEl = e.target.closest('[data-prof-act]');
+      const item = e.target.closest('[data-prof-item]');
+      if (!actEl || !item) return;
+      const pid = item.dataset.profItem, act = actEl.dataset.profAct;
+      const prof = state.profiles.find((p) => p.id === pid);
+      if (!prof) return;
+      if (act === 'switch') { switchProfile(pid); return; }
+      if (act === 'toggle-edit') {
+        state.editingProfileId = state.editingProfileId === pid ? null : pid;
+        state.delProfileAskId = null;
+        const canDel = state.profiles.length > 1;
+        $('settingsProfilesList')?.querySelectorAll('[data-prof-item]').forEach((row) => {
+          const on = row.dataset.profItem === state.editingProfileId;
+          const dr = row.querySelector('.profile-edit-drawer');
+          if (dr) { dr.classList.toggle('is-collapsed', !on); dr.setAttribute('aria-hidden', String(!on)); }
+          row.querySelector('[data-prof-act="toggle-edit"]')?.setAttribute('aria-expanded', String(on));
+          const slot = row.querySelector('[data-prof-del-slot]');
+          if (slot && canDel && slot.querySelector('[data-prof-act="del-yes"]')) slot.innerHTML = renderProfileDelSlotHtml(true, false);
+        });
+        return;
+      }
+      if (act === 'save-name') {
+        const inp = item.querySelector(`[data-prof-name-input="${CSS.escape(pid)}"]`);
+        const nextName = String(inp?.value || '').trim().slice(0, 24);
+        if (!nextName) { toast('Podaj nazwę profilu.', 'warn'); inp?.focus(); return; }
+        prof.name = nextName;
+        prof.updatedAt = Date.now();
+        persistState(true);
+        refreshUI(true);
+        toast(`Zmieniono nazwę profilu na „${nextName}”`, 'ok', 1800);
+        return;
+      }
+      if (act === 'pick-color') {
+        const col = actEl.dataset.profColor;
+        if (PROFILE_COLORS.includes(col)) {
+          prof.color = col;
+          prof.updatedAt = Date.now();
+          persistState(true);
+          refreshUI(true);
+        }
+        return;
+      }
+      if (act === 'del-ask' || act === 'del-no') {
+        const ask = act === 'del-ask';
+        state.delProfileAskId = ask ? pid : null;
+        const slot = item.querySelector('[data-prof-del-slot]');
+        if (slot) slot.innerHTML = renderProfileDelSlotHtml(state.profiles.length > 1, ask);
+        else renderSettingsProfiles();
+        return;
+      }
+      if (act === 'del-yes') { deleteProfileById(pid); }
+    });
+    $('settingsProfilesList').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const inp = e.target.closest('[data-prof-name-input]');
+      if (!inp) return;
+      e.preventDefault();
+      inp.closest('[data-prof-item]')?.querySelector('[data-prof-act="save-name"]')?.click();
+    });
+    $('settingsProfilesList').addEventListener('change', (e) => {
+      const chk = e.target.closest('[data-prof-act="toggle-shared"]');
+      const item = e.target.closest('[data-prof-item]');
+      if (!chk || !item) return;
+      setProfileUseSharedShelf(item.dataset.profItem, chk.checked);
+    });
 
     // Ustawienia, motywy, GitHub Sync i Kopia JSON
     $('themeGrid').addEventListener('click', (e) => { const tile = e.target.closest('[data-theme]'); if (tile) applyTheme(tile.dataset.theme, true); });
@@ -9762,27 +11091,113 @@ input[type="range"].rng::-moz-range-thumb {
         return;
       }
       if (act === 'edit') {
-        state.returnToCoffeeCardId = c.id;
-        state.returnToCoffeeCardContext = state.coffeeCardContext || 'shelf';
-        closeModal('modalCoffeeCard', true);
         openAddCoffeeModal(c);
         return;
       }
       if (act === 'archive') {
         state.coffeeCardDelAsk = false;
+        state.coffeeCardBagEdit = false;
         toggleArchiveCoffee(c, { animateShelf: false });
         renderCoffeeCard();
         return;
       }
+      if (act === 'toggle-bag-edit' || act === 'bag-cancel') {
+        const nextOpen = act === 'toggle-bag-edit' ? !state.coffeeCardBagEdit : false;
+        state.coffeeCardBagEdit = nextOpen;
+        const fold = $('ccBagEditFold');
+        const trig = $('modalCoffeeCard')?.querySelector('[data-cc-act="toggle-bag-edit"]');
+        if (nextOpen && fold) {
+          const bag = getBagStockMeta(c);
+          const totalInp = $('ccBagTotalInput'), remInp = $('ccBagRemInput');
+          if (totalInp) totalInp.value = c.bagGrams ? String(c.bagGrams) : '';
+          if (remInp) remInp.value = bag ? String(bag.rem) : '';
+          $('ccBagPresets')?.querySelectorAll('[data-cc-act="bag-preset"]').forEach((b) => {
+            const v = Number(b.dataset.bagVal) || 0;
+            b.classList.toggle('active', v === 0 ? !c.bagGrams : c.bagGrams === v);
+          });
+        }
+        if (trig) trig.setAttribute('aria-expanded', String(nextOpen));
+        setFoldOpen('ccBagEditFold', nextOpen);
+        return;
+      }
+      if (act === 'bag-preset') {
+        const v = Number(actEl.dataset.bagVal) || 0;
+        const totalInp = $('ccBagTotalInput'), remInp = $('ccBagRemInput');
+        if (v > 0) {
+          if (totalInp) totalInp.value = String(v);
+          if (remInp) remInp.value = String(v);
+        } else {
+          if (totalInp) totalInp.value = '';
+          if (remInp) remInp.value = '';
+        }
+        $('ccBagPresets')?.querySelectorAll('[data-cc-act="bag-preset"]').forEach((b) => {
+          b.classList.toggle('active', (Number(b.dataset.bagVal) || 0) === v);
+        });
+        return;
+      }
+      if (act === 'bag-delta') {
+        const delta = Number(actEl.dataset.bagDelta) || 0;
+        const totalInp = $('ccBagTotalInput'), remInp = $('ccBagRemInput');
+        let total = Number(totalInp?.value);
+        if (!Number.isFinite(total) || total < 50) {
+          total = c.bagGrams >= 50 ? c.bagGrams : 250;
+          if (totalInp) totalInp.value = String(total);
+        }
+        const curRem = String(remInp?.value || '').trim() !== '' && Number.isFinite(Number(remInp?.value))
+          ? Number(remInp.value)
+          : (c.bagGrams >= 50 ? (c.remainingGrams ?? c.bagGrams) : total);
+        if (remInp) remInp.value = String(clamp(+(curRem + delta).toFixed(1), 0, total));
+        return;
+      }
+      if (act === 'bag-full') {
+        const totalInp = $('ccBagTotalInput'), remInp = $('ccBagRemInput');
+        let total = Number(totalInp?.value);
+        if (!Number.isFinite(total) || total < 50) {
+          total = c.bagGrams >= 50 ? c.bagGrams : 250;
+          if (totalInp) totalInp.value = String(total);
+        }
+        if (remInp) remInp.value = String(total);
+        return;
+      }
+      if (act === 'bag-save') { saveCoffeeCardBagStock(c); return; }
       if (act === 'del-ask' || act === 'del-no') {
         state.coffeeCardDelAsk = act === 'del-ask';
         renderCoffeeCardFooter(c);
         return;
       }
+      if (act === 'share-dialed') { shareDialedInToProfile(c, actEl.dataset.peerPid); return; }
+      if (act === 'peer-load') { loadPeerDialedInToRecipe(c, actEl.dataset.peerPid, { navigateToRecipe: true }); return; }
+      if (act === 'peer-adopt') { adoptPeerDialedIn(c, actEl.dataset.peerPid, { applyToSliders: true }); return; }
       if (act === 'del-yes') {
         closeModal('modalCoffeeCard', true);
         deleteCoffeeById(c);
       }
+    });
+    $('modalCoffeeCard').addEventListener('input', (e) => {
+      if (e.target.id !== 'ccBagTotalInput') return;
+      const v = Number(e.target.value) || 0;
+      $('ccBagPresets')?.querySelectorAll('[data-cc-act="bag-preset"]').forEach((b) => {
+        const pv = Number(b.dataset.bagVal) || 0;
+        b.classList.toggle('active', pv === 0 ? v < 50 : v === pv);
+      });
+    });
+    $('modalCoffeeCard').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      if (e.target.id !== 'ccBagTotalInput' && e.target.id !== 'ccBagRemInput') return;
+      const c = state.coffees.find((x) => x.id === state.coffeeCardId);
+      if (!c) return;
+      e.preventDefault();
+      saveCoffeeCardBagStock(c);
+    });
+
+    $('recPeerDialedBox').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-rec-peer-act]');
+      if (!btn) return;
+      const c = getRecipeCoffee();
+      if (!c) return;
+      const act = btn.dataset.recPeerAct, pid = btn.dataset.peerPid;
+      if (act === 'load') loadPeerDialedInToRecipe(c, pid, { navigateToRecipe: false });
+      else if (act === 'adopt') adoptPeerDialedIn(c, pid, { applyToSliders: true });
     });
 
     document.addEventListener('visibilitychange', () => {
@@ -9849,6 +11264,7 @@ input[type="range"].rng::-moz-range-thumb {
 
       const onStart = (e) => {
         if (window.innerWidth >= 520 || e.touches.length !== 1) return;
+        if (bg.classList.contains('is-behind') || bg.classList.contains('is-closing')) return;
         if (e.target.closest('button, input, select, textarea, a')) return;
         const inHead = Boolean(e.target.closest('.modal-head')) || (e.touches[0].clientY - box.getBoundingClientRect().top <= 28);
         if (!inHead) return;
@@ -9868,13 +11284,18 @@ input[type="range"].rng::-moz-range-thumb {
         dragging = false;
         const dt = Date.now() - st;
         if (dy > 85 || (dy > 42 && dt < 240)) {
-          box.style.transition = 'transform 160ms var(--ease-out), opacity 140ms var(--ease-out)';
+          const rem = getOpenModals().filter((m) => m !== bg);
+          if (rem.length) rem[rem.length - 1].classList.remove('is-behind');
+          box.style.transition = 'transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out)';
           box.style.transform = 'translateY(100%)';
           box.style.opacity = '0';
+          bg.style.transition = 'opacity var(--dur-fast) var(--ease-out)';
+          bg.style.opacity = '0';
           haptic(6);
-          setTimeout(() => closeModal(bg.id, true), 155);
+          if (modalCloseTimers.has(bg.id)) clearTimeout(modalCloseTimers.get(bg.id));
+          modalCloseTimers.set(bg.id, setTimeout(() => closeModal(bg.id, true), 165));
         } else {
-          box.style.transition = 'transform 180ms var(--ease-spring)';
+          box.style.transition = 'transform var(--dur-med) var(--ease-spring)';
           box.style.transform = '';
         }
       };
