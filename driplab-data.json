@@ -15,7 +15,7 @@
         "toasts": false,
         "brewAlwaysDark": true,
         "slidersLocked": false,
-        "ratioLocked": false,
+        "ratioLocked": true,
         "kg79Enabled": true,
         "kg79Offset": 2,
         "swManualMode": true,
@@ -658,9 +658,9 @@
         },
         "c-1795442370251": {
           "params": {
-            "dose": 22,
-            "ratio": 14.5,
-            "exactWater": null,
+            "dose": 20.5,
+            "ratio": 14.6,
+            "exactWater": 300,
             "tempC": 85,
             "grindUm": 960,
             "profile": "single_pour",
@@ -686,12 +686,12 @@
           },
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1795982839721
+          "updatedAt": 1795982844891
         }
       },
       "deletedLogIds": {},
       "createdAt": 1795967313554,
-      "updatedAt": 1795982839541
+      "updatedAt": 1795982844550
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1203,5 +1203,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795982839541
+  "updatedAt": 1795982844550
 }
