@@ -332,34 +332,6 @@
           "fixResult": null,
           "manualMode": true,
           "manualSplitsSummary": null
-        },
-        {
-          "id": "1795605979069",
-          "createdAt": 1795605979069,
-          "coffeeId": "c-1795601761792",
-          "coffeeName": "Brothers' Coffee",
-          "roaster": "",
-          "date": "25.11, 12:26",
-          "dose": 18,
-          "water": 270,
-          "ratio": 15,
-          "temp": 88,
-          "grindUm": 810,
-          "grinderClicks": "1 klik od COARSE",
-          "pourProfile": "two_pours",
-          "milkType": "none",
-          "milkMl": 0,
-          "plannedWater": 270,
-          "brewTimeSec": 0,
-          "plannedTimeSec": 150,
-          "caffeineMg": null,
-          "sharePct": 100,
-          "rating": 0,
-          "notes": "",
-          "suggestedFixSummary": null,
-          "fixResult": null,
-          "manualMode": false,
-          "manualSplitsSummary": null
         }
       ],
       "caffeineExtras": [],
@@ -527,10 +499,11 @@
         "1795442851100": 1795984805543,
         "1795601594390": 1795984807822,
         "1795601625673": 1795984809371,
-        "1795601707502": 1795984811188
+        "1795601707502": 1795984811188,
+        "1795605979069": 1795984813542
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1795984811188
+      "updatedAt": 1795984813542
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1071,5 +1044,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795984811188
+  "updatedAt": 1795984813542
 }
