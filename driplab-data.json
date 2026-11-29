@@ -691,7 +691,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795967313554,
-      "updatedAt": 1795982590217
+      "updatedAt": 1795982595069
     },
     {
       "id": "p-1795976872885-a6c",
@@ -923,7 +923,7 @@
       "id": "c-1795813191375",
       "scope": "shared",
       "metaUpdatedAt": 1795813191375,
-      "bagUpdatedAt": 1795982590214,
+      "bagUpdatedAt": 1795982595069,
       "isFavorite": false,
       "isArchived": true,
       "roastDate": "2026-10-10",
@@ -1203,5 +1203,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795982590217
+  "updatedAt": 1795982595069
 }
