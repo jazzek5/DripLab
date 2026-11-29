@@ -309,8 +309,8 @@
       "suggestedFix": null,
       "params": {
         "dose": 19,
-        "ratio": 11.6,
-        "exactWater": 220,
+        "ratio": 15.8,
+        "exactWater": null,
         "tempC": 88,
         "grindUm": 920,
         "profile": "two_pours",
@@ -830,5 +830,5 @@
   ],
   "caffeineExtras": [],
   "lastBrew": null,
-  "updatedAt": 1795940044663
+  "updatedAt": 1795940047943
 }
