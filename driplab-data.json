@@ -276,34 +276,6 @@
           "fixResult": null,
           "manualMode": true,
           "manualSplitsSummary": "Blooming: 0:00 (plan 0:35) · Zalanie ciągłe: 0:00 (plan 0:55) · Przelanie: 0:00 (plan 0:40) · 🥛 Dolej mleko: 0:00 (plan 0:15)"
-        },
-        {
-          "id": "1795606275513",
-          "createdAt": 1795606275513,
-          "coffeeId": "c-1795601761792",
-          "coffeeName": "Brothers' Coffee",
-          "roaster": "",
-          "date": "25.11, 12:31",
-          "dose": 18,
-          "water": 270,
-          "ratio": 15,
-          "temp": 88,
-          "grindUm": 710,
-          "grinderClicks": "2 kliki od COARSE",
-          "pourProfile": "three_pours",
-          "milkType": "none",
-          "milkMl": 0,
-          "plannedWater": 270,
-          "brewTimeSec": 2,
-          "plannedTimeSec": 165,
-          "caffeineMg": null,
-          "sharePct": 100,
-          "rating": 5,
-          "notes": "⏱ Etapy (tryb ręczny):  ·  ·  ·  · Przelanie: 0:02 (plan 0:40)\n✓ Korekta pomogła: Za szybki spływ (KG79: 1 klik od COARSE → 2 kliki od COARSE · Profil: 2 zalania → 3 zalania)",
-          "suggestedFixSummary": null,
-          "fixResult": null,
-          "manualMode": true,
-          "manualSplitsSummary": null
         }
       ],
       "caffeineExtras": [],
@@ -473,10 +445,11 @@
         "1795601625673": 1795984809371,
         "1795601707502": 1795984811188,
         "1795605979069": 1795984813542,
-        "1795606244728": 1795984814854
+        "1795606244728": 1795984814854,
+        "1795606275513": 1795984816949
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1795984814854
+      "updatedAt": 1795984816949
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1017,5 +990,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795984814854
+  "updatedAt": 1795984816949
 }
