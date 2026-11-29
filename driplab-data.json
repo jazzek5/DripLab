@@ -416,34 +416,6 @@
           "fixResult": null,
           "manualMode": false,
           "manualSplitsSummary": null
-        },
-        {
-          "id": "1795601594390",
-          "createdAt": 1795601594390,
-          "coffeeId": "c-1795442370251",
-          "coffeeName": "Meksyk Swiss Water",
-          "roaster": "",
-          "date": "25.11, 11:13",
-          "dose": 12,
-          "water": 250,
-          "ratio": 20.8,
-          "temp": 85,
-          "grindUm": 950,
-          "grinderClicks": "0 klików (MAX COARSE)",
-          "pourProfile": "single_pour",
-          "milkType": "cow",
-          "milkMl": 100,
-          "plannedWater": 250,
-          "brewTimeSec": 0,
-          "plannedTimeSec": 130,
-          "caffeineMg": null,
-          "sharePct": 100,
-          "rating": 0,
-          "notes": "",
-          "suggestedFixSummary": "Wodnista / płaska: Ratio: 1:20.8 → 1:20.2 · KG79: 0 klików (MAX COARSE) → 1 klik od COARSE",
-          "fixResult": null,
-          "manualMode": false,
-          "manualSplitsSummary": null
         }
       ],
       "caffeineExtras": [],
@@ -608,10 +580,11 @@
       "deletedLogIds": {
         "1795967313552": 1795984503798,
         "1795442727893": 1795984800727,
-        "1795442851100": 1795984805543
+        "1795442851100": 1795984805543,
+        "1795601594390": 1795984807822
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1795984805543
+      "updatedAt": 1795984807822
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1152,5 +1125,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795984805543
+  "updatedAt": 1795984807822
 }
