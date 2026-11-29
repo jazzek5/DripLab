@@ -23,7 +23,7 @@
         "caffeineDailyLimit": 400,
         "bedtime": "23:00"
       },
-      "activeCoffeeId": "c-1795813191375",
+      "activeCoffeeId": "c-1795894731959",
       "logs": [
         {
           "id": "1795976914787",
@@ -691,7 +691,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795967313554,
-      "updatedAt": 1795982394903
+      "updatedAt": 1795982590217
     },
     {
       "id": "p-1795976872885-a6c",
@@ -923,9 +923,9 @@
       "id": "c-1795813191375",
       "scope": "shared",
       "metaUpdatedAt": 1795813191375,
-      "bagUpdatedAt": 1795813191375,
+      "bagUpdatedAt": 1795982590214,
       "isFavorite": false,
-      "isArchived": false,
+      "isArchived": true,
       "roastDate": "2026-10-10",
       "bagGrams": null,
       "remainingGrams": null,
@@ -1203,5 +1203,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795982394903
+  "updatedAt": 1795982590217
 }
