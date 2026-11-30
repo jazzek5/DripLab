@@ -222,7 +222,14 @@
           "manualSplitsSummary": "Blooming: 0:38 (plan 0:35) · Zalanie 1: 0:45 (plan 0:40) · Zalanie 2: 2:25 (plan 0:35) · Przelanie: 0:16 (plan 0:40) · 🥛 Dolej mleko: 0:01 (plan 0:15)"
         }
       ],
-      "caffeineExtras": [],
+      "caffeineExtras": [
+        {
+          "id": "cx-1796039350383-hg3",
+          "label": "Praca",
+          "caffeineMg": 115,
+          "createdAt": 1796039350383
+        }
+      ],
       "lastBrew": {
         "id": "1795967313552",
         "finishedAt": 1795967270366,
@@ -395,7 +402,7 @@
         "1795633994721": 1795984820231
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1795985297057
+      "updatedAt": 1796039350383
     },
     {
       "id": "p-1795976872885-a6c",
@@ -936,5 +943,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1795985872832
+  "updatedAt": 1796039350383
 }
