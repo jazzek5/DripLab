@@ -317,7 +317,7 @@
         "coffeeName": "Single Origin Kolumbia",
         "roaster": "Bellarom (Lidl)",
         "dose": 19,
-        "water": 300,
+        "water": 301,
         "ratio": 15.8,
         "temp": 88,
         "grindUm": 810,
@@ -482,7 +482,7 @@
         "1795633994721": 1795984820231
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796236692433
+      "updatedAt": 1796236700414
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1023,5 +1023,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796236692433
+  "updatedAt": 1796236700414
 }
