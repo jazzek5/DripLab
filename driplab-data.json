@@ -26,6 +26,34 @@
       "activeCoffeeId": "c-1795442811163",
       "logs": [
         {
+          "id": "1796242382809",
+          "createdAt": 1796236692430,
+          "coffeeId": "c-1795442811163",
+          "coffeeName": "Single Origin Kolumbia",
+          "roaster": "Bellarom (Lidl)",
+          "date": "02.12, 19:38",
+          "dose": 19,
+          "water": 301,
+          "ratio": 15.8,
+          "temp": 88,
+          "grindUm": 810,
+          "grinderClicks": "3 kliki od COARSE",
+          "pourProfile": "two_pours",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 300,
+          "brewTimeSec": 193,
+          "plannedTimeSec": 150,
+          "caffeineMg": 200,
+          "sharePct": 100,
+          "rating": 5,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 1:19 (plan 0:40) · Dolej mleko: 0:35 (plan 0:15)"
+        },
+        {
           "id": "1796151001972",
           "createdAt": 1796149485465,
           "coffeeId": "c-1795442811163",
@@ -311,7 +339,7 @@
         }
       ],
       "lastBrew": {
-        "id": "1796236692433",
+        "id": "1796242382809",
         "finishedAt": 1796236692430,
         "coffeeId": "c-1795442811163",
         "coffeeName": "Single Origin Kolumbia",
@@ -333,7 +361,7 @@
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 1:19 (plan 0:40) · Dolej mleko: 0:35 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1796242382809"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -482,7 +510,7 @@
         "1795633994721": 1795984820231
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796236700414
+      "updatedAt": 1796242382837
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1023,5 +1051,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796236700414
+  "updatedAt": 1796242382837
 }
