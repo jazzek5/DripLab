@@ -24,7 +24,7 @@
         "caffeineDailyLimit": 400,
         "bedtime": "23:00"
       },
-      "activeCoffeeId": "c-1796407985956",
+      "activeCoffeeId": "c-1795813191375",
       "logs": [
         {
           "id": "1796409434228",
@@ -584,7 +584,7 @@
         "1795633994721": 1795984820231
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796417252827
+      "updatedAt": 1796417255440
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1196,5 +1196,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796417252827
+  "updatedAt": 1796417255440
 }
