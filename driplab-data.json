@@ -584,7 +584,7 @@
         "1795633994721": 1795984820231
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796417290997
+      "updatedAt": 1796417300037
     },
     {
       "id": "p-1795976872885-a6c",
@@ -608,6 +608,34 @@
       },
       "activeCoffeeId": "c-1795442370251",
       "logs": [
+        {
+          "id": "1796408907425",
+          "createdAt": 1796408724950,
+          "coffeeId": "c-1796407985956",
+          "coffeeName": "DECAF Meksyk Swiss Water",
+          "roaster": "Podkawa",
+          "date": "04.12, 19:25",
+          "dose": 14,
+          "water": 250,
+          "ratio": 17.9,
+          "temp": 89,
+          "grindUm": 810,
+          "grinderClicks": "3 kliki od COARSE",
+          "pourProfile": "two_pours",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 250,
+          "brewTimeSec": 307,
+          "plannedTimeSec": 150,
+          "caffeineMg": 4,
+          "sharePct": 100,
+          "rating": 4,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:43 (plan 0:40) · Zalanie 2: 1:14 (plan 0:35) · Przelanie: 2:34 (plan 0:40) · Dolej mleko: 0:25 (plan 0:15)"
+        },
         {
           "id": "1795984423127",
           "createdAt": 1795967220000,
@@ -759,7 +787,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1795985872832
+      "updatedAt": 1796417300037
     }
   ],
   "sharedCoffees": [
@@ -1196,5 +1224,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796417290997
+  "updatedAt": 1796417300037
 }
