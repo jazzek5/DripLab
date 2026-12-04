@@ -602,7 +602,7 @@
           "plannedTimeSec": 150,
           "caffeineMg": 4,
           "sharePct": 100,
-          "rating": 4,
+          "rating": 5,
           "notes": "",
           "suggestedFixSummary": null,
           "fixResult": null,
@@ -781,18 +781,18 @@
             "milkType": "cow",
             "milkMl": 100,
             "brewTimeSec": 307,
-            "rating": 4,
+            "rating": 5,
             "sharedFrom": null,
-            "updatedAt": 1796417367616
+            "updatedAt": 1796417447495
           },
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1796417376375
+          "updatedAt": 1796417447495
         }
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1796417405891
+      "updatedAt": 1796417447495
     }
   ],
   "sharedCoffees": [
@@ -1229,5 +1229,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796417405891
+  "updatedAt": 1796417447495
 }
