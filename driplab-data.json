@@ -23,7 +23,7 @@
         "caffeineDailyLimit": 400,
         "bedtime": "23:00"
       },
-      "activeCoffeeId": "c-1795442811163",
+      "activeCoffeeId": "c-1796407985956",
       "logs": [
         {
           "id": "1796242382809",
@@ -494,6 +494,23 @@
           "suggestedFix": null,
           "isFavorite": false,
           "updatedAt": 1795984503798
+        },
+        "c-1796407985956": {
+          "params": {
+            "dose": 18,
+            "ratio": 15.5,
+            "exactWater": null,
+            "tempC": 89,
+            "grindUm": 820,
+            "profile": "two_pours",
+            "grinder": "",
+            "milkType": "none",
+            "milkMl": 0
+          },
+          "dialedIn": null,
+          "suggestedFix": null,
+          "isFavorite": false,
+          "updatedAt": 1796407985957
         }
       },
       "deletedLogIds": {
@@ -510,7 +527,7 @@
         "1795633994721": 1795984820231
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796242382837
+      "updatedAt": 1796407985957
     },
     {
       "id": "p-1795976872885-a6c",
@@ -688,6 +705,76 @@
     }
   ],
   "sharedCoffees": [
+    {
+      "schemaVersion": 1,
+      "id": "c-1796407985956",
+      "scope": "shared",
+      "metaUpdatedAt": 1796407985956,
+      "bagUpdatedAt": 1796407985956,
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": "2026-12-01",
+      "bagGrams": 250,
+      "remainingGrams": 250,
+      "createdAt": 1796407985956,
+      "name": "DECAF Meksyk Swiss Water",
+      "roaster": "Podkawa",
+      "origin": "Meksyk",
+      "process": "Swiss Water",
+      "variety": null,
+      "altitude": null,
+      "scaScore": null,
+      "roastLevel": "medium",
+      "roastLabel": "Średnie / uniwersalne (decaf)",
+      "tastingNotes": [
+        "czarna herbata",
+        "cytryna",
+        "gruszka",
+        "orzechy"
+      ],
+      "caffeineMgPerGram": 0.3,
+      "caffeineMgPer15g": 5,
+      "strategySummary": "Ziarna bezkofeinowe po procesie Swiss Water mają bardziej porowatą strukturę i łatwo uwalniają pył. Nieco niższa temperatura, grubsze mielenie i spokojne dwa zalania pozwalają zachować herbaciano-owocowy charakter bez goryczy i zatykania filtra.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Zweryfikowano na karcie produktu palarni Podkawa oraz w bazie Kawoskop (na etykiecie widnieje data pakowania 01.12.26, brak osobnej daty wypalania).",
+      "sources": [
+        {
+          "title": "DECAF Meksyk Swiss Water – Podkawa – palarnia kawy Łódź",
+          "url": "https://podkawa.pl/produkt/decaf-meksyk/"
+        },
+        {
+          "title": "DECAF Meksyk Swiss Water - Podkawa | Kawoskop",
+          "url": "https://kawoskop.pl/kawy/podkawa-pl-decaf-meksyk-swiss-water"
+        }
+      ],
+      "ratioMin": 15,
+      "ratioMax": 16,
+      "ratioRecommended": 15.5,
+      "tempMin": 88,
+      "tempMax": 90,
+      "tempRecommended": 89,
+      "grindMinUm": 760,
+      "grindMaxUm": 880,
+      "grindRecommendedUm": 820,
+      "pourProfile": "two_pours",
+      "checklistExtras": [
+        "Nie mieszaj łyżeczką ani nie kręć energicznie dripperem, aby nie ściągać drobnego pyłu na ścianki filtra.",
+        "Kontroluj czas przelewu — przy zbyt wolnym spływie przejdź bliżej górnej granicy przedziału mielenia."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 15.5,
+        "exactWater": null,
+        "tempC": 89,
+        "grindUm": 820,
+        "profile": "two_pours",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
     {
       "schemaVersion": 1,
       "id": "c-1795894731959",
@@ -1051,5 +1138,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796242382837
+  "updatedAt": 1796407985957
 }
