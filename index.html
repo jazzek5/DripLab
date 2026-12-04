@@ -212,7 +212,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .shell, .brew-bottom-dock, .journal-bottom-dock { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
   .shell { box-shadow: var(--shadow); }
 }
-.main { flex: 1; width: 100%; display: flex; flex-direction: column; padding: calc(var(--top-h) + 10px) 12px calc(var(--nav-h) + 46px); }
+.main { flex: 1; width: 100%; display: flex; flex-direction: column; padding: calc(var(--top-h) + 10px) 12px calc(var(--nav-h) + 14px); }
 .nw { white-space: nowrap; flex-shrink: 0; }
 .shell.brew-mode { height: 100dvh; overflow: hidden; background-color: #161210; border-color: #362c26; }
 .shell.brew-mode .main { padding: var(--top-h) 0 0; overflow: hidden; flex: 1; min-height: 0; }
@@ -392,70 +392,70 @@ textarea.input { min-height: 0; resize: vertical; }
 .bnav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px;
   height: var(--nav-h); z-index: 40; background: var(--nav-bg); border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 18px -10px rgba(0, 0, 0, 0.16);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  padding: 6px 6px env(safe-area-inset-bottom, 0px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; align-items: center;
+  padding: 4px 8px env(safe-area-inset-bottom, 0px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; align-items: center;
 }
+[data-theme="cappuccino"] .shell.brew-mode .topbar { background: var(--bg); }
+[data-theme="cappuccino"] .shell.brew-mode .bnav { background: var(--surface); }
 .nav-item {
-  position: relative; height: 54px; padding: 0 2px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 3px; border-radius: 13px; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: -0.01em; min-width: 0;
+  position: relative; height: 56px; padding: 2px 2px 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; border-radius: 12px; color: var(--muted); font-size: 10.5px; font-weight: 600; letter-spacing: -0.01em; min-width: 0;
+  background: transparent; border: 0;
 }
-.nav-item > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-item > span:not(.nav-pill) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color var(--t-med); }
 .nav-item:active { transform: scale(0.95); }
+.nav-pill {
+  position: relative; width: 52px; height: 30px; border-radius: 99px;
+  display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+  transition: background-color var(--t-med), color var(--t-fast), transform var(--t-spr), box-shadow var(--t-med);
+}
+.nav-item:hover:not(.active) .nav-pill { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .nav-item .icon-svg {
-  display: block; width: 20px; height: 20px; min-width: 20px; min-height: 20px; flex: 0 0 20px;
+  display: block; width: 19px; height: 19px; min-width: 19px; min-height: 19px; flex: 0 0 19px;
   transform-box: fill-box; transform-origin: center; transition: transform var(--t-spr);
 }
-.nav-item.active { color: var(--accent); background: var(--accent-bg); }
-.nav-item.active::before {
-  content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 2.5px;
-  border-radius: 0 0 99px 99px; background: var(--accent); box-shadow: 0 1px 6px var(--accent-bd);
+.nav-item.active { color: var(--accent); font-weight: 800; }
+.nav-item.active .nav-pill {
+  background: var(--accent-bg); color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-bd) 55%, transparent);
 }
-.nav-item.nav-brew.active::before { background: rgba(255, 255, 255, 0.58); box-shadow: none; }
-.nav-item.active:not(.nav-brew) .icon-svg { transform: translateY(-1px) scale(1.05); }
+.nav-item.active:not(.nav-brew) .icon-svg { transform: scale(1.06); }
 .nav-item.nav-brew .icon-svg, .nav-item.nav-brew.is-running span { transform: none !important; animation: none !important; }
-.nav-item.nav-brew {
-  overflow: hidden; background: var(--surface-2); border: 1px solid var(--accent-bd); color: var(--accent);
-  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0), 0 0 0 0 rgba(217, 155, 82, 0);
-  transition: transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), box-shadow var(--t-slow);
+.nav-item.nav-brew.active .nav-pill,
+.nav-item.nav-brew.is-running .nav-pill {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent);
+  box-shadow: 0 4px 12px -4px var(--accent-bd);
 }
-.nav-item.nav-brew:hover { border-color: var(--accent); }
-.nav-item.nav-brew.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 4px 12px -4px var(--accent-bd); }
-.shell.brew-mode.brew-dark-active .nav-item.nav-brew { background: linear-gradient(180deg, #2b221c, #1e1814); border: 1px solid rgba(200, 141, 85, 0.42); color: #d6a16d; box-shadow: inset 0 1px 0 rgba(255, 240, 224, 0.06); }
-.shell.brew-mode.brew-dark-active .nav-item.nav-brew:hover { border-color: rgba(214, 161, 109, 0.65); color: #e6b98a; }
-.shell.brew-mode.brew-dark-active .nav-item.nav-brew.active { background: linear-gradient(135deg, #c88d55, #b47740); border-color: #d6a16d; color: #161210; box-shadow: 0 4px 12px -4px rgba(200, 141, 85, 0.45); }
+.nav-item.nav-brew.is-running { color: var(--accent); font-weight: 800; }
 #navBrewLabel.is-timer { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -0.02em; }
-.nav-item.nav-brew::after {
+.nav-item.nav-brew .nav-pill::after {
   content: ""; position: absolute; top: -30%; bottom: -30%; left: -80%; width: 55%;
-  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0.08) 68%, transparent 100%);
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.12) 32%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0.12) 68%, transparent 100%);
   transform: translateX(0) skewX(-18deg); opacity: 0; pointer-events: none;
   transition: opacity var(--t-slow), transform var(--t-slow);
 }
-.nav-item.nav-brew::before {
-  content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid rgba(217, 155, 82, 0.55);
-  opacity: 0; pointer-events: none;
-}
-.nav-item.nav-brew.is-running::before { animation: brewBtnPulse 2.8s var(--ease-out) 0.2s infinite; }
+.nav-item.nav-brew.is-running .nav-pill { animation: brewBtnPulse 2.8s var(--ease-out) 0.2s infinite; }
 .nav-item.nav-brew:active { transform: scale(0.95); transition-duration: var(--dur-fast); }
-.nav-item.nav-brew.is-running::after { opacity: 1; animation: brewLightSheen 2.8s var(--ease-out) 0.15s infinite; }
-.nav-item.nav-brew.active.is-running::after { background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0.56) 50%, rgba(255, 255, 255, 0.14) 68%, transparent 100%); }
+.nav-item.nav-brew.is-running .nav-pill::after { opacity: 1; animation: brewLightSheen 2.8s var(--ease-out) 0.15s infinite; }
 .ni-book-open { display: none; }
 .nav-item.is-pending .ni-book-body { display: none; }
 .nav-item.is-pending .ni-book-open { display: inline; }
-.nav-item.is-pending #navJournalLabel { font-weight: 800; letter-spacing: -0.015em; }
-.nav-item.is-pending:not(.active) {
-  overflow: hidden; background: var(--surface-2); border: 1px solid var(--accent-bd); color: var(--accent);
+.nav-item.is-pending #navJournalLabel { font-weight: 800; letter-spacing: -0.015em; color: var(--accent); }
+.nav-item.is-pending:not(.active) { color: var(--accent); }
+.nav-item.is-pending:not(.active) .nav-pill {
+  background: var(--accent-bg); color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-bd);
   animation: journalPendingBreathe 3.0s ease-in-out infinite;
-  transition: transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
 }
-.nav-item.is-pending:not(.active):hover { border-color: var(--accent); }
-.nav-item.is-pending:not(.active)::after {
+.nav-item.is-pending:not(.active) .nav-pill::after {
   content: ""; position: absolute; top: -25%; bottom: -25%; left: -75%; width: 48%;
-  background: linear-gradient(110deg, transparent, rgba(255, 240, 215, 0.24), transparent);
+  background: linear-gradient(110deg, transparent, rgba(255, 240, 215, 0.28), transparent);
   transform: translateX(0) skewX(-18deg); opacity: 0; pointer-events: none;
   animation: journalPendingSheen 3.4s var(--ease-out) infinite;
 }
-[data-theme="cappuccino"] .nav-item.is-pending:not(.active)::after {
-  background: linear-gradient(110deg, transparent, rgba(182, 104, 36, 0.18), transparent);
+[data-theme="cappuccino"] .nav-item.is-pending:not(.active) .nav-pill::after {
+  background: linear-gradient(110deg, transparent, rgba(182, 104, 36, 0.22), transparent);
 }
 .nav-ico { overflow: visible; }
 .nav-item.nav-anim .ni-cup-body { transform-origin: 10px 18px; animation: navCupRock 0.44s var(--ease-spring); }
@@ -518,10 +518,16 @@ textarea.input { min-height: 0; resize: vertical; }
   45% { opacity: 0.56; transform: translateY(-2px) scaleY(1.06); }
   100% { opacity: 0.12; transform: translateY(-5.5px) scaleY(0.92); }
 }
+@keyframes todayHeroSwap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 .today-hero {
   position: relative; overflow: hidden; border-color: var(--accent-bd);
   background: radial-gradient(circle at 92% 10%, color-mix(in srgb, var(--accent) 13%, transparent) 0%, transparent 56%), var(--surface);
+  transition: border-color var(--t-med), background var(--t-med);
 }
+.today-hero-content { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.today-hero-content.is-swapping { animation: todayHeroSwap 0.2s var(--ease-out) both; }
+.today-hero-switcher { width: 100%; }
+.today-hero-switcher:empty { display: none; }
 .today-hero[data-roast="light"] { background: radial-gradient(circle at 92% 10%, rgba(236, 178, 86, 0.14) 0%, transparent 56%), var(--surface); }
 .today-hero[data-roast="dark"] { background: radial-gradient(circle at 92% 10%, rgba(164, 92, 48, 0.16) 0%, transparent 56%), var(--surface); }
 .today-hero > :not(.today-v60-wm) { position: relative; z-index: 1; }
@@ -612,9 +618,6 @@ input[type="range"].rng::-moz-range-thumb {
   input[type="range"].rng::-webkit-slider-thumb { pointer-events: auto; width: 24px; height: 24px; touch-action: pan-x; }
   input[type="range"].rng::-moz-range-thumb { pointer-events: auto; width: 24px; height: 24px; touch-action: pan-x; }
 }
-.sliders-locked input[type="range"].rng { pointer-events: none !important; opacity: 0.42; }
-.sliders-locked input[type="range"].rng::-webkit-slider-thumb,
-.sliders-locked input[type="range"].rng::-moz-range-thumb { pointer-events: none !important; }
 
 .param-val { display: inline-flex; align-items: center; gap: 4px; transition: color var(--t-med); }
 .param-val[data-tone="ai"] { color: var(--ai); }
@@ -878,7 +881,31 @@ input[type="range"].rng::-moz-range-thumb {
   padding: 14px 10px; border-radius: 10px; background: var(--bg); border: 1px dashed var(--border);
   text-align: center; font-size: 11.5px; color: var(--muted);
 }
-@media (min-width: 520px) { #modalChart .modal-box { max-width: 560px; } #modalCalendar .modal-box { max-width: 540px; } }
+@media (min-width: 520px) { #modalCalendar .modal-box { max-width: 540px; } }
+#modalChart.chart-fullscreen { padding: 8px; align-items: center; }
+#modalChart.chart-fullscreen .modal-box {
+  width: min(96vw, 1080px); max-width: 96vw; height: min(92dvh, 640px); max-height: 92dvh;
+  border-radius: 18px; border: 1px solid var(--border); padding-bottom: 0;
+}
+#modalChart.chart-fullscreen .modal-box::before { display: none; }
+#modalChart.chart-fullscreen .modal-head { padding: 8px 14px; }
+#modalChart.chart-fullscreen .modal-body { padding: 10px 14px 12px; gap: 8px; }
+#modalChart.chart-fullscreen .chart-stage { flex: 1 1 auto; min-height: 0; }
+#modalChart.chart-fullscreen .hist-trend-svg { flex: 1 1 auto; min-height: 0; max-height: 100%; }
+@media (orientation: portrait) and (max-width: 768px) {
+  #modalChart.chart-fullscreen { padding: 0; overflow: hidden; }
+  #modalChart.chart-fullscreen .modal-box {
+    position: fixed; top: 50%; left: 50%;
+    width: 100dvh; max-width: 100dvh; height: 100vw; max-height: 100vw;
+    border-radius: 0; border: 0; margin: 0;
+    transform: translate(-50%, -50%) rotate(90deg);
+    padding: env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px) env(safe-area-inset-top, 0px);
+    animation: viewFade var(--t-med) backwards;
+  }
+  #modalChart.chart-fullscreen.is-closing .modal-box { animation: viewFadeOut var(--t-fast) forwards; }
+  #modalChart.chart-fullscreen .modal-head { padding: 7px 14px; }
+  #modalChart.chart-fullscreen .modal-body { padding: 8px 14px 10px; gap: 6px; }
+}
 
 /* Kalendarz parzeń i kofeiny */
 .cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1097,6 +1124,11 @@ input[type="range"].rng::-moz-range-thumb {
   transition: background-color var(--t-slow), border-color var(--t-slow);
 }
 .log-note-drawer { max-height: 220px; margin-top: 1px; }
+.log-pin-drawer { max-height: 150px; padding-top: 6px; border-top: 1px dashed var(--border); }
+.log-pin-drawer.is-collapsed { margin-top: -6px !important; }
+.log-card.is-compare { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-bd); }
+.compare-grid { display: grid; grid-template-columns: 78px 1fr 1fr auto; gap: 4px 8px; align-items: center; font-size: 11px; }
+.compare-grid > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .note-pill-btn {
   width: 24px; height: 22px; padding: 0; border-radius: 999px; font-size: 11.5px; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
@@ -1110,6 +1142,7 @@ input[type="range"].rng::-moz-range-thumb {
   content-visibility: auto; contain-intrinsic-size: auto 190px;
   transition: background-color var(--t-slow), border-color var(--t-slow), border-left-width var(--t-med), transform var(--dur-med) var(--ease-spring);
 }
+.coffee-card:nth-last-child(-n+2), .log-card:nth-last-child(-n+2) { content-visibility: visible; }
 .log-card > * { position: relative; z-index: 1; }
 .log-card::before {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
@@ -1131,9 +1164,8 @@ input[type="range"].rng::-moz-range-thumb {
 .btn-circle-xs { width: 30px; height: 30px; font-size: 13px; }
 .diag-dialed-toggle.active { background: var(--dialed-bg); border-color: var(--dialed-bd); color: var(--dialed); box-shadow: 0 0 0 1px var(--dialed-bd); }
 #journalDiagView:not(.hidden), #journalHistView:not(.hidden) { animation: viewEnter var(--t-med) both; }
-#tab-journal { padding-bottom: 132px; }
+#tab-journal { padding-bottom: 56px; }
 #tab-shelf.has-toolbar { padding-top: 156px; }
-#tab-shelf:not(.is-empty) #shelfList { padding-bottom: 76px; }
 #journalHistView { padding-top: 146px; }
 #journalHistView.no-toolbar { padding-top: 0; }
 #shelfTopDock, #histToolbar {
@@ -1179,17 +1211,12 @@ input[type="range"].rng::-moz-range-thumb {
 .journal-fab-menu.is-collapsed { margin-bottom: -8px; }
 .journal-fab-trigger, .recipe-fab-trigger { position: relative; background: var(--surface-2); color: var(--accent); border: 1.5px solid var(--accent-bd); font-size: 19px; font-weight: 800; }
 .journal-fab-trigger.open, .recipe-fab-trigger.open { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.recipe-fab-trigger.tone-ai:not(.open) { background: var(--ai); color: var(--on-ai); border-color: var(--ai); }
+.recipe-fab-trigger.tone-dialed:not(.open) { background: var(--dialed); color: var(--on-dialed); border-color: var(--dialed); }
+.recipe-fab-trigger.tone-fix:not(.open) { background: var(--fix); color: var(--on-fix); border-color: var(--fix); }
 .journal-fab-trigger.has-filter:not(.open) { border-color: var(--accent); box-shadow: var(--shadow), 0 0 0 2px var(--accent-bg); }
-.fab-status-dot {
-  position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%;
-  border: 2px solid var(--surface-2); pointer-events: none;
-  transition: opacity var(--t-fast), transform var(--t-spr);
-}
-.fab-status-dot.dialed { background: var(--dialed); }
-.fab-status-dot.fix { background: var(--fix); }
-.recipe-fab-trigger.open .fab-status-dot { opacity: 0; transform: scale(0.5); }
 .journal-fab-add, .shelf-fab-add { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); border: 1.5px solid var(--accent-bd); font-size: 24px; font-weight: 800; }
-.journal-fab-btn, .recipe-fab.lock { background: var(--surface-2); color: var(--muted); border: 1.5px solid var(--border-2); }
+.journal-fab-btn { background: var(--surface-2); color: var(--muted); border: 1.5px solid var(--border-2); }
 .journal-fab-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); border-color: var(--accent-bd); }
 
 /* Modale (Bottom Sheet na mobile, okno centralne >= 520px), motywy, toasty */
@@ -1361,7 +1388,7 @@ input[type="range"].rng::-moz-range-thumb {
 @keyframes dialedCardPulse { 0%, 100% { transform: scale(1); } 45% { transform: scale(0.988); } }
 @keyframes logCardEnter { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes logCardExit { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.96); } }
-@keyframes brewBtnPulse { 0%, 100% { opacity: 0; transform: scale(0.98); } 50% { opacity: 0.55; transform: scale(1.03); } }
+@keyframes brewBtnPulse { 0%, 100% { box-shadow: 0 4px 12px -4px var(--accent-bd), 0 0 0 0 rgba(217, 155, 82, 0); } 50% { box-shadow: 0 4px 14px -4px var(--accent-bd), 0 0 0 4px color-mix(in srgb, var(--accent) 26%, transparent); } }
 @keyframes brewLightSheen { 0% { transform: translateX(0) skewX(-18deg); opacity: 0; } 20%, 72% { opacity: 0.9; } 100% { transform: translateX(340%) skewX(-18deg); opacity: 0; } }
 @keyframes cupSteamRise { 0% { transform: translateY(4px); opacity: 0; } 35% { opacity: 0.42; } 75% { opacity: 0.22; } 100% { transform: translateY(-7px); opacity: 0; } }
 @keyframes v60FlowDown { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
@@ -1409,7 +1436,7 @@ input[type="range"].rng::-moz-range-thumb {
 #diagManualOpenBar.is-collapsed, #diagSaveCard.is-collapsed { margin-top: -10px !important; }
 #recCaffAlert { max-height: 120px; }
 #recCaffAlert.is-collapsed { margin-top: -6px !important; }
-.caff-extra-drawer { max-height: 360px; }
+.caff-extra-drawer { max-height: 560px; }
 .caff-extra-drawer.is-collapsed { margin-top: -8px !important; }
 #kg79CalibRow, #caffLimitRow, #caffBedtimeRow { max-height: 110px; }
 #manErr { max-height: 120px; }
@@ -1436,9 +1463,13 @@ input[type="range"].rng::-moz-range-thumb {
 #diagSaveCard { max-height: 760px; }
 #diagMilkMlWrap, #mLogMilkMlWrap { max-width: 96px; }
 #mLogFixSection { max-height: 260px; }
+#todayFreshAlert { max-height: 160px; }
+#todayFreshAlert.is-collapsed { margin-top: -10px !important; }
+#recWaterHint { max-height: 80px; }
+#recWaterHint.is-collapsed { margin-top: -6px !important; }
+#histCompareBox { animation: viewEnter var(--t-med) both; }
 #mLogFixSection.is-collapsed, #mLogManualSplitsSection.is-collapsed { margin-top: -12px !important; }
 
-.journal-fab-menu:not(.is-collapsed) .journal-fab-item:not(.hidden),
 .journal-fab-dock:not(.hidden) .journal-fab-trigger:not(.hidden),
 .journal-fab-dock:not(.hidden) > .journal-fab-add:not(.hidden),
 .recipe-fab-menu:not(.is-collapsed) .recipe-fab,
@@ -1448,13 +1479,11 @@ input[type="range"].rng::-moz-range-thumb {
 [data-prof-act="del-yes"], [data-prof-act="del-no"],
 #btnKg79BoostTemp:not(.hidden), #btnDiagCoarsenKg79:not(.hidden) { animation: popIn var(--dur-med) var(--ease-spring) both; }
 #brewStageDone:not(.hidden) { animation: viewEnter var(--t-med) both; }
-.journal-fab-menu:not(.is-collapsed) .journal-fab-item:nth-child(2) { animation-delay: 0.02s; }
-.recipe-fab-menu:not(.is-collapsed) .recipe-fab:nth-child(4) { animation-delay: 0.01s; }
-.recipe-fab-menu:not(.is-collapsed) .recipe-fab:nth-child(3) { animation-delay: 0.04s; }
-.recipe-fab-menu:not(.is-collapsed) .recipe-fab:nth-child(2) { animation-delay: 0.08s; }
-.recipe-fab-menu:not(.is-collapsed) .recipe-fab:nth-child(1) { animation-delay: 0.12s; }
+.recipe-fab-menu:not(.is-collapsed) .recipe-fab:nth-child(3) { animation-delay: 0.02s; }
+.recipe-fab-menu:not(.is-collapsed) .recipe-fab:nth-child(2) { animation-delay: 0.05s; }
+.recipe-fab-menu:not(.is-collapsed) .recipe-fab:nth-child(1) { animation-delay: 0.08s; }
 .brew-fab-dock:not(.hidden) .brew-fab-clear:nth-child(2) { animation-delay: 0.04s; }
-.recipe-fab-dock:not(.hidden) { animation: fabDockIn var(--dur-med) var(--ease-spring) both; }
+#shelfFabDock:not(.hidden), #journalFabDock:not(.hidden), .recipe-fab-dock:not(.hidden) { animation: fabDockIn var(--dur-med) var(--ease-spring) both; }
 .journal-bottom-dock:not(.hidden), .brew-bottom-dock:not(.hidden) { animation: dockSlideUp var(--t-med) both; }
 
 /* 8. POKRĘTŁO MIELENIA, FILIŻANKA SVG I PRESETY FAB */
@@ -1481,8 +1510,6 @@ input[type="range"].rng::-moz-range-thumb {
 }
 .grind-dial-dock:focus-visible { box-shadow: 0 0 0 2px var(--accent-bd); }
 .grind-dial-dock:active, .grind-dial-touchzone:active { cursor: grabbing; }
-.sliders-locked .grind-dial-dock { pointer-events: none; opacity: 0.45; cursor: not-allowed; }
-.sliders-locked .grind-dial-touchzone { pointer-events: none; }
 .grind-dial-svg { width: 142px; height: 222px; display: block; overflow: visible; pointer-events: none; }
 .grind-dial-touchzone { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; touch-action: auto; cursor: grab; z-index: 4; }
 .dial-rotor { transform-origin: 146px 114px; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -1534,7 +1561,6 @@ input[type="range"].rng::-moz-range-thumb {
 }
 .recipe-fab.selected { background: var(--fab-c); color: var(--fab-on); border-color: var(--fab-c); box-shadow: var(--shadow), 0 0 0 3px var(--fab-bd); }
 .recipe-fab.empty { background: color-mix(in srgb, var(--surface-2) 85%, var(--bg)); color: var(--muted); border: 1.5px solid var(--border); box-shadow: none; opacity: 0.72; }
-.recipe-fab.lock.locked { background: var(--dialed); color: var(--on-dialed); border-color: var(--dialed-bd); }
 
 .brew-fab-dock { bottom: calc(var(--nav-h) + 64px); flex-direction: row; align-items: center; justify-content: flex-end; gap: 9px; transition: bottom var(--t-fast); }
 .brew-fab-clear {
@@ -1617,6 +1643,48 @@ input[type="range"].rng::-moz-range-thumb {
   background: linear-gradient(155deg, var(--dialed-bg), var(--surface));
 }
 .cc-peer-share-btn { padding: 4px 8px; font-size: 11px; }
+.guide-sec { display: flex; flex-direction: column; gap: 8px; padding: 11px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
+.guide-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+  font-size: 11.5px; font-weight: 700; transition: transform var(--t-fast), border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+}
+.guide-pill:hover { border-color: var(--accent-bd); color: var(--text); }
+.guide-pill:active { transform: scale(0.95); }
+.guide-pill.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 800; }
+.guide-pill.active .guide-roast-dot { border-color: rgba(255, 255, 255, 0.55); }
+.guide-card {
+  display: flex; flex-direction: column; gap: 7px; padding: 10px 11px;
+  border-radius: 11px; border: 1px solid var(--border); background: var(--bg);
+}
+.guide-card > * { animation: viewFade var(--t-fast) both; }
+.guide-meters { display: flex; flex-direction: column; gap: 5px; }
+.guide-meter-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) 26px; align-items: center; gap: 8px; font-size: 11px; }
+.guide-meter-bar { height: 6px; border-radius: 99px; background: var(--track); overflow: hidden; }
+@keyframes guideBarGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes guidePulseGrow { from { transform: scaleY(0.15); opacity: 0.45; } to { transform: scaleY(1); opacity: 1; } }
+.guide-meter-fill { height: 100%; border-radius: 99px; background: var(--accent); transform-origin: left center; animation: guideBarGrow 0.28s var(--ease-out) both; }
+.guide-pulses { display: flex; align-items: flex-end; gap: 4px; height: 28px; padding-top: 4px; }
+.guide-pulse {
+  flex: 1; border-radius: 5px 5px 3px 3px; min-height: 7px;
+  background: var(--accent-bg); border: 1px solid var(--accent-bd);
+  transform-origin: center bottom; animation: guidePulseGrow 0.26s var(--ease-out) both;
+}
+.guide-pulse.is-bloom { background: var(--ai-bg); border-color: var(--ai-bd); }
+.guide-roast-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.24); }
+.guide-acc { border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); overflow: hidden; }
+.guide-acc-btn {
+  width: 100%; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 12px; font-weight: 800; color: var(--text); text-align: left;
+  transition: background-color var(--t-fast);
+}
+.guide-acc-btn:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.guide-acc-chev { font-size: 11px; color: var(--muted); flex-shrink: 0; transition: transform var(--t-fast); }
+.guide-acc.open .guide-acc-chev { transform: rotate(180deg); }
+.guide-acc-fold { max-height: 180px; }
+.guide-acc-body { padding: 0 12px 10px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+#guidePanelV60:not(.hidden), #guidePanelCoffee:not(.hidden) { animation: viewEnter var(--t-med) both; }
 .hidden { display: none !important; }
 </style>
 </head>
@@ -1682,6 +1750,7 @@ input[type="range"].rng::-moz-range-thumb {
     <symbol id="icoCalendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
     <symbol id="icoEye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="icoSwap" viewBox="0 0 24 24" stroke-width="2.1"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="icoArrowUp" viewBox="0 0 24 24" stroke-width="2.4"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
     <symbol id="appLogoArt" viewBox="0 0 512 512"><rect width="512" height="512" fill="#18120e"/></symbol>
   </defs>
 </svg>
@@ -1698,7 +1767,7 @@ input[type="range"].rng::-moz-range-thumb {
 <div id="appShell" class="shell">
   <!-- GÓRNY PASEK KONTEKSTOWY -->
   <header class="topbar">
-    <button id="btnLogoHome" type="button" data-open-modal="modalAbout" class="logo-btn" title="DripLab V60 — O aplikacji (v1.6)" aria-label="O aplikacji DripLab V60">
+    <button id="btnLogoHome" type="button" data-open-modal="modalAbout" class="logo-btn" title="DripLab V60 — O aplikacji (v1.7)" aria-label="O aplikacji DripLab V60">
       <svg width="36" height="36" viewBox="0 0 512 512" aria-hidden="true"><use href="#appLogoArt"/></svg>
     </button>
 
@@ -1776,10 +1845,11 @@ input[type="range"].rng::-moz-range-thumb {
   <main class="main">
     <!-- 1. DZIŚ -->
     <section id="tab-today" class="tab" aria-label="Dziś — przegląd dnia">
-      <div class="col" style="padding-bottom:16px">
+      <div class="col">
         <div id="todayHead" class="today-head"></div>
         <div id="todayPendingCard" class="card col-xs last-brew-card hidden" aria-label="Nieocenione poprzednie parzenie"></div>
         <div id="todayHeroCard" class="card col-xs today-hero"></div>
+        <div id="todayFreshAlert" class="card col-xs fold-box is-collapsed" aria-hidden="true" aria-label="Przypomnienie o świeżości kawy"></div>
         <div id="caffeineTodayCard" class="card col-xs caff-card hidden" aria-label="Dzisiejsza dawka kofeiny"></div>
         <div id="todayRecentCard" class="card col-xs hidden" aria-label="Ostatnie zapisane parzenie"></div>
       </div>
@@ -1802,7 +1872,7 @@ input[type="range"].rng::-moz-range-thumb {
         </div>
       </div>
 
-      <div id="recipeBody" class="col" style="padding-bottom:74px">
+      <div id="recipeBody" class="col">
         <div id="recHeroCard" class="card rec-hero-card col-xs" data-roast="medium">
           <div class="card-head ai-s gap8">
             <div class="min0 f1">
@@ -1885,9 +1955,11 @@ input[type="range"].rng::-moz-range-thumb {
               <span id="recLiveRatio" class="mono fs12 fw8 param-val" title="Bieżąca proporcja kawy do wody">1:15.6</span>
               <span id="recLiveCaff" class="caff-live mono hidden" title="Szacowana dawka kofeiny w tym parzeniu"></span>
             </div>
-            <button id="btnLockRatio" type="button" class="btn-icon btn-icon-sm" style="position:relative;z-index:2" title="Zablokuj ratio (dawka i woda przeliczają się proporcjonalnie)" aria-label="Zablokuj ratio" aria-pressed="false">
-              <svg id="lockRatioIcon" class="icon-svg" width="14" height="14" aria-hidden="true"><use href="#icoLock"/></svg>
-            </button>
+            <div class="wrap gap5 f0 ai-c" style="position:relative;z-index:2">
+              <button id="btnLockRatio" type="button" class="btn-icon btn-icon-sm" title="Zablokuj ratio (dawka i woda przeliczają się proporcjonalnie)" aria-label="Zablokuj ratio" aria-pressed="false">
+                <svg id="lockRatioIcon" class="icon-svg" width="14" height="14" aria-hidden="true"><use href="#icoLock"/></svg>
+              </button>
+            </div>
           </div>
           <div class="brew-params-split">
             <div class="brew-params-controls">
@@ -1904,7 +1976,7 @@ input[type="range"].rng::-moz-range-thumb {
                 </div>
                 <div id="rngWrapDose" class="rng-wrap">
                   <div class="rng-track"><div id="doseFill" class="rng-fill" style="width:32%"></div></div>
-                  <input id="doseSlider" type="range" min="10" max="35" step="0.5" value="18" class="rng" aria-label="Suwak dawki kawy" />
+                  <input id="doseSlider" type="range" min="10" max="30" step="0.5" value="18" class="rng" aria-label="Suwak dawki kawy" />
                 </div>
               </div>
 
@@ -1995,6 +2067,8 @@ input[type="range"].rng::-moz-range-thumb {
 
         <!-- 3 Okna ekstrakcji V60 -->
         <div class="card col">
+          <div id="recWaterHint" class="sub-xs lh14 fold-box is-collapsed" aria-hidden="true" style="padding-top:2px"></div>
+          <div class="hr"></div>
           <div id="aiSlidersHost" class="col"></div>
           <div id="kg79WarnBox" class="row-item col-xs fold-box is-collapsed warn-banner" aria-hidden="true">
             <strong class="fs12 c-warn"><i data-ico="icoAlert" data-s="13"></i> Granica pyłu KG79 (≥ 4 kliki)</strong>
@@ -2309,19 +2383,11 @@ input[type="range"].rng::-moz-range-thumb {
   </div>
 
   <div id="journalFabDock" class="journal-fab-dock hidden">
-    <button id="btnHistFilterFab" type="button" class="fab-circle recipe-fab-trigger shelf-filter-fab is-offscreen" title="Pokaż filtrowanie i sortowanie" aria-label="Pokaż filtrowanie i sortowanie" aria-hidden="true" tabindex="-1">
-      <i data-ico="icoFilter" data-s="19"></i>
+    <button id="btnHistFilterFab" type="button" class="fab-circle recipe-fab-trigger shelf-filter-fab is-offscreen" title="Przewiń do góry" aria-label="Przewiń do góry" aria-hidden="true" tabindex="-1">
+      <i data-ico="icoArrowUp" data-s="19"></i>
     </button>
-    <div id="journalFabMenu" class="journal-fab-menu is-collapsed" aria-hidden="true" role="group" aria-label="Akcje Historii">
-      <button id="btnAddLogModalMenu" type="button" class="fab-circle journal-fab-add journal-fab-item" title="Dodaj wpis parzenia do historii" aria-label="Dodaj wpis parzenia do historii">
-        <i data-ico="icoPlus" data-s="22"></i>
-      </button>
-      <button id="btnHistActiveCoffee" type="button" class="fab-circle journal-fab-btn journal-fab-item" title="Pokaż tylko aktywną kawę" aria-label="Pokaż tylko aktywną kawę" aria-pressed="false">
-        <i data-ico="icoCup" data-s="19"></i>
-      </button>
-    </div>
-    <button id="btnToggleJournalMenu" type="button" class="fab-circle journal-fab-trigger hidden" title="Akcje Historii" aria-label="Akcje Historii" aria-expanded="false" aria-controls="journalFabMenu">
-      <svg id="journalMenuIcon" class="icon-svg" width="20" height="20" aria-hidden="true"><use href="#icoDots"/></svg>
+    <button id="btnAddLogModalMenu" type="button" class="fab-circle journal-fab-add" title="Dodaj wpis parzenia do historii" aria-label="Dodaj wpis parzenia do historii">
+      <i data-ico="icoPlus" data-s="22"></i>
     </button>
   </div>
 
@@ -2356,8 +2422,8 @@ input[type="range"].rng::-moz-range-thumb {
   </div>
 
   <div id="shelfFabDock" class="recipe-fab-dock ai-c">
-    <button id="btnShelfFilterFab" type="button" class="fab-circle recipe-fab-trigger shelf-filter-fab is-offscreen" title="Pokaż filtrowanie i sortowanie" aria-label="Pokaż filtrowanie i sortowanie" aria-hidden="true" tabindex="-1">
-      <i data-ico="icoFilter" data-s="19"></i>
+    <button id="btnShelfFilterFab" type="button" class="fab-circle recipe-fab-trigger shelf-filter-fab is-offscreen" title="Przewiń do góry" aria-label="Przewiń do góry" aria-hidden="true" tabindex="-1">
+      <i data-ico="icoArrowUp" data-s="19"></i>
     </button>
     <button id="btnAddCoffeeTop" type="button" data-open-add="1" class="fab-circle shelf-fab-add" title="Dodaj nową kawę" aria-label="Dodaj nową kawę">
       <i data-ico="icoPlus" data-s="22"></i>
@@ -2369,11 +2435,9 @@ input[type="range"].rng::-moz-range-thumb {
       <button id="btnMatchProfile" type="button" class="fab-circle recipe-fab ai" title="Dopasuj do rekomendacji profilu" aria-label="Dopasuj do profilu"><i data-ico="icoSparkle" data-s="19"></i></button>
       <button id="btnMatchDialed" type="button" class="fab-circle recipe-fab dialed" title="Wczytaj mój wzorzec z historii" aria-label="Wczytaj mój wzorzec"><i data-ico="icoTarget" data-s="20"></i></button>
       <button id="btnMatchFix" type="button" class="fab-circle recipe-fab fix" title="Zastosuj sugerowaną korektę z ostatniego parzenia" aria-label="Zastosuj sugerowaną korektę"><i data-ico="icoBulb" data-s="19"></i></button>
-      <button id="btnLockSliders" type="button" class="fab-circle recipe-fab lock" title="Zablokuj suwaki" aria-label="Zablokuj suwaki"><i data-ico="icoUnlock" data-s="18"></i></button>
     </div>
     <button id="btnTogglePresetMenu" type="button" class="fab-circle recipe-fab-trigger" title="Szybkie presety" aria-label="Szybkie presety" aria-expanded="false" aria-controls="recipePresetMenu">
-      <svg id="presetMenuIcon" class="icon-svg" width="20" height="20" aria-hidden="true"><use href="#icoBolt"/></svg>
-      <span id="presetStatusDot" class="fab-status-dot hidden" aria-hidden="true"></span>
+      <svg id="presetMenuIcon" class="icon-svg" width="20" height="20" aria-hidden="true"><use href="#icoDots"/></svg>
     </button>
   </div>
 
@@ -2388,11 +2452,11 @@ input[type="range"].rng::-moz-range-thumb {
 
   <!-- DOLNA NAWIGACJA -->
   <nav class="bnav" aria-label="Nawigacja główna">
-    <button type="button" data-nav="today" class="nav-item active"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" y1="18" x2="22" y2="18"/><path class="ni-sun-dome" d="M7 18a5 5 0 0 1 10 0"/><line class="ni-ray ni-r1" x1="12" y1="5" x2="12" y2="9"/><line class="ni-ray ni-r2" x1="5.2" y1="9.2" x2="7.7" y2="11.7"/><line class="ni-ray ni-r3" x1="18.8" y1="9.2" x2="16.3" y2="11.7"/></svg><span>Dziś</span></button>
-    <button type="button" data-nav="shelf" class="nav-item"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" stroke-width="2.1" aria-hidden="true"><g class="ni-cup-body"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></g><line class="ni-steam ni-s1" x1="6" y1="2" x2="6" y2="5"/><line class="ni-steam ni-s2" x1="10" y1="2" x2="10" y2="5"/><line class="ni-steam ni-s3" x1="14" y1="2" x2="14" y2="5"/></svg><span>Półka</span></button>
-    <button type="button" data-nav="brew" id="navBrewBtn" class="nav-item nav-brew"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path class="ni-sw-crown" d="M9 2h6"/><g class="ni-sw-body"><circle cx="12" cy="13" r="8"/><path d="M19 5l1.5 1.5"/></g><path class="ni-sw-hand" d="M12 9v4l2.5 1.5"/></svg><span id="navBrewLabel">Parzenie</span></button>
-    <button type="button" data-nav="recipe" class="nav-item"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="3" x2="4" y2="21"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="20" y1="3" x2="20" y2="21"/><line class="ni-k1" x1="1" y1="14" x2="7" y2="14"/><line class="ni-k2" x1="9" y1="8" x2="15" y2="8"/><line class="ni-k3" x1="17" y1="16" x2="23" y2="16"/></svg><span>Receptura</span></button>
-    <button type="button" data-nav="journal" id="navJournalBtn" class="nav-item"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><g class="ni-book-body"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path class="ni-book-page" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></g><g class="ni-book-open"><path class="ni-open-l" d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path class="ni-open-r" d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></g></svg><span id="navJournalLabel">Dziennik</span></button>
+    <button type="button" data-nav="today" class="nav-item active"><span class="nav-pill"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" y1="18" x2="22" y2="18"/><path class="ni-sun-dome" d="M7 18a5 5 0 0 1 10 0"/><line class="ni-ray ni-r1" x1="12" y1="5" x2="12" y2="9"/><line class="ni-ray ni-r2" x1="5.2" y1="9.2" x2="7.7" y2="11.7"/><line class="ni-ray ni-r3" x1="18.8" y1="9.2" x2="16.3" y2="11.7"/></svg></span><span>Dziś</span></button>
+    <button type="button" data-nav="shelf" class="nav-item"><span class="nav-pill"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" stroke-width="2.1" aria-hidden="true"><g class="ni-cup-body"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></g><line class="ni-steam ni-s1" x1="6" y1="2" x2="6" y2="5"/><line class="ni-steam ni-s2" x1="10" y1="2" x2="10" y2="5"/><line class="ni-steam ni-s3" x1="14" y1="2" x2="14" y2="5"/></svg></span><span>Półka</span></button>
+    <button type="button" data-nav="brew" id="navBrewBtn" class="nav-item nav-brew"><span class="nav-pill"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path class="ni-sw-crown" d="M9 2h6"/><g class="ni-sw-body"><circle cx="12" cy="13" r="8"/><path d="M19 5l1.5 1.5"/></g><path class="ni-sw-hand" d="M12 9v4l2.5 1.5"/></svg></span><span id="navBrewLabel">Parzenie</span></button>
+    <button type="button" data-nav="recipe" class="nav-item"><span class="nav-pill"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="3" x2="4" y2="21"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="20" y1="3" x2="20" y2="21"/><line class="ni-k1" x1="1" y1="14" x2="7" y2="14"/><line class="ni-k2" x1="9" y1="8" x2="15" y2="8"/><line class="ni-k3" x1="17" y1="16" x2="23" y2="16"/></svg></span><span>Receptura</span></button>
+    <button type="button" data-nav="journal" id="navJournalBtn" class="nav-item"><span class="nav-pill"><svg class="icon-svg nav-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><g class="ni-book-body"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path class="ni-book-page" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></g><g class="ni-book-open"><path class="ni-open-l" d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path class="ni-open-r" d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></g></svg></span><span id="navJournalLabel">Dziennik</span></button>
   </nav>
 </div>
 
@@ -2668,7 +2732,7 @@ input[type="range"].rng::-moz-range-thumb {
     <div class="card-head modal-head">
       <div class="min0 f1">
         <h2 id="mSetT" class="fs16 fw8">Ustawienia i Kopia Zapasowa</h2>
-        <p class="sub-xs">Profile użytkowników, motyw, preferencje stopera, chmura i eksport JSON</p>
+        <p class="sub-xs">Profile użytkowników, wygląd i ekran, parzenie, kofeina, chmura i kopia JSON</p>
       </div>
       <button type="button" data-close-modal="modalSettings" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
     </div>
@@ -2710,14 +2774,21 @@ input[type="range"].rng::-moz-range-thumb {
       <div class="hr"></div>
 
       <div class="col-xs">
-        <div class="row"><span class="lbl">Wygląd i interfejs</span></div>
+        <div class="row"><span class="lbl">Wygląd i ekran</span></div>
         <div id="themeGrid" class="g3" role="radiogroup" aria-label="Wybór motywu"></div>
         <label class="row-item clickable mt4">
-          <div><strong class="fs13 db">Ciemny motyw w zakładce Parzenie</strong><span class="sub-xs">Niezależny stonowany motyw podczas pracy ze stoperem</span></div>
+          <div class="min0 f1"><strong class="fs13 db">Ciemny motyw w zakładce Parzenie</strong><span class="sub-xs">Niezależny stonowany motyw podczas pracy ze stoperem</span></div>
           <input id="tglBrewAlwaysDark" type="checkbox" checked class="chk-box" />
         </label>
         <label class="row-item clickable">
-          <div><strong class="fs13 db">Dymki powiadomień</strong><span class="sub-xs">Krótkie komunikaty u góry ekranu po wykonaniu akcji</span></div>
+          <div class="min0 f1">
+            <strong class="fs13 db">Blokuj wygaszanie ekranu</strong>
+            <span id="keepAwakeDesc" class="sub-xs">Ekran pozostaje włączony w całej aplikacji (w Stoperze blokada działa zawsze)</span>
+          </div>
+          <input id="tglKeepAwake" type="checkbox" class="chk-box" />
+        </label>
+        <label class="row-item clickable">
+          <div class="min0 f1"><strong class="fs13 db">Dymki powiadomień</strong><span class="sub-xs">Krótkie komunikaty u góry ekranu po wykonaniu akcji</span></div>
           <input id="tglToasts" type="checkbox" class="chk-box" />
         </label>
       </div>
@@ -2725,24 +2796,36 @@ input[type="range"].rng::-moz-range-thumb {
       <div class="hr"></div>
 
       <div class="col-xs">
-        <span class="lbl">Preferencje stopera V60</span>
+        <span class="lbl">Parzenie, młynek i woda</span>
         <label class="row-item clickable">
-          <div><strong class="fs13 db">Sygnał dźwiękowy etapów</strong><span class="sub-xs">Odliczanie 3-2-1 i dzwonek kolejnego zalania V60</span></div>
+          <div class="min0 f1"><strong class="fs13 db">Sygnał dźwiękowy etapów</strong><span class="sub-xs">Odliczanie 3-2-1 i dzwonek kolejnego zalania V60</span></div>
           <input id="tglSound" type="checkbox" checked class="chk-box" />
         </label>
         <label class="row-item clickable">
-          <div><strong class="fs13 db">Młynek De'Longhi KG79</strong><span class="sub-xs">Pokazuj przelicznik klików od MAX COARSE i podpowiedzi pod pył</span></div>
+          <div class="min0 f1"><strong class="fs13 db">Młynek De'Longhi KG79</strong><span class="sub-xs">Pokazuj przelicznik klików od MAX COARSE i podpowiedzi pod pył</span></div>
           <input id="tglKg79" type="checkbox" checked class="chk-box" />
         </label>
         <div id="kg79CalibRow" class="row-item fold-box">
           <div class="min0 f1">
             <strong class="fs13 db">Kalibracja mojego KG79</strong>
-            <span class="sub-xs">Przesuń punkt bazowy, jeśli Twój egzemplarz miele drobniej (−) lub grubiej (+)</span>
+            <span class="sub-xs">Korekta klików (− gdy Twój młynek miele drobniej, + gdy grubiej)</span>
           </div>
           <div class="wrap gap6 f0">
             <button id="btnKg79CalMinus" type="button" class="btn-icon btn-icon-sm" aria-label="Przesuń kalibrację w stronę COARSE">−</button>
             <strong id="kg79CalibVal" class="mono ta-c fs13" style="min-width:28px">0</strong>
             <button id="btnKg79CalPlus" type="button" class="btn-icon btn-icon-sm" aria-label="Przesuń kalibrację w stronę FINE">+</button>
+          </div>
+        </div>
+        <div class="row-item col-xs gap6 ai-s">
+          <div class="min0">
+            <strong class="fs13 db">Profil używanej wody</strong>
+            <span id="waterTypeDesc" class="sub-xs">Zbilansowana woda z dzbanka / filtra</span>
+          </div>
+          <div id="waterTypeSeg" class="g2 w100 gap6" role="radiogroup" aria-label="Profil wody do parzenia">
+            <button type="button" role="radio" aria-checked="false" data-water-type="filtered" class="btn btn-sec btn-sm">Filtrowana</button>
+            <button type="button" role="radio" aria-checked="false" data-water-type="soft" class="btn btn-sec btn-sm">Miękka</button>
+            <button type="button" role="radio" aria-checked="false" data-water-type="hard" class="btn btn-sec btn-sm">Twarda</button>
+            <button type="button" role="radio" aria-checked="false" data-water-type="diy" class="btn btn-sec btn-sm">Mineralna (DIY)</button>
           </div>
         </div>
       </div>
@@ -2752,7 +2835,7 @@ input[type="range"].rng::-moz-range-thumb {
       <div class="col-xs">
         <span class="lbl">Licznik kofeiny</span>
         <label class="row-item clickable">
-          <div><strong class="fs13 db">Śledzenie dawki kofeiny</strong><span class="sub-xs">Podgląd mg w Recepturze, Dzienniku i prognoza przed snem</span></div>
+          <div class="min0 f1"><strong class="fs13 db">Śledzenie dawki kofeiny</strong><span class="sub-xs">Podgląd mg w Recepturze, Dzienniku i prognoza przed snem</span></div>
           <input id="tglCaffeineEnabled" type="checkbox" checked class="chk-box" />
         </label>
         <div id="caffLimitRow" class="row-item fold-box">
@@ -2787,7 +2870,7 @@ input[type="range"].rng::-moz-range-thumb {
 
       <div class="col-xs">
         <div class="row">
-          <span class="lbl">Synchronizacja z GitHub (driplab-data.json)</span>
+          <span class="lbl">Synchronizacja z GitHub</span>
           <span id="ghModeTag" class="badge badge-muted mono">Lokalnie</span>
         </div>
         <div class="row-item">
@@ -2799,15 +2882,15 @@ input[type="range"].rng::-moz-range-thumb {
         </div>
         <div class="col-xs mt2 gap6">
           <div class="g2 gap6">
-            <input id="ghRepoInput" type="text" placeholder="użytkownik/repozytorium" class="input mono fs11" autocomplete="off" />
-            <input id="ghPathInput" type="text" value="driplab-data.json" placeholder="driplab-data.json" class="input mono fs11" autocomplete="off" />
+            <input id="ghRepoInput" type="text" placeholder="użytkownik/repozytorium" aria-label="Repozytorium GitHub" class="input mono fs11" autocomplete="off" />
+            <input id="ghPathInput" type="text" value="driplab-data.json" placeholder="driplab-data.json" aria-label="Ścieżka pliku JSON w repozytorium" class="input mono fs11" autocomplete="off" />
           </div>
           <div class="row gap6">
-            <input id="ghTokenInput" type="password" placeholder="GitHub Personal Access Token (github_pat_...)" class="input mono fs11 f1" autocomplete="off" />
+            <input id="ghTokenInput" type="password" placeholder="GitHub Personal Access Token (github_pat_...)" aria-label="GitHub Personal Access Token" class="input mono fs11 f1" autocomplete="off" />
             <button id="btnSaveGhSync" type="button" class="btn btn-primary btn-sm">Połącz</button>
           </div>
           <div class="row gap6" style="flex-wrap:wrap">
-            <span class="sub-xs f1" style="min-width:160px">Token zapisywany jest wyłącznie lokalnie w przeglądarce telefonu.</span>
+            <span class="sub-xs f1" style="min-width:160px">Token zapisywany jest wyłącznie lokalnie w tej przeglądarce.</span>
             <div class="wrap gap5 f0">
               <button id="btnPullGhNow" type="button" class="btn btn-ghost btn-sm hidden"><i data-ico="icoDownload" data-s="12"></i> Pobierz z GitHub</button>
               <button id="btnClearGhSync" type="button" class="btn btn-ghost btn-sm hidden c-bad">Odłącz</button>
@@ -2819,7 +2902,7 @@ input[type="range"].rng::-moz-range-thumb {
       <div class="hr"></div>
 
       <div class="col-xs">
-        <span class="lbl">Kopia zapasowa (Półka + Dziennik + Wzorce)</span>
+        <span class="lbl">Kopia zapasowa (Profile, Półka, Dziennik i Ustawienia)</span>
         <button id="btnShareBackup" type="button" class="btn btn-primary w100"><i data-ico="icoShare" data-s="15"></i> Udostępnij plik / Zapisz jako...</button>
         <div class="g2">
           <button id="btnDownloadJson" type="button" class="btn btn-sec btn-sm"><i data-ico="icoDownload" data-s="13"></i> Pobierz .json</button>
@@ -2853,7 +2936,7 @@ input[type="range"].rng::-moz-range-thumb {
         <div class="min0 f1">
           <div class="wrap gap6">
             <h2 id="mAboutT" class="fs16 fw8">DripLab V60</h2>
-            <span class="badge badge-acc mono">Wersja 1.6</span>
+            <span class="badge badge-acc mono">Wersja 1.7</span>
           </div>
           <p class="sub-xs mt2">Osobisty asystent parzenia przelewowego</p>
         </div>
@@ -2873,19 +2956,125 @@ input[type="range"].rng::-moz-range-thumb {
       </div>
       <div class="row-item col-xs gap6 ai-s">
         <div class="row w100">
-          <span class="lbl c-acc"><i data-ico="icoSparkle" data-s="11"></i> Co nowego w wersji 1.6</span>
-          <span class="badge badge-acc mono fs9">v1.5 → v1.6</span>
+          <span class="lbl c-acc"><i data-ico="icoSparkle" data-s="11"></i> Co nowego w wersji 1.7</span>
+          <span class="badge badge-acc mono fs9">v1.6 → v1.7</span>
         </div>
         <ul class="val-list c-txt lh14" style="margin:0 0 0 16px;gap:4px">
-          <li><strong>Profile użytkowników i wspólna półka:</strong> obsługa wielu profili z własnymi ustawieniami, motywem i dziennikiem, prywatne lub wspólne kawy oraz dzielenie się wzorcami z obsługą GitHub Sync.</li>
-          <li><strong>Kalendarz i rozbudowane wykresy:</strong> nowe okno Kalendarza parzeń, kofeiny i świeżości ziaren oraz wykresy z trybami <em>Ekstrakcja</em>, <em>Dial-in</em>, <em>Kofeina</em> i <em>Statystyki</em>.</li>
-          <li><strong>Karta kawy i zapas paczki:</strong> znak wodny spirali V60, stały dolny panel akcji oraz szybka edycja zapasu paczki bezpośrednio na Karcie kawy.</li>
-          <li><strong>Płynniejszy interfejs i wydajność:</strong> stos okien przy edycji z Karty kawy i Kalendarza, spójne ikony SVG, dopracowane kolory w Recepturze oraz optymalizacja suwaków i zapisu stanu.</li>
+          <li><strong>Interaktywny Podręcznik V60 i kawy:</strong> nowe okno nad interfejsem z zakładkami <em>Technika V60</em> (budowa stożka, etapy parzenia, porównywarka metod zalewania, kompas smaku) oraz <em>Świat kawy</em> (skala palenia, obróbki, ściągawka zakupowa, woda i ratio).</li>
+          <li><strong>Historia, kofeina i wykresy:</strong> porównanie dwóch parzeń (<em>A vs B</em>), przypinanie wpisów z historii do innych profili, poziomy tryb pełnoekranowy wykresu oraz godzina i edycja spożytej kofeiny poza V60.</li>
+          <li><strong>Zapas paczki, woda i Receptura:</strong> szacowanie dni zapasu (<code>~X dni</code>), baner świeżości ziarna na „Dziś”, profil wody w Ustawieniach, uproszczone menu presetów z kolorowaniem całego przycisku, przyciski „do góry” oraz wybór rodzaju mleka dopiero przy zapisie parzenia.</li>
+          <li><strong>Nowa belka, ekran i płynność:</strong> odświeżony dolny pasek z kapsułkami pod ikonami, stałe kolory belek w motywie Cappuccino podczas Parzenia, blokada wygaszania ekranu (suwak globalny + zawsze aktywna w Stoperze) oraz dopracowane animacje i porządek w Ustawieniach.</li>
         </ul>
       </div>
       <div class="row-item col-xs gap4">
         <span class="lbl">O aplikacji</span>
         <p class="muted lh14">DripLab V60 to autorski asystent parzenia przelewowego Hario V60 z obsługą profili ziaren JSON, przelicznikiem młynka De'Longhi KG79, stoperem etapów oraz dziennikiem smakowym.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3B: PODRĘCZNIK V60 I ŚWIAT KAWY -->
+<div id="modalGuide" class="modal-bg hidden" role="dialog" aria-modal="true" aria-labelledby="mGuideT">
+  <div class="modal-box" style="max-width:500px">
+    <div class="card-head modal-head">
+      <div class="min0 f1">
+        <h2 id="mGuideT" class="fs16 fw8 trunc">Podręcznik V60 i kawy</h2>
+        <p class="sub-xs">Dlaczego tak parzymy, jak działają metody i jak wybierać ziarna</p>
+      </div>
+      <button type="button" data-close-modal="modalGuide" class="btn-icon btn-icon-sm" aria-label="Zamknij"><i data-ico="icoClose" data-s="15"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="seg" role="tablist" aria-label="Dział podręcznika">
+        <button id="guideTabV60" type="button" role="tab" aria-selected="true" class="seg-btn active">Technika V60</button>
+        <button id="guideTabCoffee" type="button" role="tab" aria-selected="false" class="seg-btn">Świat kawy</button>
+      </div>
+
+      <div id="guidePanelV60" class="col">
+        <div class="guide-sec">
+          <div class="row"><span class="lbl c-acc">1. Stożek V60 — kliknij element</span><span class="sub-xs">Dlaczego ta budowa działa</span></div>
+          <div class="guide-pills" role="group" aria-label="Anatomia stożka V60">
+            <button type="button" data-guide-cone="angle" class="guide-pill active" aria-pressed="true">Kąt 60°</button>
+            <button type="button" data-guide-cone="ribs" class="guide-pill" aria-pressed="false">Spiralne żeberka</button>
+            <button type="button" data-guide-cone="hole" class="guide-pill" aria-pressed="false">Duży otwór</button>
+          </div>
+          <p id="guideConeTip" class="sub-xs c-txt lh14"></p>
+          <div class="hr"></div>
+          <span class="lbl c-acc">Etapy parzenia — kliknij krok</span>
+          <div class="guide-pills" role="group" aria-label="Etapy parzenia V60">
+            <button type="button" data-guide-stage="filter" class="guide-pill active" aria-pressed="true">1. Filtr</button>
+            <button type="button" data-guide-stage="bloom" class="guide-pill" aria-pressed="false">2. Bloom</button>
+            <button type="button" data-guide-stage="pour" class="guide-pill" aria-pressed="false">3. Zalewanie</button>
+            <button type="button" data-guide-stage="draw" class="guide-pill" aria-pressed="false">4. Spływ</button>
+          </div>
+          <div id="guideV60Stage" class="guide-card" aria-live="polite"></div>
+        </div>
+
+        <div class="guide-sec">
+          <span class="lbl c-acc">2. Porównywarka metod zalewania</span>
+          <div class="guide-pills" role="group" aria-label="Metody zalewania">
+            <button type="button" data-guide-pour="two" class="guide-pill active" aria-pressed="true">2 zalania</button>
+            <button type="button" data-guide-pour="three" class="guide-pill" aria-pressed="false">3 zalania</button>
+            <button type="button" data-guide-pour="four_six" class="guide-pill" aria-pressed="false">Metoda 4:6</button>
+            <button type="button" data-guide-pour="single" class="guide-pill" aria-pressed="false">Ciągłe</button>
+          </div>
+          <div id="guidePourCard" class="guide-card" aria-live="polite"></div>
+        </div>
+
+        <div class="guide-sec">
+          <span class="lbl c-acc">3. Kompas smaku — co czujesz w filiżance?</span>
+          <div class="guide-pills" role="group" aria-label="Diagnoza smaku">
+            <button type="button" data-guide-taste="sour" class="guide-pill active" aria-pressed="true">Kwaśna / wodnista</button>
+            <button type="button" data-guide-taste="bitter" class="guide-pill" aria-pressed="false">Gorzka / cierpka</button>
+            <button type="button" data-guide-taste="flat" class="guide-pill" aria-pressed="false">Płaska / kredowa</button>
+            <button type="button" data-guide-taste="clog" class="guide-pill" aria-pressed="false">Zatyka się</button>
+          </div>
+          <div id="guideTasteCard" class="guide-card" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div id="guidePanelCoffee" class="col hidden">
+        <div class="guide-sec">
+          <span class="lbl c-acc">1. Skala palenia pod drip V60</span>
+          <div class="guide-pills" role="group" aria-label="Stopień palenia">
+            <button type="button" data-guide-roast="light" class="guide-pill active" aria-pressed="true"><span class="guide-roast-dot" style="background:#c8874b"></span>Jasne</button>
+            <button type="button" data-guide-roast="med_light" class="guide-pill" aria-pressed="false"><span class="guide-roast-dot" style="background:#a36535"></span>Śr.-jasne</button>
+            <button type="button" data-guide-roast="medium" class="guide-pill" aria-pressed="false"><span class="guide-roast-dot" style="background:#754422"></span>Średnie</button>
+            <button type="button" data-guide-roast="dark" class="guide-pill" aria-pressed="false"><span class="guide-roast-dot" style="background:#3e2313"></span>Ciemne</button>
+          </div>
+          <div id="guideRoastCard" class="guide-card" aria-live="polite"></div>
+        </div>
+
+        <div class="guide-sec">
+          <span class="lbl c-acc">2. Obróbka ziarna a charakter naparu</span>
+          <div class="guide-pills" role="group" aria-label="Obróbka ziarna">
+            <button type="button" data-guide-proc="washed" class="guide-pill active" aria-pressed="true">Myta</button>
+            <button type="button" data-guide-proc="natural" class="guide-pill" aria-pressed="false">Natural</button>
+            <button type="button" data-guide-proc="honey" class="guide-pill" aria-pressed="false">Honey</button>
+            <button type="button" data-guide-proc="anaerobic" class="guide-pill" aria-pressed="false">Anaerobic</button>
+          </div>
+          <div id="guideProcCard" class="guide-card" aria-live="polite"></div>
+        </div>
+
+        <div class="col-xs gap6">
+          <span class="lbl c-acc">3. Ściągawka: zakup, woda i ratio</span>
+          <div class="guide-acc">
+            <button type="button" class="guide-acc-btn" aria-expanded="false"><span>Data palenia zamiast „terminu przydatności”</span><span class="guide-acc-chev" aria-hidden="true">▾</span></button>
+            <div class="guide-acc-fold fold-box is-collapsed" aria-hidden="true"><div class="guide-acc-body">Ziarna V60 smakują najlepiej <strong>7–42 dni po paleniu</strong>. Kawa młodsza niż 5 dni ma dużo CO₂, które blokuje wodę i daje chaotyczny smak; po ok. 8 tygodniach aromaty szybko słabną.</div></div>
+          </div>
+          <div class="guide-acc">
+            <button type="button" class="guide-acc-btn" aria-expanded="false"><span>Na co patrzeć na paczce (etykieta i ziarno)</span><span class="guide-acc-chev" aria-hidden="true">▾</span></button>
+            <div class="guide-acc-fold fold-box is-collapsed" aria-hidden="true"><div class="guide-acc-body">Szukaj opisu <strong>Filter / Przelew</strong>, wysokości uprawy <strong>&gt; 1400 m n.p.m.</strong> (wyższa gęstość i więcej owoców/kwiatów) oraz paczki z <strong>zaworkiem jednokierunkowym</strong> w całości (bez mielenia fabrycznego).</div></div>
+          </div>
+          <div class="guide-acc">
+            <button type="button" class="guide-acc-btn" aria-expanded="false"><span>Woda — dlaczego stanowi 98% smaku</span><span class="guide-acc-chev" aria-hidden="true">▾</span></button>
+            <div class="guide-acc-fold fold-box is-collapsed" aria-hidden="true"><div class="guide-acc-body">Zbyt twarda woda (kamień w czajniku) neutralizuje kwasowość i zostawia kredowy posmak. Używaj wody filtrowanej lub miękkiej źródlanej (~50–90 ppm TDS).</div></div>
+          </div>
+          <div class="guide-acc">
+            <button type="button" class="guide-acc-btn" aria-expanded="false"><span>Jak szybko dobrać proporcję (Ratio)</span><span class="guide-acc-chev" aria-hidden="true">▾</span></button>
+            <div class="guide-acc-fold fold-box is-collapsed" aria-hidden="true"><div class="guide-acc-body"><code>1:14–1:15</code> daje gęsty, wyrazisty napar; <code>1:15.5–1:16.5</code> to złoty środek V60; <code>1:17+</code> daje lekką, herbacianą słodycz (np. 18 g kawy → 270–300 ml wody).</div></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2922,15 +3111,21 @@ input[type="range"].rng::-moz-range-thumb {
   const LS_ACTIVE_PROFILE = 'driplab_v60_active_profile_v1';
 
   const PROFILE_COLORS = ['#c97b36', '#4f8a6e', '#5878a8', '#b5566a', '#8c6bb1', '#b88b32', '#3f8f9b'];
-  const BOOL_SETTINGS = ['sound', 'toasts', 'brewAlwaysDark', 'slidersLocked', 'ratioLocked', 'kg79Enabled', 'swManualMode', 'caffeineEnabled'];
+  const BOOL_SETTINGS = ['sound', 'toasts', 'brewAlwaysDark', 'keepAwakeGlobal', 'ratioLocked', 'kg79Enabled', 'swManualMode', 'caffeineEnabled'];
   const DEFAULT_SETTINGS = () => ({
-    sound: true, toasts: false, brewAlwaysDark: true, slidersLocked: false, ratioLocked: false,
-    kg79Enabled: true, kg79Offset: 0, swManualMode: false,
+    sound: true, toasts: false, brewAlwaysDark: true, keepAwakeGlobal: false, ratioLocked: false,
+    kg79Enabled: true, kg79Offset: 0, swManualMode: false, waterType: 'filtered',
     caffeineEnabled: true, caffeineDailyLimit: 400, bedtime: '23:00',
   });
+  const WATER_TYPES = {
+    filtered: { label: 'Filtrowana', desc: 'Zbilansowana woda z dzbanka / filtra', hint: '' },
+    soft: { label: 'Miękka', desc: 'Podkreśla owocową kwasowość i lekkość', hint: 'Miękka woda podbija owocową kwasowość i czystość naparu.' },
+    hard: { label: 'Twarda', desc: 'Może tłumić aromat — warto parzyć nieco cieplej', hint: 'Twarda woda spłaszcza kwasowość — rozważ wodę filtrowaną lub +1–2°C.' },
+    diy: { label: 'Mineralna (DIY)', desc: 'Zmineralizowana pod przelewy — optymalny bufor', hint: 'Woda mineralizowana (DIY): stabilny bufor pod jasne ziarna V60.' },
+  };
 
   const LIMITS = {
-    dose: [10, 35], logDose: [5, 60], water: [50, 1200], ratio: [8, 25],
+    dose: [10, 30], logDose: [5, 60], water: [50, 1200], ratio: [8, 25],
     temp: [84, 99], grindUm: [450, 1050], milk: [0, 250], logMilk: [0, 300],
     kg79Clicks: [0, 15], kg79Offset: [-2, 2],
   };
@@ -3127,13 +3322,14 @@ input[type="range"].rng::-moz-range-thumb {
     settings: DEFAULT_SETTINGS(),
     search: '', filter: 'all', roasterFilter: 'all', sort: 'fav', shelfToolbarMin: false, histToolbarMin: false,
     histSearch: '', histRoasterFilter: 'all', histSort: 'newest',
-    stratOpen: false, chkTipsOpen: false, presetMenuOpen: false, journalMenuOpen: false, histTrendOpen: null, caffExtraOpen: false,
+    stratOpen: false, chkTipsOpen: false, presetMenuOpen: false, histTrendOpen: null, caffExtraOpen: false, editingCaffExtraId: null,
     histChartMode: 'extract', histChartMetric: 'grind', histChartRange: 12, histChartCaffDays: 14,
     histChartSelectedLogId: null, histChartSelectedDay: null, histChartModalOpen: false,
     calOpen: false, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(),
     calSelectedKey: null, calAnimDir: 0, modalLogPresetDateKey: null,
     chk: {}, stars: 0, saveAsDialed: false, diagSharePct: 100, modalLogStars: 0, modalLogDialed: false, modalLogFixResult: 'none', modalLogSharePct: 100,
     pendingFixId: null, delLogId: null, diagSaveOpen: false,
+    dismissedFreshAlert: false, histCompareMode: false, histCompareIds: [],
     coffeeCardId: null, coffeeCardContext: null, coffeeCardDelAsk: false, coffeeCardBagEdit: false,
     swRun: false, swAccMs: 0, swStart: null, swInt: null, swChimedIdx: -1, swTickKey: null,
     swManualIdx: 0, swManualStageStartSec: 0, swManualRemindedIdx: -1, swManualSplits: [], swPreviewIdx: 0,
@@ -4061,6 +4257,7 @@ input[type="range"].rng::-moz-range-thumb {
     }
     if (raw.caffeineDailyLimit != null) out.caffeineDailyLimit = normCaffLimit(raw.caffeineDailyLimit);
     if (raw.bedtime) out.bedtime = normBedtime(raw.bedtime);
+    if (typeof raw.waterType === 'string' && WATER_TYPES[raw.waterType]) out.waterType = raw.waterType;
     return out;
   }
 
@@ -4400,6 +4597,18 @@ input[type="range"].rng::-moz-range-thumb {
     return { rem, bagGrams: coffee.bagGrams, dose, pctLeft, cupsLeft, isEmpty, isLow, isWarn };
   }
 
+  function estimateBagDaysLeft(bag) {
+    if (!bag || !(bag.cupsLeft > 0) || !state.logs.length) return null;
+    const cutoff = Date.now() - 14 * 86400000;
+    let cnt14 = 0;
+    for (const l of state.logs) {
+      if ((Number(l.createdAt) || 0) >= cutoff) cnt14++;
+    }
+    if (cnt14 < 3) return null;
+    const days = Math.max(1, Math.round(bag.cupsLeft / (cnt14 / 14)));
+    return days <= 60 ? days : null;
+  }
+
   function deductCoffeeBagStock(coffee, dose) {
     if (!coffee || !(coffee.bagGrams > 0)) return null;
     const cur = coffee.remainingGrams != null ? coffee.remainingGrams : coffee.bagGrams;
@@ -4468,14 +4677,14 @@ input[type="range"].rng::-moz-range-thumb {
       hasItems: () => state.coffees.length > 0,
       hasFilter: () => Boolean(state.search.trim() || state.filter !== 'all' || state.roasterFilter !== 'all'),
       minKey: 'shelfToolbarMin', dockId: 'shelfTopDock', barId: 'shelfToolbar',
-      viewId: 'tab-shelf', fabId: 'btnShelfFilterFab', listId: 'shelfList', extraReserveH: 124, isTabView: true,
+      viewId: 'tab-shelf', fabId: 'btnShelfFilterFab', listId: 'shelfList', extraReserveH: 96, isTabView: true,
     },
     hist: {
       isVisible: () => state.tab === 'journal' && state.journalSub === 'hist',
       hasItems: () => state.logs.length > 0,
       hasFilter: () => Boolean(state.histSearch.trim() || state.histFilter !== 'all' || state.histRoasterFilter !== 'all'),
       minKey: 'histToolbarMin', dockId: 'histToolbar', barId: 'histToolbar',
-      viewId: 'journalHistView', fabId: 'btnHistFilterFab', listId: 'historyList', extraReserveH: 188, isTabView: false,
+      viewId: 'journalHistView', fabId: 'btnHistFilterFab', listId: 'historyList', extraReserveH: 148, isTabView: false,
     },
   };
   const toolbarLocks = { shelf: 0, hist: 0 };
@@ -4541,7 +4750,6 @@ input[type="range"].rng::-moz-range-thumb {
     if (fabEl) {
       show(fabEl, hasToolbar);
       fabEl.classList.toggle('is-offscreen', !isMin);
-      fabEl.classList.toggle('has-filter', cfg.hasFilter());
       fabEl.setAttribute('aria-hidden', String(!isMin));
       fabEl.tabIndex = isMin ? 0 : -1;
     }
@@ -4642,6 +4850,7 @@ input[type="range"].rng::-moz-range-thumb {
       }
       if (id === 'modalPendingBrew') pendingBrewProceedAction = null;
       if (id === 'modalChart') {
+        el.classList.remove('chart-fullscreen');
         state.histChartModalOpen = false;
         refreshHistoryChartOnly(false);
       }
@@ -4660,6 +4869,7 @@ input[type="range"].rng::-moz-range-thumb {
         state.editingProfileId = null;
         state.delProfileAskId = null;
         setFoldOpen('profileAddForm', false);
+        setFoldOpen('pasteJsonPanel', false);
       }
       if (!hasOpenModal()) {
         document.body.style.overflow = '';
@@ -4724,19 +4934,24 @@ input[type="range"].rng::-moz-range-thumb {
     } catch (e) {}
   }
 
-  let wakeLockSentinel = null;
+  let wakeLockSentinel = null, wakeLockPending = false;
+  const shouldHoldWakeLock = () => Boolean(state.settings.keepAwakeGlobal || state.swRun || (state.tab === 'brew' && state.brewSub === 'sw'));
   async function syncWakeLock() {
+    if (wakeLockPending) return;
+    wakeLockPending = true;
     try {
-      if (state.swRun && document.visibilityState === 'visible' && 'wakeLock' in navigator) {
+      if (shouldHoldWakeLock() && document.visibilityState === 'visible' && 'wakeLock' in navigator) {
         if (!wakeLockSentinel) {
           wakeLockSentinel = await navigator.wakeLock.request('screen');
-          wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+          wakeLockSentinel?.addEventListener?.('release', () => { wakeLockSentinel = null; });
         }
       } else if (wakeLockSentinel) {
         await wakeLockSentinel.release();
         wakeLockSentinel = null;
       }
-    } catch (e) {}
+    } catch (e) {} finally {
+      wakeLockPending = false;
+    }
   }
 
   /* 4. SYNCHRONIZACJA Z GITHUB I LOCALSTORAGE */
@@ -5582,12 +5797,11 @@ input[type="range"].rng::-moz-range-thumb {
     const total = getWater(c), p = c.params;
     const kgMode = Boolean(state.settings.kg79Enabled);
     const milkOn = hasMilk(p);
-    const key = `${c.id}|${total}|${p.dose}|${c.roastLevel}|${p.profile}|${kgMode ? 1 : 0}|${milkOn ? `${p.milkType}:${p.milkMl}` : ''}`;
+    const key = `${c.id}|${total}|${p.dose}|${c.roastLevel}|${p.profile}|${kgMode ? 1 : 0}|${milkOn ? p.milkMl : ''}`;
     if (key === stagesCacheKey && stagesCacheVal) return stagesCacheVal;
 
     const bloomW = Math.min(Math.round(p.dose * 2.7), Math.round(total * 0.28));
     const bSec = c.roastLevel === 'light' ? 45 : 35, dd = 40;
-    const milkShort = milkOn ? getMilkShort(p.milkType) : '';
     const mk = (name, start, end, target, delta, pour, cone, c0, c1, tip) => ({ name, start, end, target, delta, pour, cone, c0, c1, tip });
 
     let list;
@@ -5647,10 +5861,10 @@ input[type="range"].rng::-moz-range-thumb {
       const cap = clamp(total / (total + p.milkMl * 2.2), 0.48, 0.66);
       list.forEach((s) => { s.c0 = +(s.c0 * cap).toFixed(3); s.c1 = +(s.c1 * cap).toFixed(3); });
       const ddStage = list[list.length - 1];
-      ddStage.tip = `Pozwól wodzie swobodnie spłynąć z V60 (bez zakręcania dripperem). Podgrzej lub spień ${p.milkMl} ml mleka (${milkShort}).`;
+      ddStage.tip = `Pozwól wodzie swobodnie spłynąć z V60 (bez zakręcania dripperem). Podgrzej lub spień ${p.milkMl} ml mleka.`;
       list.push({
-        ...mk('Dolej mleko', ddStage.end, ddStage.end + 15, total, p.milkMl, false, 0, cap, 0.98, `Zdejmij dripper V60, zakręć serwerem i wlej ${p.milkMl} ml mleka (${milkShort}) do gotowej kawy.`),
-        isMilk: true, milkMl: p.milkMl, milkShort, cone0: 0, conePeak: 0, cone1: 0,
+        ...mk('Dolej mleko', ddStage.end, ddStage.end + 15, total, p.milkMl, false, 0, cap, 0.98, `Zdejmij dripper V60, zakręć serwerem i wlej ${p.milkMl} ml mleka do gotowej kawy.`),
+        isMilk: true, milkMl: p.milkMl, cone0: 0, conePeak: 0, cone1: 0,
       });
     }
     stagesCacheKey = key; stagesCacheVal = list;
@@ -5753,7 +5967,7 @@ input[type="range"].rng::-moz-range-thumb {
         wCard.classList.toggle('milk-stage', isMilkCard);
         const lblEl = $('stWeightLbl');
         if (cur.isMilk) {
-          lblEl.classList.remove('hidden'); lblEl.innerHTML = `${ICONS.milk} ${esc(cur.milkShort.toUpperCase())}`;
+          lblEl.classList.remove('hidden'); lblEl.innerHTML = `${ICONS.milk} MLEKO`;
           $('stWeightNum').textContent = `+${cur.milkMl}`; $('stWeightUnit').textContent = 'ml';
           show('stWeightDelta', false);
         } else {
@@ -5936,7 +6150,8 @@ input[type="range"].rng::-moz-range-thumb {
       swFinishGreeting: '', swExtractionSec: null, capturedWater: null, capturedMilkMl: null,
     });
     swPrev.fin = null;
-    renderStopwatch(true);
+    if (state.tab === 'brew' && state.brewSub === 'sw') renderStopwatch(true);
+    else state.dirty.brew = true;
     if (notify) toast('Stoper wyzerowany.', 'info');
   }
 
@@ -6053,10 +6268,12 @@ input[type="range"].rng::-moz-range-thumb {
         primaryHtml: '<button type="button" data-act="open-add" class="btn btn-primary btn-lg w100">+ Dodaj pierwszą kawę</button>',
         secHtml: '<button type="button" data-act="import-json" class="btn btn-ghost btn-sm"><svg class="icon-svg" width="13" height="13" aria-hidden="true"><use href="#icoUpload"/></svg> Importuj kopię (.json)</button>',
       });
+      scheduleFabClearance();
       return;
     }
     if (!list.length) {
       $('shelfList').innerHTML = `<div class="empty-state" style="padding:20px"><p class="muted">${state.filter === 'archived' ? 'Brak paczek oznaczonych jako skończone.' : 'Brak kaw pasujących do aktywnych filtrów.'}</p><button type="button" data-act="clear-filters" class="btn btn-sec btn-sm">Wyczyść filtry</button></div>`;
+      scheduleFabClearance();
       return;
     }
 
@@ -6084,10 +6301,12 @@ input[type="range"].rng::-moz-range-thumb {
       const bag = getBagStockMeta(c);
       if (bag) {
         const cupWord = plPlural(bag.cupsLeft, 'porcja', 'porcje', 'porcji');
+        const daysLeft = estimateBagDaysLeft(bag);
+        const daysTxt = daysLeft ? ` · ~${daysLeft} ${daysLeft === 1 ? 'dzień' : 'dni'}` : '';
         bagHtml = `<div class="bag-stock-wrap ${bag.isLow ? 'is-low' : bag.isWarn ? 'is-warn' : ''}">
           <div class="row sub-xs mono">
             <span class="${bag.isLow ? 'c-bad fw7' : bag.isWarn ? 'c-warn fw7' : 'c-txt fw7'}">${fmtDose(bag.rem)} / ${bag.bagGrams} g</span>
-            <span class="${bag.isLow ? 'c-bad fw7' : ''}">${bag.isEmpty ? 'Paczka pusta' : (bag.isLow ? 'Mniej niż 1 porcja' : `~${bag.cupsLeft} ${cupWord}`)}</span>
+            <span class="${bag.isLow ? 'c-bad fw7' : ''}">${bag.isEmpty ? 'Paczka pusta' : (bag.isLow ? 'Mniej niż 1 porcja' : `~${bag.cupsLeft} ${cupWord}${daysTxt}`)}</span>
           </div>
           <div class="bag-bar-track"><div class="bag-bar-fill" style="width:${bag.pctLeft}%"></div></div>
           ${bag.isLow ? `<button type="button" data-act="archive" class="btn btn-sec btn-sm w100 fs11 mt1" style="padding:4px 8px">${ICONS.archiveSm} Oznacz paczkę jako skończoną</button>` : ''}
@@ -6123,6 +6342,8 @@ input[type="range"].rng::-moz-range-thumb {
         </div>
       </article>`;
     }).join('');
+    refreshToolbarMetrics('shelf');
+    scheduleFabClearance();
   }
 
   function renderDelSlot(attr, ask, lbl) {
@@ -6475,8 +6696,11 @@ input[type="range"].rng::-moz-range-thumb {
     const kgOn = Boolean(state.settings.kg79Enabled), off = kgOff();
     const curClicks = kgOn ? getActiveKg79Info(c).clicks : null;
 
-    $('btnMatchDialed').classList.toggle('empty', !dl);
-    $('btnMatchFix').classList.toggle('empty', !fix);
+    const dlBtn = $('btnMatchDialed'), fixBtn = $('btnMatchFix');
+    show(dlBtn, Boolean(dl));
+    show(fixBtn, Boolean(fix));
+    dlBtn?.classList.toggle('empty', !dl);
+    fixBtn?.classList.toggle('empty', !fix);
 
     const rec = getRecommendedPreset(c);
     const isProfileSelected = !p.exactWater && Math.abs(p.ratio - rec.ratio) < 0.06 && Math.abs(p.tempC - rec.tempC) <= 0.5 &&
@@ -6498,8 +6722,12 @@ input[type="range"].rng::-moz-range-thumb {
       $(id).classList.toggle('selected', on);
       $(id).setAttribute('aria-pressed', String(on));
     });
-    const presetDot = $('presetStatusDot');
-    if (presetDot) presetDot.className = `fab-status-dot${isFixSelected ? ' fix' : (isDialedSelected ? ' dialed' : ' hidden')}`;
+    const presetTrigger = $('btnTogglePresetMenu');
+    if (presetTrigger) {
+      presetTrigger.classList.toggle('tone-fix', isFixSelected);
+      presetTrigger.classList.toggle('tone-dialed', !isFixSelected && isDialedSelected);
+      presetTrigger.classList.toggle('tone-ai', !isFixSelected && !isDialedSelected && isProfileSelected);
+    }
 
     const fixBox = $('recFixCallout');
     setFoldOpen('recFixCallout', Boolean(fix));
@@ -6563,7 +6791,7 @@ input[type="range"].rng::-moz-range-thumb {
     }
     $('doseVal').textContent = fmtDose(p.dose);
     $('doseSlider').value = p.dose;
-    $('doseFill').style.width = `${pct(p.dose, 10, 35)}%`;
+    $('doseFill').style.width = `${pct(p.dose, ...LIMITS.dose)}%`;
     const wMin = Math.min(100, curWater, dl ? dl.water : 100), wMax = Math.max(600, curWater, dl ? dl.water : 600);
     $('waterSlider').min = String(wMin); $('waterSlider').max = String(wMax); $('waterSlider').value = String(curWater);
     $('waterFill').style.width = `${pct(curWater, wMin, wMax)}%`;
@@ -6604,8 +6832,8 @@ input[type="range"].rng::-moz-range-thumb {
       mRead.classList.toggle('c-mut', curMilk === 0 && !isMilkDl);
       mRead.classList.toggle('c-txt', curMilk > 0 || isMilkDl);
     }
-    $('btnMilkMinus').disabled = Boolean(state.settings.slidersLocked || curMilk <= 0);
-    $('btnMilkPlus').disabled = Boolean(state.settings.slidersLocked || curMilk >= 250);
+    $('btnMilkMinus').disabled = curMilk <= 0;
+    $('btnMilkPlus').disabled = curMilk >= 250;
 
     const setParamVal = (el, tone, text) => {
       if (!el) return;
@@ -6653,8 +6881,8 @@ input[type="range"].rng::-moz-range-thumb {
         else if (gTone === 'bad') { stEl.className = 'param-hint bad'; stEl.textContent = `· ${w.highMsg}`; }
         else { stEl.className = 'param-hint hidden'; stEl.textContent = ''; }
 
-        $('btnDialMinus').disabled = state.settings.slidersLocked || (kgOn ? kg.clicks <= 0 : val >= 1050);
-        $('btnDialPlus').disabled = state.settings.slidersLocked || (kgOn ? kg.clicks >= 15 : val <= 450);
+        $('btnDialMinus').disabled = kgOn ? kg.clicks <= 0 : val >= 1050;
+        $('btnDialPlus').disabled = kgOn ? kg.clicks >= 15 : val <= 450;
         renderGrindDialSvg(c, gTone);
         return;
       }
@@ -6709,6 +6937,13 @@ input[type="range"].rng::-moz-range-thumb {
         $('btnKg79BoostTemp').innerHTML = `${ICONS.thermo} Ustaw ${esc(compactClicksText(formatKg79Short(targetClicks)))} (${kg79ClicksToUm(targetClicks, off)} µm) + podbij do ${clamp(p.tempC + 2, 84, 99)}°C`;
       }
     } else setFoldOpen('kg79WarnBox', false);
+
+    const wHintEl = $('recWaterHint');
+    if (wHintEl) {
+      const wt = WATER_TYPES[state.settings.waterType] || WATER_TYPES.filtered;
+      if (wt.hint) wHintEl.innerHTML = `${ICONS.drop} <span>${esc(wt.hint)}</span>`;
+      setFoldOpen('recWaterHint', Boolean(wt.hint));
+    }
   }
 
   function renderRecipe(forceMeta = false) {
@@ -6722,8 +6957,8 @@ input[type="range"].rng::-moz-range-thumb {
     renderRecipeMeta(c, forceMeta);
     setPresetMenu(state.presetMenuOpen);
     renderRecipeParams(c);
-    renderSliderLock();
     renderRatioLock();
+    scheduleFabClearance();
   }
 
   function renderRatioLock() {
@@ -6769,7 +7004,7 @@ input[type="range"].rng::-moz-range-thumb {
       { id: 'd', html: `Odważ <strong class="mono">${fmtDose(p.dose)} g</strong> ziaren pod <strong class="mono">${water} ml</strong> wody (1:${p.ratio.toFixed(1)}).` },
       { id: 'g', html: `Zmiel na <strong class="mono">${p.grindUm} µm</strong> (${grindLabel(p.grindUm)})${clk}.${kgSafety}` },
       { id: 'f', html: `Przelej filtr <strong>V60</strong> gorącą wodą, wylej ją z serwera, wsyp kawę i wyzeruj (<strong class="mono c-acc2">TARE</strong>).` },
-      ...(milkOn ? [{ id: 'm', milk: true, html: `Przygotuj ok. <strong class="mono milk-step-accent">${p.milkMl} ml</strong> mleka (${esc(getMilkShort(p.milkType))}) — podgrzej lub spień w trakcie przelania, aby dolać je po zdjęciu V60.` }] : []),
+      ...(milkOn ? [{ id: 'm', milk: true, html: `Przygotuj ok. <strong class="mono milk-step-accent">${p.milkMl} ml</strong> mleka — podgrzej lub spień w trakcie przelania, aby dolać je po zdjęciu V60.` }] : []),
     ];
 
     let done = 0;
@@ -6793,23 +7028,6 @@ input[type="range"].rng::-moz-range-thumb {
       checkAllBtn.tabIndex = allDone ? -1 : 0;
     }
     renderStopwatch(true);
-  }
-
-  function renderSliderLock() {
-    const locked = Boolean(state.settings.slidersLocked);
-    $('recipeBody').classList.toggle('sliders-locked', locked);
-    document.querySelectorAll('#recipeBody input[type="range"].rng, #waterInput, #btnDoseMinus, #btnDosePlus, #btnWaterMinus, #btnWaterPlus, #btnMilkMinus, #btnMilkPlus, #profileGrid button, #aiSlidersHost .snap-link, #btnKg79BoostTemp, #btnKg79Switch2Pours, #btnRecApplyFix').forEach((el) => {
-      if (el.id === 'btnMilkMinus') el.disabled = locked || Number($('milkSlider')?.value || 0) <= 0;
-      else if (el.id === 'btnMilkPlus') el.disabled = locked || Number($('milkSlider')?.value || 0) >= 250;
-      else el.disabled = locked;
-    });
-    const btn = $('btnLockSliders');
-    if (btn) {
-      const lbl = locked ? 'Odblokuj suwaki' : 'Zablokuj suwaki';
-      btn.classList.toggle('locked', locked);
-      btn.innerHTML = locked ? ICONS.lockLg : ICONS.unlockLg;
-      btn.title = lbl; btn.setAttribute('aria-label', lbl);
-    }
   }
 
   function renderSwModeControl() {
@@ -6837,6 +7055,17 @@ input[type="range"].rng::-moz-range-thumb {
     $('tglSound').checked = state.settings.sound;
     $('tglToasts').checked = Boolean(state.settings.toasts);
     $('tglBrewAlwaysDark').checked = brewDark;
+    const hasWakeLock = 'wakeLock' in navigator;
+    if ($('tglKeepAwake')) {
+      $('tglKeepAwake').checked = Boolean(state.settings.keepAwakeGlobal);
+      $('tglKeepAwake').disabled = !hasWakeLock;
+    }
+    if ($('keepAwakeDesc')) {
+      $('keepAwakeDesc').textContent = hasWakeLock
+        ? 'Ekran pozostaje włączony w całej aplikacji (w Stoperze blokada działa zawsze)'
+        : 'Ta przeglądarka nie obsługuje blokady wygaszania ekranu (Wake Lock API)';
+    }
+    syncWakeLock();
     $('appShell').classList.toggle('brew-dark-active', brewDark);
     ['tab-brew', 'brewBottomDock', 'brewFabDock'].forEach((id) => $(id).classList.toggle('brew-locked-dark', brewDark));
     renderSwModeControl();
@@ -6845,6 +7074,14 @@ input[type="range"].rng::-moz-range-thumb {
     $('tglKg79').checked = kgOn;
     setFoldOpen('kg79CalibRow', kgOn);
     $('kg79CalibVal').textContent = off > 0 ? `+${off}` : String(off);
+    const wtId = WATER_TYPES[state.settings.waterType] ? state.settings.waterType : 'filtered';
+    if ($('waterTypeDesc')) $('waterTypeDesc').textContent = WATER_TYPES[wtId].desc;
+    document.querySelectorAll('#waterTypeSeg [data-water-type]').forEach((b) => {
+      const on = b.dataset.waterType === wtId;
+      b.classList.toggle('btn-ai-soft', on);
+      b.classList.toggle('btn-sec', !on);
+      b.setAttribute('aria-checked', String(on));
+    });
     $('btnKg79CalMinus').disabled = off <= -2;
     $('btnKg79CalPlus').disabled = off >= 2;
 
@@ -6865,8 +7102,9 @@ input[type="range"].rng::-moz-range-thumb {
     if ($('ghTokenInput') && document.activeElement !== $('ghTokenInput')) $('ghTokenInput').value = ghCfg.token || '';
     const saveGh = $('btnSaveGhSync');
     if (saveGh) { saveGh.classList.toggle('btn-ai', ghActive); saveGh.classList.toggle('btn-primary', !ghActive); saveGh.textContent = ghActive ? 'Zapisz' : 'Połącz'; }
+    const manualSyncBtn = $('btnManualSync');
+    if (manualSyncBtn) manualSyncBtn.innerHTML = `${svgIco(ghActive ? 'icoReset' : 'icoCheck', 13)} ${ghActive ? 'Synchronizuj' : 'Zapisz lokalnie'}`;
     show('btnPullGhNow', ghActive); show('btnClearGhSync', ghActive);
-    renderSliderLock();
   }
 
   function getPlannedExtractionSec(c) {
@@ -6959,7 +7197,7 @@ input[type="range"].rng::-moz-range-thumb {
     });
   }
 
-  function formatBrewLines(item, coffeeMap = null) {
+  function formatBrewLines(item, coffeeMap = null, showMilkType = true) {
     const timeVal = item.brewTimeSec > 0 ? fmtMMSS(item.brewTimeSec) : '—';
     const compactClicks = item.grinderClicks ? esc(compactClicksText(item.grinderClicks)) : '';
     let caffPart = '';
@@ -6970,9 +7208,10 @@ input[type="range"].rng::-moz-range-thumb {
         caffPart = ` · ${ICONS.bolt} ${mg}mg${sh ? ` (${sh})` : ''}`;
       }
     }
+    const milkPart = hasMilk(item) ? ` · +${item.milkMl}ml ${ICONS.milk}${showMilkType ? ` (${esc(getMilkShort(item.milkType))})` : ''}` : '';
     return {
       line1: `${fmtDose(item.dose)}g/${item.water}ml (1:${item.ratio.toFixed(1)}) · ${ICONS.clock} ${timeVal} · ${item.temp}°C${caffPart}`,
-      line2: `${compactClicks ? `${ICONS.gear} ${compactClicks} (${item.grindUm}µm)` : `${item.grindUm} µm`} · ${esc(getProfileName(item.pourProfile))}${hasMilk(item) ? ` · +${item.milkMl}ml ${ICONS.milk} (${esc(getMilkShort(item.milkType))})` : ''}`,
+      line2: `${compactClicks ? `${ICONS.gear} ${compactClicks} (${item.grindUm}µm)` : `${item.grindUm} µm`} · ${esc(getProfileName(item.pourProfile))}${milkPart}`,
     };
   }
 
@@ -6981,6 +7220,16 @@ input[type="range"].rng::-moz-range-thumb {
     return st > 0
       ? `<span class="c-acc fs12" style="letter-spacing:-.5px">${'★'.repeat(st)}<span style="color:var(--border-2)">${'★'.repeat(5 - st)}</span></span>`
       : emptyHtml;
+  }
+
+  function buildDateWithTimeMs(baseMs, hmStr) {
+    const base = Number(baseMs) > 0 ? Number(baseMs) : Date.now();
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(hmStr || '').trim());
+    if (!m) return base;
+    const hh = clamp(Number(m[1]), 0, 23), mm = clamp(Number(m[2]), 0, 59);
+    const dt = new Date(base);
+    dt.setHours(hh, mm, 0, 0);
+    return dt.getTime();
   }
 
   function renderCaffeineTodayCard() {
@@ -6995,6 +7244,7 @@ input[type="range"].rng::-moz-range-thumb {
     const toneCls = isOver ? 'is-over' : isWarn ? 'is-warn' : '';
     const valCls = isOver ? 'c-bad' : isWarn ? 'c-warn' : (cs.todayTotalMg > 0 ? 'c-ai' : 'c-txt');
     const lastHm = cs.lastDoseAt ? new Date(cs.lastDoseAt).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) : '';
+    const nowHm = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
     const bedWarn = cs.atBedtimeMg > 50;
     const open = Boolean(state.caffExtraOpen);
 
@@ -7012,6 +7262,10 @@ input[type="range"].rng::-moz-range-thumb {
         ${lastHm ? `<span class="sub-xs mono">Ost. ${esc(lastHm)}</span>` : ''}
       </div>
       <div class="col-xs fold-box caff-extra-drawer ${open ? '' : 'is-collapsed'}" aria-hidden="${!open}">
+        <div class="row gap6 mt1">
+          <span class="sub-xs">Godzina spożycia</span>
+          <input id="caffExtraTime" type="time" value="${esc(nowHm)}" class="input mono fs11 f0" style="width:94px;min-height:28px;padding:3px 7px;text-align:center" aria-label="Godzina spożycia kofeiny" />
+        </div>
         <div class="caff-presets mt1">
           ${CAFFEINE_PRESETS.map((pr) => `<button type="button" data-caff-preset="${esc(pr.label)}" data-caff-mg="${pr.mg}" class="caff-preset-btn"><span class="ellip">${esc(pr.label)}</span><span class="mono c-acc2 f0">+${pr.mg}</span></button>`).join('')}
         </div>
@@ -7024,7 +7278,23 @@ input[type="range"].rng::-moz-range-thumb {
           <div class="col-xs gap4 mt1">
             ${cs.todayExtras.map((ex) => {
               const hm = new Date(ex.createdAt).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
-              return `<div class="caff-extra-row"><span class="ellip f1"><span class="sub-xs mono">${esc(hm)}</span> · ${esc(ex.label)}</span><strong class="mono c-acc2 f0">+${ex.caffeineMg} mg</strong><button type="button" data-caff-del="${esc(ex.id)}" class="btn-icon btn-icon-sm f0" style="width:22px;height:22px;border-radius:6px" title="Usuń" aria-label="Usuń wpis kofeiny">${svgIco('icoClose', 11)}</button></div>`;
+              if (state.editingCaffExtraId === String(ex.id)) {
+                return `<div class="caff-extra-row col-xs gap5" data-caff-edit-row="${esc(ex.id)}" style="align-items:stretch;padding:7px 8px">
+                  <div class="row gap5">
+                    <input type="time" value="${esc(hm)}" data-caff-edit-time="1" class="input mono fs11 f0" style="width:90px;min-height:28px;padding:3px 6px;text-align:center" aria-label="Godzina wpisu" />
+                    <input type="text" value="${esc(ex.label)}" maxlength="40" data-caff-edit-name="1" class="input fs11 f1" style="min-height:28px;padding:4px 7px" aria-label="Nazwa napoju" />
+                  </div>
+                  <div class="row gap5">
+                    <div class="wrap gap4 ai-c f1">
+                      <input type="number" inputmode="numeric" min="1" max="1000" value="${ex.caffeineMg}" data-caff-edit-mg="1" class="input mono fs11 f0" style="width:68px;min-height:28px;padding:3px 6px;text-align:center" aria-label="Dawka w mg" />
+                      <span class="sub-xs">mg</span>
+                    </div>
+                    <button type="button" data-caff-act="cancel-edit" class="btn btn-ghost btn-sm f0" style="padding:4px 8px;font-size:11px" title="Anuluj">Anuluj</button>
+                    <button type="button" data-caff-act="save-edit" data-caff-id="${esc(ex.id)}" class="btn btn-primary btn-sm f0" style="padding:4px 10px;font-size:11px">Zapisz</button>
+                  </div>
+                </div>`;
+              }
+              return `<div class="caff-extra-row"><span class="ellip f1"><span class="sub-xs mono">${esc(hm)}</span> · ${esc(ex.label)}</span><strong class="mono c-acc2 f0">+${ex.caffeineMg} mg</strong><button type="button" data-caff-edit="${esc(ex.id)}" class="btn-icon btn-icon-sm f0" style="width:22px;height:22px;border-radius:6px" title="Edytuj" aria-label="Edytuj wpis kofeiny">${svgIco('icoEdit', 11)}</button><button type="button" data-caff-del="${esc(ex.id)}" class="btn-icon btn-icon-sm f0" style="width:22px;height:22px;border-radius:6px" title="Usuń" aria-label="Usuń wpis kofeiny">${svgIco('icoClose', 11)}</button></div>`;
             }).join('')}
           </div>` : ''}
       </div>`;
@@ -7057,7 +7327,7 @@ input[type="range"].rng::-moz-range-thumb {
     show(host, true);
     host.classList.toggle('is-saved', !isPending);
 
-    const { line1, line2 } = formatBrewLines(item);
+    const { line1, line2 } = formatBrewLines(item, null, !isPending);
     const whenTxt = isPending
       ? formatRelativeBrewTime(item.finishedAt)
       : (item.finishedAt ? formatRelativeBrewTime(item.finishedAt) : formatLogDate(item.date));
@@ -7167,7 +7437,7 @@ input[type="range"].rng::-moz-range-thumb {
 
     const allPts = [...ctx.shownLogs].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
     const pts = (state.histChartRange > 0 ? allPts.slice(-state.histChartRange) : allPts);
-    const W = 340, H = isModal ? 176 : 126;
+    const W = isModal ? 640 : 340, H = isModal ? 225 : 126;
 
     if (mode === 'extract' || mode === 'dialin') {
       const rangeCtrl = `<div class="chart-pill-grp">${[
@@ -7387,7 +7657,7 @@ input[type="range"].rng::-moz-range-thumb {
       const padL = 32, padR = 10, padT = 14, padB = 22;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const slotW = plotW / days.length;
-      const barW = Math.max(4, Math.min(20, slotW * 0.64));
+      const barW = Math.max(4, Math.min(isModal ? 32 : 20, slotW * 0.64));
       const yMg = (mg) => padT + (1 - clamp(mg / maxDayMg, 0, 1)) * plotH;
 
       const selDay = state.histChartSelectedDay ? dayMap.get(state.histChartSelectedDay) || null : null;
@@ -7542,6 +7812,7 @@ input[type="range"].rng::-moz-range-thumb {
   function openChartModal() {
     const ctx = getHistoryChartContext();
     state.histChartModalOpen = true;
+    $('modalChart')?.classList.add('chart-fullscreen');
     $('mChartT').textContent = getHistoryChartTitle(ctx);
     $('mChartSub').textContent = `${ctx.shownLogs.length} ${plPlural(ctx.shownLogs.length, 'parzenie', 'parzenia', 'parzeń')} w bieżącym filtrze Historii`;
     $('chartModalBody').innerHTML = buildHistoryChartContent(ctx, { isModal: true, animate: true });
@@ -7576,7 +7847,6 @@ input[type="range"].rng::-moz-range-thumb {
       setFoldOpen('diagManualOpenBar', Boolean(c && !state.diagSaveOpen));
       $('diagModeBadge').innerHTML = state.settings.kg79Enabled ? `${ICONS.gear} KG79` : `${ICONS.ruler} µm`;
       show('journalFabDock', false);
-      setJournalMenu(false);
       syncToolbarLayout('hist');
       if (c) {
         if (!state.draft || state.draft.coffeeId !== c.id) syncDraftFromCoffee(c, state.capturedWater, state.capturedMilkMl);
@@ -7601,19 +7871,8 @@ input[type="range"].rng::-moz-range-thumb {
 
     state.histDirty = false; state.diagDirty = true;
     syncPendingBrewBadges();
-    const isActiveOnly = state.histFilter === 'active';
     const showJournalFab = state.tab === 'journal' && state.coffees.length > 0;
-    show('journalFabDock', showJournalFab); show('btnToggleJournalMenu', showJournalFab);
-    const fabBtn = $('btnHistActiveCoffee');
-    if (fabBtn) {
-      show(fabBtn, totalLogs > 0);
-      fabBtn.classList.toggle('active', isActiveOnly);
-      fabBtn.setAttribute('aria-pressed', String(isActiveOnly));
-      const fabTitle = isActiveOnly ? 'Filtr: tylko aktywna kawa (kliknij, aby pokazać wszystkie)' : 'Pokaż tylko aktywną kawę';
-      fabBtn.title = fabTitle; fabBtn.setAttribute('aria-label', fabTitle);
-    }
-    $('btnToggleJournalMenu')?.classList.toggle('has-filter', isActiveOnly);
-    setJournalMenu(state.journalMenuOpen);
+    show('journalFabDock', showJournalFab);
 
     const coffeeMap = new Map(state.coffees.map((x) => [x.id, x]));
     const shownLogs = totalLogs ? getFilteredHistory(coffeeMap) : [];
@@ -7678,6 +7937,9 @@ input[type="range"].rng::-moz-range-thumb {
 
     const csHist = state.settings.caffeineEnabled ? getTodayCaffeineStats(0) : null;
     const caffStatCls = csHist && csHist.limit > 0 && csHist.todayTotalMg > csHist.limit ? 'c-bad' : (csHist && csHist.limit > 0 && csHist.todayTotalMg >= csHist.limit * 0.8 ? 'c-warn' : 'c-acc2');
+    const canCompare = shownLogs.length >= 2;
+    if (!canCompare && state.histCompareMode) { state.histCompareMode = false; state.histCompareIds = []; }
+    const compareActive = Boolean(state.histCompareMode && canCompare);
     const statsBarHtml = `<div class="hist-stats-bar mono" aria-label="Podsumowanie historii">
       <div class="wrap gap8 min0 f1">
         <span class="hist-stats-item fw7 c-txt">${ICONS.cup} ${shownLogs.length} ${plPlural(shownLogs.length, 'parzenie', 'parzenia', 'parzeń')}</span>
@@ -7686,10 +7948,63 @@ input[type="range"].rng::-moz-range-thumb {
         ${csHist ? `<span class="hist-stats-item">${ICONS.bolt} <strong class="${caffStatCls}">${csHist.todayTotalMg}${csHist.limit > 0 ? `/${csHist.limit}` : ''}mg</strong></span>` : ''}
       </div>
       <div class="wrap gap4 f0">
+        ${canCompare ? `<button type="button" data-hist-compare-toggle="1" class="hist-chart-btn f0 ${compareActive ? 'active' : ''}" aria-pressed="${compareActive}" title="Porównaj 2 parzenia (A vs B)">A vs B</button>` : ''}
         ${canShowTrend ? `<button type="button" data-hist-trend-toggle="1" class="hist-chart-btn f0 ${trendOpen ? 'active' : ''}" aria-expanded="${trendOpen}" title="${trendOpen ? 'Ukryj wykres trendu' : 'Pokaż wykres trendu'}">${ICONS.chart} Wykres</button>` : ''}
         <button type="button" data-hist-calendar="1" class="hist-chart-btn f0" title="Otwórz Kalendarz parzeń" aria-label="Otwórz Kalendarz parzeń">${ICONS.calendarSm}</button>
       </div>
     </div>`;
+
+    let compareBoxHtml = '';
+    const cmpIds = Array.isArray(state.histCompareIds) ? state.histCompareIds.filter((id) => shownLogs.some((l) => String(l.id) === String(id))).slice(0, 2) : [];
+    if (compareActive) {
+      if (cmpIds.length < 2) {
+        compareBoxHtml = `<div id="histCompareBox" class="card col-xs acc-banner" style="padding:9px 11px">
+          <div class="row gap6">
+            <span class="lbl c-acc">Porównanie A vs B</span>
+            <button type="button" data-hist-compare-toggle="1" class="btn btn-ghost btn-sm" style="padding:3px 8px;font-size:10.5px">Zakończ</button>
+          </div>
+          <p class="sub-xs c-txt">Wybierz <strong>2 wpisy</strong> z listy poniżej (wybrano <span class="mono fw8">${cmpIds.length}/2</span>), aby zobaczyć zestawienie różnic.</p>
+        </div>`;
+      } else {
+        const logA = shownLogs.find((l) => String(l.id) === String(cmpIds[0]));
+        const logB = shownLogs.find((l) => String(l.id) === String(cmpIds[1]));
+        const kgOn = Boolean(state.settings.kg79Enabled);
+        const grVal = (l) => kgOn ? resolveGrindState(null, l.grindUm, l.grinderClicks).clicks : l.grindUm;
+        const grStr = (l) => kgOn ? `${resolveGrindState(null, l.grindUm, l.grinderClicks).clicks} kl.` : `${l.grindUm}µm`;
+        const dFmt = (diff, unit, dec = 0) => {
+          if (!Number.isFinite(diff) || Math.abs(diff) < (dec ? 0.05 : 1)) return '<span class="c-mut">=</span>';
+          const v = dec ? Math.abs(diff).toFixed(dec) : String(Math.round(Math.abs(diff)));
+          return `<span class="c-acc fw7">${diff > 0 ? '+' : '−'}${v}${unit}</span>`;
+        };
+        const rows = [
+          ['Ocena', logA.rating ? `★ ${logA.rating}` : '—', logB.rating ? `★ ${logB.rating}` : '—', (logA.rating && logB.rating) ? dFmt(logB.rating - logA.rating, '★', 0) : '<span class="c-mut">—</span>'],
+          ['Dawka', `${fmtDose(logA.dose)} g`, `${fmtDose(logB.dose)} g`, dFmt(logB.dose - logA.dose, 'g', 1)],
+          ['Woda', `${logA.water} ml`, `${logB.water} ml`, dFmt(logB.water - logA.water, 'ml', 0)],
+          ['Ratio', `1:${logA.ratio.toFixed(1)}`, `1:${logB.ratio.toFixed(1)}`, dFmt(logB.ratio - logA.ratio, '', 1)],
+          ['Temp.', `${logA.temp}°C`, `${logB.temp}°C`, dFmt(logB.temp - logA.temp, '°C', 0)],
+          [kgOn ? 'KG79' : 'Miel.', grStr(logA), grStr(logB), dFmt(grVal(logB) - grVal(logA), kgOn ? ' kl.' : 'µm', 0)],
+          ['Czas', logA.brewTimeSec > 0 ? fmtMMSS(logA.brewTimeSec) : '—', logB.brewTimeSec > 0 ? fmtMMSS(logB.brewTimeSec) : '—', (logA.brewTimeSec > 0 && logB.brewTimeSec > 0) ? dFmt(logB.brewTimeSec - logA.brewTimeSec, 's', 0) : '<span class="c-mut">—</span>'],
+          ['Profil', getProfileName(logA.pourProfile), getProfileName(logB.pourProfile), logA.pourProfile === logB.pourProfile ? '<span class="c-mut">=</span>' : '<span class="c-acc fw7">≠</span>'],
+        ];
+        compareBoxHtml = `<div id="histCompareBox" class="card col-xs gap8" style="border-color:var(--accent-bd)">
+          <div class="row gap6">
+            <span class="lbl c-acc">Porównanie (B względem A)</span>
+            <div class="wrap gap4 f0">
+              <button type="button" data-hist-compare-swap="1" class="btn btn-sec btn-sm" style="padding:3px 7px;font-size:10.5px" title="Zamień A i B">A↔B</button>
+              <button type="button" data-hist-compare-clear="1" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:10.5px">Wyczyść</button>
+              <button type="button" data-hist-compare-toggle="1" class="btn-icon btn-icon-sm" style="width:22px;height:22px;border-radius:6px" title="Zamknij porównanie" aria-label="Zamknij porównanie">${svgIco('icoClose', 11)}</button>
+            </div>
+          </div>
+          <div class="compare-grid mono">
+            <span class="sub-xs">Parametr</span>
+            <strong class="c-acc">A · ${esc(logA.coffeeName)}</strong>
+            <strong class="c-dl">B · ${esc(logB.coffeeName)}</strong>
+            <span class="sub-xs">Δ</span>
+            ${rows.map(([lbl, va, vb, vd]) => `<span class="sub-xs">${esc(lbl)}</span><span class="c-txt">${esc(va)}</span><span class="c-txt">${esc(vb)}</span><span class="ta-r">${vd}</span>`).join('')}
+          </div>
+        </div>`;
+      }
+    }
 
     const buildDialedDeltaHtml = (e, dl, isDialed) => {
       if (!dl || isDialed) return '';
@@ -7713,7 +8028,8 @@ input[type="range"].rng::-moz-range-thumb {
       return `<div class="log-delta-row mono"><span class="log-delta-lbl">vs wzorzec</span>${chips.map((ch) => `<span class="log-delta-chip">${esc(ch)}</span>`).join('')}</div>`;
     };
 
-    $('historyList').innerHTML = statsBarHtml + trendCardHtml + shownLogs.map((e) => {
+    const otherProfiles = state.profiles.filter((pr) => pr.id !== state.activeProfileId);
+    $('historyList').innerHTML = statsBarHtml + compareBoxHtml + trendCardHtml + shownLogs.map((e) => {
       const delAsk = state.delLogId === String(e.id);
       const coffee = coffeeMap.get(e.coffeeId);
       const isDialed = Boolean(coffee?.dialedIn && String(coffee.dialedIn.logId) === String(e.id));
@@ -7752,10 +8068,15 @@ input[type="range"].rng::-moz-range-thumb {
       const dateStr = formatLogDate(e.date);
       const roasterStr = coffee?.roaster || e.roaster || '';
 
-      return `<article class="card col-xs log-card ${isDialed ? 'is-dialed' : ''}" data-log-id="${esc(e.id)}">
+      const canPin = otherProfiles.length > 0;
+      const pinnedCount = canPin ? otherProfiles.filter((pr) => (pr.logs || []).some((l) => String(l.id) === String(e.id))).length : 0;
+      const cmpSlotIdx = compareActive ? cmpIds.findIndex((id) => String(id) === String(e.id)) : -1;
+      const cmpSlot = cmpSlotIdx === 0 ? 'A' : (cmpSlotIdx === 1 ? 'B' : '');
+
+      return `<article class="card col-xs log-card ${isDialed ? 'is-dialed' : ''} ${cmpSlot ? 'is-compare' : ''}" data-log-id="${esc(e.id)}">
         <div class="row gap6">
           <div class="wrap gap5 min0 f1">${dateStr ? `<span class="sub-xs mono">${esc(dateStr)}</span>` : ''}${starsHtml}</div>
-          <div class="wrap gap4 f0">${fixOutcomeBadge}${noteBadgesHtml}</div>
+          <div class="wrap gap4 f0">${compareActive ? `<button type="button" data-log-act="compare-pick" class="btn btn-sm ${cmpSlot ? 'btn-primary' : 'btn-sec'}" style="padding:2px 8px;font-size:10.5px">${cmpSlot ? `✓ ${cmpSlot}` : 'Porównaj'}</button>` : ''}${fixOutcomeBadge}${noteBadgesHtml}</div>
         </div>
         <div class="col-xs gap2 min0">
           ${coffee
@@ -7772,11 +8093,15 @@ input[type="range"].rng::-moz-range-thumb {
         <div class="row gap5 mt1">
           <button type="button" data-log-act="load" class="btn btn-sec btn-sm f1 c-acc" style="padding:5px 10px">${ICONS.resetSm} Wczytaj</button>
           ${coffee ? `<button type="button" data-log-act="toggle-dialed" class="btn log-circle-btn btn-circle-xs ${isDialed ? 'btn-dialed' : 'btn-ghost'}" title="${isDialed ? 'Najlepsze ustawienia (usuń wzorzec)' : 'Ustaw jako wzorzec'}" aria-label="${isDialed ? 'Najlepsze ustawienia' : 'Ustaw jako wzorzec'}">${ICONS.targetLg}</button>` : ''}
+          ${canPin ? `<button type="button" data-log-act="pin-toggle" class="btn btn-ghost log-circle-btn btn-circle-xs${pinnedCount > 0 ? ' c-acc' : ''}" title="Przypnij wpis do innego profilu" aria-label="Przypnij wpis do innego profilu" aria-expanded="false">${svgIco('icoShare', 14)}</button>` : ''}
           <button type="button" data-log-act="edit" class="btn btn-ghost log-circle-btn btn-circle-xs" title="Edytuj wpis" aria-label="Edytuj wpis">${ICONS.edit}</button>
           <span class="wrap gap4" data-del-slot>${renderDelSlot('data-log-act', delAsk, 'Usuń wpis')}</span>
         </div>
+        ${canPin ? `<div class="col-xs gap5 fold-box log-pin-drawer is-collapsed" aria-hidden="true">${renderLogPinDrawerHtml(e.id)}</div>` : ''}
       </article>`;
     }).join('');
+    refreshToolbarMetrics('hist');
+    scheduleFabClearance();
   }
 
   const V60_SPIRAL_WM_SVG = `<svg class="today-v60-wm" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
@@ -7830,7 +8155,8 @@ input[type="range"].rng::-moz-range-thumb {
     </svg>`;
   }
 
-  function renderToday() {
+  let heroHeightTimer = null;
+  function renderToday(opts = {}) {
     const now = new Date(), h = now.getHours();
     const tod = h < 5 ? 'night' : h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening';
     const greet = h < 5 ? 'Nocny przelew' : h < 12 ? 'Dzień dobry' : h < 18 ? 'Popołudniowa kawa' : 'Wieczorny przelew';
@@ -7851,7 +8177,10 @@ input[type="range"].rng::-moz-range-thumb {
       headEl.setAttribute('data-tod', tod);
       headEl.innerHTML = `
         <div class="col-xs gap3 min0 f1">
-          <button type="button" data-today-act="calendar" class="today-cal-btn" title="Otwórz Kalendarz parzeń">${ICONS.calendarSm}<span>${esc(dateCap)}</span><span aria-hidden="true">›</span></button>
+          <div class="wrap gap6 ai-c">
+            <button type="button" data-today-act="calendar" class="today-cal-btn" title="Otwórz Kalendarz parzeń">${ICONS.calendarSm}<span>${esc(dateCap)}</span><span aria-hidden="true">›</span></button>
+            <button type="button" data-today-act="guide" class="today-cal-btn" title="Otwórz Podręcznik V60 i kawy">${svgIco('icoBook', 11)}<span>Podręcznik</span><span aria-hidden="true">›</span></button>
+          </div>
           <h1 class="today-greet">${customGreet}</h1>
           <span class="sub-xs">${esc(subTxt)}</span>
         </div>
@@ -7906,18 +8235,35 @@ input[type="range"].rng::-moz-range-thumb {
       } else {
         heroEl.classList.add('card', 'today-hero');
         heroEl.setAttribute('data-roast', c.roastLevel || 'medium');
+        const isSwap = Boolean(opts.heroSwap && heroEl.querySelector('.today-hero-content'));
+        let prevH = 0;
+        if (isSwap) {
+          clearTimeout(heroHeightTimer);
+          heroEl.style.height = '';
+          heroEl.style.transition = '';
+          prevH = heroEl.offsetHeight;
+        }
+        let contentEl = heroEl.querySelector('.today-hero-content');
+        let switcherEl = heroEl.querySelector('.today-hero-switcher');
+        if (!contentEl || !switcherEl) {
+          heroEl.innerHTML = `${V60_SPIRAL_WM_SVG}<div class="today-hero-content"></div><div class="today-hero-switcher"></div>`;
+          contentEl = heroEl.querySelector('.today-hero-content');
+          switcherEl = heroEl.querySelector('.today-hero-switcher');
+        }
         const p = c.params, water = getWater(c), gr = getEffectiveGrinderDisplay(c);
         const fresh = getFreshnessInfo(c.roastDate);
         const bag = getBagStockMeta(c);
         const caff = state.settings.caffeineEnabled ? estimateBrewCaffeine(c, p.dose, 100) : null;
         const caffPart = caff ? ` · ${ICONS.bolt} ${caff.estimated ? '≈' : '~'}${caff.mg}mg` : '';
         const line1 = `${fmtDose(p.dose)}g / ${water}ml (1:${p.ratio.toFixed(1)}) · ${p.tempC}°C${caffPart}`;
-        const line2 = `${gr ? `${ICONS.gear} ${esc(compactClicksText(gr))} (${p.grindUm}µm)` : `${p.grindUm} µm`} · ${esc(getProfileName(p.profile))}${hasMilk(p) ? ` · +${p.milkMl}ml ${ICONS.milk} (${esc(getMilkShort(p.milkType))})` : ''}`;
+        const line2 = `${gr ? `${ICONS.gear} ${esc(compactClicksText(gr))} (${p.grindUm}µm)` : `${p.grindUm} µm`} · ${esc(getProfileName(p.profile))}${hasMilk(p) ? ` · +${p.milkMl}ml ${ICONS.milk}` : ''}`;
+        const bagDaysLeft = bag ? estimateBagDaysLeft(bag) : null;
+        const bagDaysTxt = bagDaysLeft ? ` · ~${bagDaysLeft} ${bagDaysLeft === 1 ? 'dzień' : 'dni'}` : '';
         const bagHtml = bag ? `
           <div class="bag-stock-wrap ${bag.isLow ? 'is-low' : bag.isWarn ? 'is-warn' : ''}">
             <div class="row gap6">
               <span class="sub-xs mono fw7 ${bag.isLow ? 'c-bad' : bag.isWarn ? 'c-warn' : 'c-txt'}">Zapas: ${fmtDose(bag.rem)} g / ${bag.bagGrams} g</span>
-              <span class="sub-xs mono">${bag.isEmpty ? 'Paczka pusta' : `≈ ${bag.cupsLeft} ${plPlural(bag.cupsLeft, 'kawa', 'kawy', 'kaw')}`}</span>
+              <span class="sub-xs mono">${bag.isEmpty ? 'Paczka pusta' : `≈ ${bag.cupsLeft} ${plPlural(bag.cupsLeft, 'kawa', 'kawy', 'kaw')}${bagDaysTxt}`}</span>
             </div>
             <div class="bag-bar-track"><div class="bag-bar-fill" style="width:${bag.pctLeft}%"></div></div>
           </div>` : '';
@@ -7929,19 +8275,8 @@ input[type="range"].rng::-moz-range-thumb {
             </div>
             <button type="button" data-today-act="apply-fix" class="btn btn-sec btn-sm b-fix f0" style="padding:5px 9px;font-size:11px">Zastosuj</button>
           </div>` : '';
-        const switcherHtml = activeCoffees.length >= 2 ? `
-          <div class="col-xs gap4 mt1" style="padding-top:6px;border-top:1px solid var(--border)">
-            <div class="row gap6">
-              <span class="sub-xs">Szybka zmiana ziarna (${activeCoffees.length})</span>
-              <button type="button" data-today-act="shelf" class="btn-link sub-xs c-acc fw7">Półka →</button>
-            </div>
-            <div class="chips-scroll" role="group" aria-label="Szybki wybór kawy">
-              ${activeCoffees.slice(0, 8).map((cf) => `<button type="button" data-today-act="pick-coffee" data-coffee-id="${esc(cf.id)}" class="today-bean-chip${cf.id === c.id ? ' active' : ''}">${cf.isFavorite ? '★ ' : ''}${esc(cf.name)}</button>`).join('')}
-            </div>
-          </div>` : '';
 
-        heroEl.innerHTML = `
-          ${V60_SPIRAL_WM_SVG}
+        contentEl.innerHTML = `
           <div class="row gap6">
             <span class="lbl c-acc">${ICONS.cup} Gotowe do parzenia</span>
             <div class="wrap gap4 f0">
@@ -7963,8 +8298,109 @@ input[type="range"].rng::-moz-range-thumb {
             <button type="button" data-today-act="brew" class="btn btn-primary f1">${svgIco('icoPlay', 13)} Parz teraz</button>
             <button type="button" data-today-act="recipe" class="btn btn-sec f0">Receptura</button>
             <button type="button" data-today-act="card" class="btn-icon f0" title="Otwórz Kartę kawy" aria-label="Otwórz Kartę kawy">${ICONS.eye}</button>
+          </div>`;
+
+        if (isSwap) {
+          contentEl.classList.remove('is-swapping');
+          void contentEl.offsetWidth;
+          contentEl.classList.add('is-swapping');
+        }
+
+        const swList = activeCoffees.slice(0, 8);
+        const switcherSig = swList.length >= 2
+          ? `${swList.map((cf) => `${cf.id}:${cf.name}:${cf.isFavorite ? 1 : 0}`).join('|')}|${activeCoffees.length}`
+          : '';
+        if (!switcherSig) {
+          if (switcherEl.dataset.sig) { switcherEl.innerHTML = ''; delete switcherEl.dataset.sig; }
+        } else {
+          if (switcherEl.dataset.sig !== switcherSig) {
+            switcherEl.innerHTML = `
+              <div class="col-xs gap4 mt1" style="padding-top:6px;border-top:1px solid var(--border)">
+                <div class="row gap6">
+                  <span class="sub-xs">Szybka zmiana ziarna (${activeCoffees.length})</span>
+                  <button type="button" data-today-act="shelf" class="btn-link sub-xs c-acc fw7">Półka →</button>
+                </div>
+                <div class="chips-scroll" role="group" aria-label="Szybki wybór kawy">
+                  ${swList.map((cf) => `<button type="button" data-today-act="pick-coffee" data-coffee-id="${esc(cf.id)}" class="today-bean-chip${cf.id === c.id ? ' active' : ''}">${cf.isFavorite ? '★ ' : ''}${esc(cf.name)}</button>`).join('')}
+                </div>
+              </div>`;
+            switcherEl.dataset.sig = switcherSig;
+          } else {
+            let activeChip = null;
+            switcherEl.querySelectorAll('.today-bean-chip').forEach((b) => {
+              const on = b.dataset.coffeeId === c.id;
+              b.classList.toggle('active', on);
+              if (on) activeChip = b;
+            });
+            if (isSwap && activeChip) activeChip.scrollIntoView?.({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+          }
+        }
+
+        if (isSwap && prevH > 0) {
+          const nextH = heroEl.offsetHeight;
+          const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+          if (!reduceMotion && Math.abs(nextH - prevH) > 1) {
+            heroEl.style.height = `${prevH}px`;
+            void heroEl.offsetHeight;
+            heroEl.style.transition = 'height 0.2s var(--ease-out)';
+            heroEl.style.height = `${nextH}px`;
+            heroHeightTimer = setTimeout(() => {
+              heroEl.style.height = '';
+              heroEl.style.transition = '';
+            }, 220);
+          }
+        }
+      }
+    }
+
+    // 2B. Delikatny alert świeżości ziarna / dawno otwartej paczki
+    const freshEl = $('todayFreshAlert');
+    if (freshEl) {
+      let alertCoffee = null, alertKind = '', alertMsg = '';
+      if (!state.dismissedFreshAlert && activeCoffees.length) {
+        const lastLogByCoffee = new Map();
+        for (const l of state.logs) {
+          if (l.coffeeId && !lastLogByCoffee.has(l.coffeeId)) lastLogByCoffee.set(l.coffeeId, Number(l.createdAt) || 0);
+        }
+        const nowMs = Date.now();
+        for (const cf of activeCoffees) {
+          const fi = getFreshnessInfo(cf.roastDate);
+          if (fi && Number.isFinite(fi.days) && fi.days > 45) {
+            alertCoffee = cf;
+            alertKind = 'old_roast';
+            alertMsg = `<strong>${esc(cf.name)}</strong> ma już <span class="mono">${fi.days}</span> dni od palenia — warto ją wypić, zanim straci aromat.`;
+            break;
+          }
+        }
+        if (!alertCoffee && state.logs.length > 0) {
+          for (const cf of activeCoffees) {
+            const bg = getBagStockMeta(cf);
+            if (!bg || bg.isEmpty) continue;
+            const lastTs = lastLogByCoffee.get(cf.id) || cf.createdAt || 0;
+            const idleDays = Math.floor((nowMs - lastTs) / 86400000);
+            if (idleDays >= 10) {
+              alertCoffee = cf;
+              alertKind = 'idle_bag';
+              alertMsg = `Otwarta paczka <strong>${esc(cf.name)}</strong> (${fmtDose(bg.rem)} g) nie była parzona od <span class="mono">${idleDays}</span> dni.`;
+              break;
+            }
+          }
+        }
+      }
+      if (alertCoffee) {
+        freshEl.className = `card col-xs fold-box ${alertKind === 'old_roast' ? 'warn-banner' : 'acc-banner'}`;
+        freshEl.innerHTML = `
+          <div class="row gap6">
+            <span class="lbl ${alertKind === 'old_roast' ? 'c-warn' : 'c-acc'}">${ICONS.leaf} ${alertKind === 'old_roast' ? 'Okno świeżości' : 'Otwarta paczka'}</span>
+            <button type="button" data-today-act="dismiss-fresh" class="btn-icon btn-icon-sm" style="width:22px;height:22px;border-radius:6px" title="Ukryj" aria-label="Ukryj przypomnienie">${svgIco('icoClose', 11)}</button>
           </div>
-          ${switcherHtml}`;
+          <div class="row gap8 ai-c">
+            <p class="sub-xs c-txt lh14 f1">${alertMsg}</p>
+            <button type="button" data-today-act="fresh-card" data-coffee-id="${esc(alertCoffee.id)}" class="btn btn-sec btn-sm f0" style="padding:5px 9px;font-size:11px">Karta ›</button>
+          </div>`;
+        setFoldOpen('todayFreshAlert', true);
+      } else {
+        setFoldOpen('todayFreshAlert', false);
       }
     }
 
@@ -8025,6 +8461,90 @@ input[type="range"].rng::-moz-range-thumb {
     if (state.coffeeCardId) renderCoffeeCard();
     if (state.calOpen) renderCalendarModal();
     if (!$('modalProfiles')?.classList.contains('hidden')) renderProfilesModal();
+    scheduleFabClearance();
+  }
+
+  let fabClearanceRaf = null;
+  function syncFabClearance() {
+    const clearTargets = [$('shelfList'), $('recipeBody'), $('historyList')];
+    clearTargets.forEach((el) => { if (el) el.style.paddingBottom = ''; });
+
+    const cfgMap = {
+      shelf: { target: $('shelfList'), dock: $('shelfFabDock'), tbKey: 'shelf' },
+      recipe: { target: $('recipeBody'), dock: $('recipeFabDock'), tbKey: null },
+      journal: state.journalSub === 'hist' ? { target: $('historyList'), dock: $('journalFabDock'), tbKey: 'hist' } : null,
+    };
+    const cfg = cfgMap[state.tab];
+    if (!cfg || !cfg.target || !cfg.dock || cfg.dock.classList.contains('hidden') || cfg.target.classList.contains('hidden')) return;
+
+    const fabs = Array.from(cfg.dock.querySelectorAll('.fab-circle')).filter((b) => {
+      if (b.classList.contains('hidden') || b.closest('.is-collapsed')) return false;
+      if (b.classList.contains('is-offscreen') && !(cfg.tbKey && toolbarCanMin[cfg.tbKey])) return false;
+      const br = b.getBoundingClientRect();
+      return br.width > 0 && br.height > 0;
+    });
+    if (!fabs.length) return;
+
+    let fabLeft = Infinity, fabTop = Infinity;
+    for (const b of fabs) {
+      const r = b.getBoundingClientRect();
+      if (r.left < fabLeft) fabLeft = r.left;
+      if (r.top < fabTop) fabTop = r.top;
+    }
+    fabLeft -= 8;
+    fabTop -= 10;
+
+    const visChildren = Array.from(cfg.target.children).filter((el) => !el.classList.contains('hidden') && !el.classList.contains('is-collapsed') && el.getBoundingClientRect().height > 0);
+    if (!visChildren.length) return;
+
+    const tailNodes = visChildren.slice(-2);
+    const sy = window.scrollY || 0;
+    let maxCollidingDocBottom = -Infinity;
+    const range = document.createRange();
+    const checkTextNodes = (container, skipButtons) => {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      let txt;
+      while ((txt = walker.nextNode())) {
+        if (!txt.nodeValue || !txt.nodeValue.trim()) continue;
+        const p = txt.parentElement;
+        if (!p || p.closest('.hidden, .is-collapsed') || (skipButtons && p.closest('button, a'))) continue;
+        range.selectNodeContents(txt);
+        const tr = range.getBoundingClientRect();
+        if (tr.width > 0 && tr.height > 0 && tr.right > fabLeft) {
+          maxCollidingDocBottom = Math.max(maxCollidingDocBottom, tr.bottom + sy);
+        }
+      }
+    };
+    const checkControl = (el) => {
+      if (el.closest('.hidden, .is-collapsed')) return;
+      const er = el.getBoundingClientRect();
+      if (er.width <= 0 || er.height <= 0 || er.right <= fabLeft) return;
+      if (el.matches('button, a') && er.width >= 140 && (el.textContent || '').trim()) {
+        checkTextNodes(el, false);
+        return;
+      }
+      maxCollidingDocBottom = Math.max(maxCollidingDocBottom, er.bottom + sy);
+    };
+
+    for (const root of tailNodes) {
+      if (root.matches?.('button, a, input, select, textarea')) checkControl(root);
+      else root.querySelectorAll('button, a, input, select, textarea').forEach(checkControl);
+      checkTextNodes(root, true);
+    }
+
+    if (!Number.isFinite(maxCollidingDocBottom)) return;
+    const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    const tailGap = Math.max(0, docH - maxCollidingDocBottom);
+    const viewportRestBottom = window.innerHeight - tailGap;
+    const extraPad = clamp(Math.ceil(viewportRestBottom - fabTop), 0, 96);
+    if (extraPad > 0) cfg.target.style.paddingBottom = `${extraPad}px`;
+  }
+  function scheduleFabClearance() {
+    if (fabClearanceRaf) cancelAnimationFrame(fabClearanceRaf);
+    fabClearanceRaf = requestAnimationFrame(() => {
+      fabClearanceRaf = null;
+      syncFabClearance();
+    });
   }
 
   /* 8B. WSKAŹNIKI PRZEWINIĘCIA (BEZ LAYOUT THRASHING) */
@@ -8082,7 +8602,7 @@ input[type="range"].rng::-moz-range-thumb {
     pendingBrewProceedAction = typeof proceedFn === 'function' ? proceedFn : null;
     const host = $('pendingBrewPreview');
     if (host) {
-      const { line1, line2 } = formatBrewLines(lb);
+      const { line1, line2 } = formatBrewLines(lb, null, false);
       const whenTxt = formatRelativeBrewTime(lb.finishedAt);
       host.innerHTML = `
         <div class="row gap6">
@@ -8133,7 +8653,7 @@ input[type="range"].rng::-moz-range-thumb {
 
   function setTab(t, swipeDir = 0, animate = true) {
     state.tab = t;
-    setPresetMenu(false); setJournalMenu(false);
+    setPresetMenu(false);
     $('appShell').classList.toggle('brew-mode', t === 'brew');
     TAB_ORDER.forEach((k) => {
       const el = $(`tab-${k}`);
@@ -8152,8 +8672,10 @@ input[type="range"].rng::-moz-range-thumb {
     syncToolbarLayout('shelf'); syncToolbarLayout('hist');
     document.querySelectorAll('.nav-item').forEach((el) => el.classList.toggle('active', el.dataset.nav === t));
     if (animate) triggerNavIconAnim(t);
+    syncWakeLock();
     window.scrollTo({ top: 0, behavior: 'instant' });
     scheduleOverflowRefresh();
+    scheduleFabClearance();
   }
 
   function setFoldOpen(id, open) {
@@ -8171,8 +8693,7 @@ input[type="range"].rng::-moz-range-thumb {
     btn?.setAttribute('aria-expanded', String(state[flagKey]));
     if (icon) icon.innerHTML = `<use href="${state[flagKey] ? '#icoClose' : closedIcon}"/>`;
   }
-  const setPresetMenu = (open) => setFabMenu('presetMenuOpen', 'recipePresetMenu', 'btnTogglePresetMenu', 'presetMenuIcon', '#icoBolt', open);
-  const setJournalMenu = (open) => setFabMenu('journalMenuOpen', 'journalFabMenu', 'btnToggleJournalMenu', 'journalMenuIcon', '#icoDots', open);
+  const setPresetMenu = (open) => setFabMenu('presetMenuOpen', 'recipePresetMenu', 'btnTogglePresetMenu', 'presetMenuIcon', '#icoDots', open);
 
   function toggleDualView(isFirst, viewA, viewB, btnA, btnB, withAria = false) {
     show(viewA, isFirst); show(viewB, !isFirst);
@@ -8189,6 +8710,7 @@ input[type="range"].rng::-moz-range-thumb {
     $('tab-brew').style.paddingBottom = sub === 'sw' ? (isFin ? '208px' : '132px') : '68px';
     if (sub !== 'sw') setFoldOpen('brewActualsBox', false);
     else if (getActive()) renderStopwatch(true);
+    syncWakeLock();
     scheduleOverflowRefresh();
   }
 
@@ -8198,15 +8720,13 @@ input[type="range"].rng::-moz-range-thumb {
     const showFab = state.tab === 'journal' && !isDiag && state.coffees.length > 0;
     $('tab-journal').classList.toggle('is-empty', isDiag ? (!getActive() && !state.lastBrew && state.logs.length === 0) : state.logs.length === 0);
     toggleDualView(isDiag, 'journalDiagView', 'journalHistView', 'subDiagBtn', 'subHistBtn', true);
-    show('journalFabDock', showFab); show('btnToggleJournalMenu', showFab);
-    show('btnHistActiveCoffee', showFab && state.logs.length > 0);
-    $('btnToggleJournalMenu')?.classList.toggle('has-filter', showFab && state.histFilter === 'active');
+    show('journalFabDock', showFab);
     if (state.tab === 'journal' && (isDiag ? state.diagDirty !== false : state.histDirty !== false)) {
       renderJournal();
     } else {
       syncToolbarLayout('hist');
-      setJournalMenu(false);
     }
+    scheduleFabClearance();
   }
 
   function updateModalLogRatio() {
@@ -8284,6 +8804,108 @@ input[type="range"].rng::-moz-range-thumb {
     }
     const dt = new Date(y, m - 1, d, hh, mm, 0, 0);
     return Number.isNaN(dt.getTime()) ? null : dt.getTime();
+  }
+
+  const guideState = { cone: 'angle', stage: 'filter', pour: 'two', taste: 'sour', roast: 'light', proc: 'washed' };
+  const GUIDE_CONE_TIPS = {
+    angle: 'Stożek 60° tworzy głębokie złoże kawy i kieruje wodę do środka — wydłuża kontakt z ziarnem bez zastoju.',
+    ribs: 'Spiralne żeberka odsuwają papierowy filtr od ścianek, żeby powietrze mogło uciekać i nie blokowało spływu.',
+    hole: 'Jeden duży otwór oznacza zero oporu w dripperze — o czasie i smaku decydują wyłącznie mielenie i tempo lania.',
+  };
+  const GUIDE_V60_STEPS = {
+    filter: { title: 'Przelanie filtra gorącą wodą', time: 'Przed startem', why: 'Wypłukuje papierowy posmak, uszczelnia filtr na ściankach i nagrzewa dripper z serwerem.', tip: 'Koniecznie wylej wodę z serwera przed wsypaniem kawy i wyzeruj wagę (TARE).' },
+    bloom: { title: 'Blooming (wstępne zwilżenie)', time: '0:00 – 0:40', why: 'Świeża kawa zawiera CO₂, które odpycha wodę. 2–3× wagi kawy w wodzie uwalnia gaz przed główną ekstrakcją.', tip: 'Gdy kawa ma < 6 dni od palenia, wydłuż bloom do 45 s i delikatnie zamieszaj.' },
+    pour: { title: 'Lanie spiralne od środka', time: '0:40 – 2:00', why: 'Równomiernie miesza złoże i rozpuszcza słodycz bez wypłukiwania goryczy z brzegów.', tip: 'Nie lej po samym papierze — tam woda ucieka bokiem bez smaku (bypass).' },
+    draw: { title: 'Stabilny poziom i spływ końcowy', time: '2:00 – 3:00', why: 'Płaska „poduszka” kawy po spłynięciu świadczy o równym przelaniu całego złoża.', tip: 'Przy pyłkowym młynku (np. KG79) ogranicz kręcenie dripperem, by pył nie zatkał filtra.' },
+  };
+  const GUIDE_POUR_METHODS = {
+    two: { title: '2 zalania (Standard)', badge: 'Najwyższa powtarzalność', pulses: [28, 76, 76], m: [['Czystość', 85], ['Słodycz', 80], ['Body', 65]], desc: 'Blooming + dwa równe zalania. Złoty środek między słodyczą a przejrzystością smaku — świetny do codziennych ziaren.' },
+    three: { title: '3 zalania (Wyższa ekstrakcja)', badge: 'Do jasnych ziaren', pulses: [26, 62, 62, 62], m: [['Czystość', 78], ['Słodycz', 90], ['Body', 74]], desc: 'Częstsze wzbudzenie złoża podnosi ekstrakcję. Idealne pod gęste, wysoko rosnące kawy (Etiopia, Kenia).' },
+    four_six: { title: 'Metoda 4:6 (Tetsu Kasuya)', badge: 'Sterowanie balansem', pulses: [34, 42, 42, 42, 42], m: [['Czystość', 72], ['Słodycz', 92], ['Body', 86]], desc: '5 pulsów na grubszym mieleniu. Pierwsze 40% wody reguluje kwasowość vs słodycz, pozostałe 60% decyduje o mocy.' },
+    single: { title: 'Zalanie ciągłe (Single Pour)', badge: 'Łagodne i lekkie', pulses: [28, 96], m: [['Czystość', 92], ['Słodycz', 70], ['Body', 48]], desc: 'Jedno powolne lanie spiralne po bloomingu. Daje delikatną, herbacianą teksturę i minimalne ryzyko goryczy.' },
+  };
+  const GUIDE_TASTE_FIXES = {
+    sour: { title: 'Niedoparzenie (kwaśna, wodnista, krótki finisz)', tags: ['Mielenie: drobniej', 'Temp: +2°C', '3 zalania'], desc: 'Woda przeleciała za szybko i wyciągnęła głównie ostre kwasy — brakło czasu na słodycz.' },
+    bitter: { title: 'Przeparzenie (gorzka, cierpka, sucha na języku)', tags: ['Mielenie: grubiej', 'Temp: −2°C', 'Lej niżej'], desc: 'Za wysoka ekstrakcja wyciągnęła ciężkie taniny z końca parzenia — zmniejsz opór i ciepło.' },
+    flat: { title: 'Płaska, kredowa, mało wyrazista', tags: ['Miększa woda', 'Ratio 1:15.5', 'Sprawdź datę palenia'], desc: 'Najczęstszą przyczyną jest twarda woda neutralizująca kwasowość albo stare ziarna.' },
+    clog: { title: 'Woda stoi, spływ > 3:30 min', tags: ['Bez Rao spina', '2 zalania', 'Mielenie +1–2 kliki'], desc: 'Drobny pył ze ścianek osiadł na dnie filtra — ogranicz mieszanie i ustaw ciut grubsze mielenie.' },
+  };
+  const GUIDE_ROASTS = {
+    light: { title: 'Jasne palenie (Filter / Light)', temp: '93–96°C', grind: 'Drobniejsze (550–680 µm)', m: [['Kwasowość', 90], ['Słodycz', 78], ['Goryczka', 20]], notes: ['Cytrusy', 'Kwiaty', 'Herbata', 'Jagody'] },
+    med_light: { title: 'Średnio-jasne (Omni / Modern)', temp: '91–94°C', grind: 'Średnie (620–740 µm)', m: [['Kwasowość', 72], ['Słodycz', 88], ['Goryczka', 32]], notes: ['Brzoskwinia', 'Miód', 'Mleczna czekolada'] },
+    medium: { title: 'Średnie palenie (Classic)', temp: '89–92°C', grind: 'Średnio-grube (680–800 µm)', m: [['Kwasowość', 48], ['Słodycz', 86], ['Goryczka', 52]], notes: ['Karmel', 'Orzechy', 'Kakao'] },
+    dark: { title: 'Ciemne palenie (Espresso / Dark)', temp: '85–88°C', grind: 'Grube (760–900 µm)', m: [['Kwasowość', 18], ['Słodycz', 56], ['Goryczka', 84]], notes: ['Gorzka czekolada', 'Przyprawy', 'Pełne body'] },
+  };
+  const GUIDE_PROCESSES = {
+    washed: { title: 'Myta (Washed)', m: [['Czystość', 95], ['Intensywność', 65]], tags: ['Cytrusy', 'Kwiaty', 'Herbaciane body'], tip: 'Świetna na 2 lub 3 zalania w wyższej temperaturze (92–95°C) — wybacza błędy i błyszczy klarownością.' },
+    natural: { title: 'Naturalna (Natural / Dry)', m: [['Czystość', 64], ['Intensywność', 90]], tags: ['Jagody', 'Dżem', 'Słodycz'], tip: 'Suszone w całym owocu szybciej oddaje cukry — często smakuje lepiej o 1–2°C chłodniej niż myte.' },
+    honey: { title: 'Honey / Pulped Natural', m: [['Czystość', 78], ['Intensywność', 80]], tags: ['Miód', 'Morela', 'Kremowość'], tip: 'Złoty balans między klarownością mytej a owocową słodyczą naturala.' },
+    anaerobic: { title: 'Anaerobic / Fermentowana', m: [['Czystość', 56], ['Intensywność', 98]], tags: ['Owoce tropikalne', 'Wino', 'Przyprawy'], tip: 'Bardzo porowate ziarno o błyskawicznej ekstrakcji — zejdź o 2–3°C i miel ciut grubiej.' },
+  };
+
+  function renderGuideInteractive() {
+    const meterHtml = (label, v) => `<div class="guide-meter-row"><span class="sub-xs fw7">${esc(label)}</span><div class="guide-meter-bar"><div class="guide-meter-fill" style="width:${v}%"></div></div><span class="mono sub-xs ta-r">${v}%</span></div>`;
+    const syncPills = (attr, val) => document.querySelectorAll(`#modalGuide [data-${attr}]`).forEach((b) => {
+      const on = b.dataset[attr.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] === val;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on));
+    });
+    syncPills('guide-cone', guideState.cone);
+    syncPills('guide-stage', guideState.stage);
+    syncPills('guide-pour', guideState.pour);
+    syncPills('guide-taste', guideState.taste);
+    syncPills('guide-roast', guideState.roast);
+    syncPills('guide-proc', guideState.proc);
+
+    const coneEl = $('guideConeTip');
+    if (coneEl) coneEl.textContent = GUIDE_CONE_TIPS[guideState.cone] || '';
+
+    const st = GUIDE_V60_STEPS[guideState.stage], stEl = $('guideV60Stage');
+    if (st && stEl) {
+      stEl.innerHTML = `<div class="row gap6"><strong class="fs13 c-txt">${esc(st.title)}</strong><span class="badge badge-acc mono">${esc(st.time)}</span></div>
+        <p class="sub-xs c-txt lh14">${esc(st.why)}</p>
+        <p class="sub-xs c-acc fw7 lh14">Wskazówka: ${esc(st.tip)}</p>`;
+    }
+
+    const pr = GUIDE_POUR_METHODS[guideState.pour], prEl = $('guidePourCard');
+    if (pr && prEl) {
+      prEl.innerHTML = `<div class="row gap6"><strong class="fs13 c-txt">${esc(pr.title)}</strong><span class="badge badge-ai">${esc(pr.badge)}</span></div>
+        <div class="guide-pulses" aria-hidden="true">${pr.pulses.map((h, i) => `<div class="guide-pulse${i === 0 ? ' is-bloom' : ''}" style="height:${h}%" title="${i === 0 ? 'Bloom' : `Zalanie ${i}`}"></div>`).join('')}</div>
+        <div class="guide-meters">${pr.m.map(([l, v]) => meterHtml(l, v)).join('')}</div>
+        <p class="sub-xs c-mut lh14">${esc(pr.desc)}</p>`;
+    }
+
+    const tf = GUIDE_TASTE_FIXES[guideState.taste], tfEl = $('guideTasteCard');
+    if (tf && tfEl) {
+      tfEl.innerHTML = `<strong class="fs13 c-txt">${esc(tf.title)}</strong>
+        <div class="wrap gap5">${tf.tags.map((t) => `<span class="badge badge-fix">${esc(t)}</span>`).join('')}</div>
+        <p class="sub-xs c-mut lh14">${esc(tf.desc)}</p>`;
+    }
+
+    const rs = GUIDE_ROASTS[guideState.roast], rsEl = $('guideRoastCard');
+    if (rs && rsEl) {
+      rsEl.innerHTML = `<strong class="fs13 c-txt">${esc(rs.title)}</strong>
+        <div class="wrap gap5"><span class="badge badge-acc mono">${esc(rs.temp)}</span><span class="badge badge-muted mono">${esc(rs.grind)}</span></div>
+        <div class="guide-meters">${rs.m.map(([l, v]) => meterHtml(l, v)).join('')}</div>
+        <div class="rec-notes-row">${rs.notes.map((n) => `<span class="note-tag">${esc(n)}</span>`).join('')}</div>`;
+    }
+
+    const pc = GUIDE_PROCESSES[guideState.proc], pcEl = $('guideProcCard');
+    if (pc && pcEl) {
+      pcEl.innerHTML = `<strong class="fs13 c-txt">${esc(pc.title)}</strong>
+        <div class="guide-meters">${pc.m.map(([l, v]) => meterHtml(l, v)).join('')}</div>
+        <div class="rec-notes-row">${pc.tags.map((n) => `<span class="note-tag">${esc(n)}</span>`).join('')}</div>
+        <p class="sub-xs c-mut lh14">${esc(pc.tip)}</p>`;
+    }
+  }
+
+  const setGuideTab = (tab = 'v60') => {
+    const isV60 = tab !== 'coffee';
+    toggleDualView(isV60, 'guidePanelV60', 'guidePanelCoffee', 'guideTabV60', 'guideTabCoffee', true);
+    renderGuideInteractive();
+  };
+  function openGuideModal(tab = 'v60') {
+    setGuideTab(tab);
+    openModal('modalGuide');
   }
 
   function calcBrewStreak(logsByDay) {
@@ -8707,7 +9329,13 @@ input[type="range"].rng::-moz-range-thumb {
     }
     syncDraftFromCoffee(c, state.capturedWater, state.capturedMilkMl);
     persistState();
-    refreshUI();
+    if (opts.fromToday && state.tab === 'today') {
+      markDirtyExcept('today');
+      renderHeader();
+      renderToday({ heroSwap: true });
+    } else {
+      refreshUI();
+    }
   }
 
   function toggleArchiveCoffee(coffee, { animateShelf = false } = {}) {
@@ -8862,12 +9490,14 @@ input[type="range"].rng::-moz-range-thumb {
       const doseStep = Math.max(1, +(Number(c.params?.dose) || 18).toFixed(1));
       const notEnough = Boolean(bag && !bag.isEmpty && bag.dose > bag.rem);
       const cupWord = bag ? plPlural(bag.cupsLeft, 'porcja', 'porcje', 'porcji') : '';
+      const daysLeft = bag ? estimateBagDaysLeft(bag) : null;
+      const daysTxt = daysLeft ? ` · ~${daysLeft} ${daysLeft === 1 ? 'dzień' : 'dni'}` : '';
       const bagStateCls = bag ? (bag.isLow ? 'is-low' : bag.isWarn ? 'is-warn' : '') : '';
       const bagHeaderHtml = bag
         ? `<div class="row fs11 w100 gap6">
             <span class="fw7 ${bag.isLow ? 'c-bad' : bag.isWarn ? 'c-warn' : 'c-txt'}">Zapas paczki: ${fmtDose(bag.rem)} g / ${bag.bagGrams} g</span>
             <span class="wrap gap5 ai-c f0">
-              <span class="mono sub-xs fw7">${bag.isEmpty ? 'Paczka pusta' : (notEnough ? `Za mało na ${fmtDose(bag.dose)} g!` : `~${bag.cupsLeft} ${cupWord}`)}</span>
+              <span class="mono sub-xs fw7">${bag.isEmpty ? 'Paczka pusta' : (notEnough ? `Za mało na ${fmtDose(bag.dose)} g!` : `~${bag.cupsLeft} ${cupWord}${daysTxt}`)}</span>
               <span class="c-mut f0" aria-hidden="true">${svgIco('icoEdit', 11)}</span>
             </span>
           </div>
@@ -9312,7 +9942,7 @@ input[type="range"].rng::-moz-range-thumb {
   function copyRecipeToClipboard(c) {
     if (!c) return;
     const p = c.params, gr = getEffectiveGrinderDisplay(c);
-    const txt = `DripLab V60 — ${c.name} (${c.roaster})\nDawka: ${fmtDose(p.dose)} g | Woda: ${getWater(c)} ml (1:${p.ratio.toFixed(1)})\nTemp.: ${p.tempC}°C | Mielenie: ${p.grindUm} µm${gr ? ` (${gr})` : ''}\nProfil: ${getProfileName(p.profile)}${hasMilk(p) ? `\nMleko: ${p.milkMl} ml (${getMilkShort(p.milkType)})` : ''}`;
+    const txt = `DripLab V60 — ${c.name} (${c.roaster})\nDawka: ${fmtDose(p.dose)} g | Woda: ${getWater(c)} ml (1:${p.ratio.toFixed(1)})\nTemp.: ${p.tempC}°C | Mielenie: ${p.grindUm} µm${gr ? ` (${gr})` : ''}\nProfil: ${getProfileName(p.profile)}${hasMilk(p) ? `\nMleko: ${p.milkMl} ml` : ''}`;
     if (copyTextFallback(txt)) toast('Skopiowano przepis V60 do schowka!', 'ok', 2400);
   }
 
@@ -9334,7 +9964,8 @@ input[type="range"].rng::-moz-range-thumb {
       histSearch: '', histFilter: 'all', histRoasterFilter: 'all',
       delLogId: null, histChartSelectedLogId: null, histChartSelectedDay: null,
       coffeeCardId: null, coffeeCardContext: null, coffeeCardDelAsk: false, coffeeCardBagEdit: false,
-      recipeShuffleReturnId: null, editingProfileId: null, delProfileAskId: null,
+      recipeShuffleReturnId: null, editingProfileId: null, delProfileAskId: null, editingCaffExtraId: null,
+      dismissedFreshAlert: false, histCompareMode: false, histCompareIds: [],
     });
     lastRecMetaSig = '';
     if ($('shelfSearch')) $('shelfSearch').value = '';
@@ -9460,10 +10091,6 @@ input[type="range"].rng::-moz-range-thumb {
     if (!coffee) return false;
     const peer = getOtherProfilesDialedIn(coffee).find((x) => x.profileId === peerProfileId);
     if (!peer) return false;
-    if (state.settings.slidersLocked && state.recipeCoffeeId === coffee.id) {
-      toast('Odblokuj suwaki w Recepturze, aby wczytać wzorzec.', 'warn');
-      return false;
-    }
     applySavedParams(coffee, peer.dialedIn, false);
     state.recipeCoffeeId = coffee.id;
     state.recipeShuffleReturnId = null;
@@ -9492,12 +10119,46 @@ input[type="range"].rng::-moz-range-thumb {
       updatedAt: Date.now(),
     });
     coffee.dialedIn = nextDl;
-    if (applyToSliders && !state.settings.slidersLocked) applySavedParams(coffee, nextDl, false);
+    if (applyToSliders) applySavedParams(coffee, nextDl, false);
     if (coffee.id === state.activeCoffeeId) syncDraftFromCoffee(coffee);
     lastRecMetaSig = '';
     persistState(true);
     refreshUI();
     toast(`Zapisano wzorzec od: ${peer.profileName}!`, 'dialed', 2400);
+    return true;
+  }
+
+  function renderLogPinDrawerHtml(entryId) {
+    const others = state.profiles.filter((pr) => pr.id !== state.activeProfileId);
+    if (!others.length) return '';
+    return `<div class="row gap6"><span class="lbl">Przypnij do profilu</span></div>
+      <div class="wrap gap5">${others.map((pr) => {
+        const pinned = (pr.logs || []).some((l) => String(l.id) === String(entryId));
+        return `<button type="button" data-log-act="pin-profile" data-target-pid="${esc(pr.id)}" class="btn btn-sm ${pinned ? 'btn-ai-soft' : 'btn-sec'}" style="padding:4px 9px;font-size:11px;gap:5px"><span class="peer-av-xs" style="background:${esc(pr.color || PROFILE_COLORS[0])}">${esc(getProfileInitials(pr.name))}</span><span>${pinned ? `✓ ${esc(pr.name)} ×` : esc(pr.name)}</span></button>`;
+      }).join('')}</div>`;
+  }
+
+  function pinLogToProfile(entry, targetProfileId) {
+    if (!entry) return false;
+    const target = state.profiles.find((p) => p.id === targetProfileId);
+    if (!target || target.id === state.activeProfileId) return false;
+    syncActiveProfileToStore({ clone: true });
+    target.logs = Array.isArray(target.logs) ? target.logs : [];
+    target.deletedLogIds = target.deletedLogIds || {};
+    const lid = String(entry.id);
+    const exists = target.logs.some((l) => String(l.id) === lid);
+    if (exists) {
+      target.logs = target.logs.filter((l) => String(l.id) !== lid);
+      target.deletedLogIds[lid] = Date.now();
+    } else {
+      delete target.deletedLogIds[lid];
+      target.logs.unshift(normLog(deepClone(entry)));
+      target.logs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      target.logs = target.logs.slice(0, 200);
+    }
+    target.updatedAt = Date.now();
+    persistState(true);
+    toast(exists ? `Odpięto wpis z profilu „${target.name}”.` : `Przypięto wpis do profilu „${target.name}”!`, exists ? 'info' : 'ok', 2200);
     return true;
   }
 
@@ -9768,7 +10429,7 @@ input[type="range"].rng::-moz-range-thumb {
   /* 10. ZDARZENIA I INICJALIZACJA */
   function stepGrindBy(dir, withHeader = true) {
     const c = getRecipeCoffee();
-    if (!c || state.settings.slidersLocked) return;
+    if (!c) return;
     if (state.settings.kg79Enabled) {
       const cur = getActiveKg79Info(c).clicks;
       const next = clamp(cur + dir, 0, 15);
@@ -9809,7 +10470,7 @@ input[type="range"].rng::-moz-range-thumb {
 
     const applyPointer = (clientX, clientY, withHeader = false) => {
       const c = getRecipeCoffee();
-      if (!c || state.settings.slidersLocked) return;
+      if (!c) return;
       const rect = dockRect || dock.getBoundingClientRect();
       const px = (clientX - rect.left) * (DIAL_GEO.W / rect.width);
       const py = (clientY - rect.top) * (DIAL_GEO.H / rect.height);
@@ -9859,13 +10520,13 @@ input[type="range"].rng::-moz-range-thumb {
     };
 
     const onMouseDown = (e) => {
-      if (e.button !== 0 || state.settings.slidersLocked) return;
+      if (e.button !== 0) return;
       engageDrag(e.clientX, e.clientY, true, false);
     };
 
     // Na ekranach dotykowych: przytrzymanie ~150 ms aktywuje kręcenie pokrętłem (ruch > 6 px wcześniej natychmiast oddaje płynne przewijanie strony!)
     const onTouchStart = (e) => {
-      if (state.settings.slidersLocked || e.touches.length !== 1) return;
+      if (e.touches.length !== 1) return;
       clearHold(); detachWin();
       const pt = e.touches[0];
       touchStartPt = { x: pt.clientX, y: pt.clientY };
@@ -9913,12 +10574,10 @@ input[type="range"].rng::-moz-range-thumb {
     dock.addEventListener('mousedown', onMouseDown);
     dock.addEventListener('touchstart', onTouchStart, { passive: true });
     dock.addEventListener('wheel', (e) => {
-      if (state.settings.slidersLocked) return;
       e.preventDefault();
       stepGrindBy(e.deltaY < 0 ? 1 : -1);
     }, { passive: false });
     dock.addEventListener('keydown', (e) => {
-      if (state.settings.slidersLocked) return;
       if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); stepGrindBy(1); }
       else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); stepGrindBy(-1); }
     });
@@ -9983,6 +10642,7 @@ input[type="range"].rng::-moz-range-thumb {
     });
     document.addEventListener('click', (e) => {
       const t = e.target;
+      if (state.presetMenuOpen && !t.closest('#recipeFabDock')) setPresetMenu(false);
       const nav = t.closest('.nav-item[data-nav]');
       if (nav) { navigateToTab(nav.dataset.nav); return; }
       const openM = t.closest('[data-open-modal]');
@@ -10001,6 +10661,8 @@ input[type="range"].rng::-moz-range-thumb {
       ['btnProfileSwitch', () => { renderProfilesModal(); openModal('modalProfiles'); }],
       ['btnShelfFilterFab', () => { setToolbarMinimized('shelf', false); window.scrollTo({ top: 0, behavior: 'smooth' }); }],
       ['btnClearShelfTop', () => resetFilters('shelf')],
+      ['guideTabV60', () => setGuideTab('v60')],
+      ['guideTabCoffee', () => setGuideTab('coffee')],
       ['addTabJson', () => setAddTab('json')],
       ['addTabManual', () => setAddTab('manual')],
       ['btnClearJson', clearJsonPanel],
@@ -10034,13 +10696,8 @@ input[type="range"].rng::-moz-range-thumb {
         state.settings.ratioLocked = !state.settings.ratioLocked; persistState(); renderRatioLock();
         toast(state.settings.ratioLocked ? 'Ratio zablokowane — dawka i woda przeliczają się wspólnie' : 'Ratio odblokowane — niezależna regulacja dawki i wody', 'info', 2000);
       }],
-      ['btnLockSliders', () => {
-        state.settings.slidersLocked = !state.settings.slidersLocked; persistState(); renderSliderLock();
-        const c = getRecipeCoffee(); if (c) renderRecipeParams(c);
-        toast(state.settings.slidersLocked ? 'Suwaki zablokowane' : 'Suwaki odblokowane', 'info', 1800);
-      }],
       ['btnMatchProfile', () => {
-        const c = getRecipeCoffee(); if (!c || state.settings.slidersLocked) return;
+        const c = getRecipeCoffee(); if (!c) return;
         const rec = getRecommendedPreset(c);
         Object.assign(c.params, { ratio: rec.ratio, exactWater: null, tempC: rec.tempC, grindUm: rec.grindUm, grinder: '', profile: rec.profile });
         commitRecipeChange(c); toast('Przywrócono rekomendację profilu', 'ok', 2000);
@@ -10048,13 +10705,11 @@ input[type="range"].rng::-moz-range-thumb {
       ['btnMatchDialed', () => {
         const c = getRecipeCoffee(); if (!c) return;
         if (!c.dialedIn) { toast('Ta kawa nie ma jeszcze zapisanego wzorca w Dzienniku.', 'warn'); return; }
-        if (state.settings.slidersLocked) return;
         applySavedParams(c, c.dialedIn); commitRecipeChange(c); toast('Wczytano Twój wzorzec', 'dialed', 2000);
       }],
       ['btnMatchFix', () => {
         const c = getRecipeCoffee(); if (!c) return;
         if (!c.suggestedFix) { toast('Brak zapisanej korekty dla tej kawy.', 'warn'); return; }
-        if (state.settings.slidersLocked) return;
         const fix = c.suggestedFix;
         if (Number.isFinite(fix.ratio)) { c.params.ratio = fix.ratio; c.params.exactWater = null; }
         if (Number.isFinite(fix.tempC)) c.params.tempC = fix.tempC;
@@ -10067,12 +10722,12 @@ input[type="range"].rng::-moz-range-thumb {
       ['btnRecApplyFix', () => $('btnMatchFix')?.click()],
       ['btnRecDismissFix', () => dismissSuggestedFix(getRecipeCoffee())],
       ['btnKg79BoostTemp', () => {
-        const c = getRecipeCoffee(); if (!c || state.settings.slidersLocked) return;
+        const c = getRecipeCoffee(); if (!c) return;
         const off = kgOff(), curC = getActiveKg79Info(c).clicks, tc = clamp(Math.min(3, curC - 1), 0, 3);
         Object.assign(c.params, { grinder: formatKg79Short(tc), grindUm: kg79ClicksToUm(tc, off), tempC: clamp(c.params.tempC + 2, ...LIMITS.temp) });
         commitRecipeChange(c);
       }],
-      ['btnKg79Switch2Pours', () => { const c = getRecipeCoffee(); if (c && !state.settings.slidersLocked) { c.params.profile = 'two_pours'; commitRecipeChange(c, false); } }],
+      ['btnKg79Switch2Pours', () => { const c = getRecipeCoffee(); if (c) { c.params.profile = 'two_pours'; commitRecipeChange(c, false); } }],
       ['btnRecipeToBrew', () => {
         const c = getRecipeCoffee(); if (!c || c.isArchived) return;
         guardPendingBrewBeforeAction(() => {
@@ -10143,9 +10798,7 @@ input[type="range"].rng::-moz-range-thumb {
       ['btnCloseDiagSave', () => { state.diagSaveOpen = false; renderJournal(); }],
       ['btnClearHistTop', () => resetFilters('hist')],
       ['btnHistFilterFab', () => { setToolbarMinimized('hist', false); window.scrollTo({ top: 0, behavior: 'smooth' }); }],
-      ['btnToggleJournalMenu', () => setJournalMenu(!state.journalMenuOpen)],
-      ['btnAddLogModalMenu', () => { setJournalMenu(false); openAddLogModal(null); }],
-      ['btnHistActiveCoffee', () => { setJournalMenu(false); switchHistFilter(state.histFilter === 'active' ? 'all' : 'active'); }],
+      ['btnAddLogModalMenu', () => openAddLogModal(null)],
       ['btnFixHelpedYes', () => resolveFixOutcome(true)],
       ['btnFixHelpedNo', () => resolveFixOutcome(false)],
       ['btnClearSuggestedFix', () => dismissSuggestedFix(getActive())],
@@ -10253,7 +10906,7 @@ input[type="range"].rng::-moz-range-thumb {
 
     // Receptura: dawka, woda, mleko, suwaki i pokrętło
     const updateDose = (nextDose, coalesce = false) => {
-      const c = getRecipeCoffee(); if (!c || state.settings.slidersLocked) return;
+      const c = getRecipeCoffee(); if (!c) return;
       const prevWater = getWater(c);
       const lockedRatio = clamp(+(Number(c.params.ratio) || (prevWater / c.params.dose)).toFixed(1), ...LIMITS.ratio);
       c.params.dose = clamp(+(Number(nextDose) || 18).toFixed(1), ...LIMITS.dose);
@@ -10267,7 +10920,7 @@ input[type="range"].rng::-moz-range-thumb {
       commitRecipeChange(c, true, coalesce);
     };
     const updateWater = (nextWater, coalesce = false) => {
-      const c = getRecipeCoffee(); if (!c || state.settings.slidersLocked) return;
+      const c = getRecipeCoffee(); if (!c) return;
       const lockedRatio = clamp(+(Number(c.params.ratio) || (getWater(c) / c.params.dose)).toFixed(1), ...LIMITS.ratio);
       const w = clamp(Math.round(Number(nextWater) || getWater(c)), ...LIMITS.water);
       c.params.exactWater = w;
@@ -10280,7 +10933,7 @@ input[type="range"].rng::-moz-range-thumb {
       commitRecipeChange(c, true, coalesce);
     };
     const updateMilkMl = (val, coalesce = false) => {
-      const c = getRecipeCoffee(); if (!c || state.settings.slidersLocked) return;
+      const c = getRecipeCoffee(); if (!c) return;
       const ml = clamp(Math.round(Number(val) || 0), ...LIMITS.milk);
       c.params.milkMl = ml;
       c.params.milkType = ml > 0 ? (c.params.milkType && c.params.milkType !== 'none' ? c.params.milkType : 'cow') : 'none';
@@ -10296,11 +10949,11 @@ input[type="range"].rng::-moz-range-thumb {
     $('milkSlider').addEventListener('input', (e) => updateMilkMl(e.target.value, true));
     $('profileGrid').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-profile]'), c = getRecipeCoffee();
-      if (btn && c && !state.settings.slidersLocked) { c.params.profile = normProfile(btn.dataset.profile); commitRecipeChange(c, false); }
+      if (btn && c) { c.params.profile = normProfile(btn.dataset.profile); commitRecipeChange(c, false); }
     });
     $('aiSlidersHost').addEventListener('input', (e) => {
       const key = e.target.dataset.aiKey, c = getRecipeCoffee();
-      if (!key || !c || state.settings.slidersLocked) return;
+      if (!key || !c) return;
       const val = Number(e.target.value);
       if (key === 'ratio') { c.params.ratio = clamp(+val.toFixed(1), ...LIMITS.ratio); c.params.exactWater = null; }
       else if (key === 'tempC') c.params.tempC = clamp(Math.round(val), ...LIMITS.temp);
@@ -10315,7 +10968,6 @@ input[type="range"].rng::-moz-range-thumb {
       if (e.target.closest('#btnDialMinus') || e.target.closest('#btnDialPlus')) {
         stepGrindBy(e.target.closest('#btnDialPlus') ? 1 : -1, false); return;
       }
-      if (state.settings.slidersLocked) return;
       const snapAi = e.target.closest('[data-snap-ai]');
       if (snapAi) {
         const k = snapAi.dataset.snapAi;
@@ -10430,12 +11082,15 @@ input[type="range"].rng::-moz-range-thumb {
         return;
       }
       if (act === 'calendar') { openCalendarModal(); return; }
+      if (act === 'guide') { openGuideModal(); return; }
+      if (act === 'dismiss-fresh') { state.dismissedFreshAlert = true; renderToday(); return; }
+      if (act === 'fresh-card') { if (btn.dataset.coffeeId) openCoffeeCard(btn.dataset.coffeeId, 'today'); return; }
       if (act === 'shelf') { setTab('shelf'); return; }
       if (act === 'go-hist') { state.dirty.journal = true; setTab('journal'); setJournalSub('hist'); return; }
       if (act === 'pick-coffee') {
         const cf = state.coffees.find((x) => x.id === btn.dataset.coffeeId && !x.isArchived);
         if (!cf || cf.id === state.activeCoffeeId) return;
-        selectCoffee(cf.id, { resetBrew: true });
+        selectCoffee(cf.id, { resetBrew: true, fromToday: true });
         toast(`Aktywna kawa: ${cf.name}`, 'ok', 1800);
         return;
       }
@@ -10470,14 +11125,38 @@ input[type="range"].rng::-moz-range-thumb {
     const addCaffeineExtra = (label, mg) => {
       const cleanMg = clamp(Math.round(Number(mg) || 0), 0, 500);
       if (cleanMg < 1) { toast('Podaj dawkę kofeiny (1–500 mg).', 'warn'); return; }
-      const item = normCaffeineExtra({ label: String(label || 'Inny napój').trim() || 'Inny napój', caffeineMg: cleanMg });
+      const timeVal = $('caffExtraTime')?.value || '';
+      const createdAt = buildDateWithTimeMs(Date.now(), timeVal);
+      const item = normCaffeineExtra({ label: String(label || 'Inny napój').trim() || 'Inny napój', caffeineMg: cleanMg, createdAt });
       if (!item) return;
+      state.editingCaffExtraId = null;
       state.caffeineExtras.unshift(item);
+      state.caffeineExtras.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       state.caffeineExtras = state.caffeineExtras.slice(0, 100);
       markDirtyExcept('today'); state.histDirty = true;
       persistState(true);
       renderCaffeineTodayCard();
       toast(`Dodano ${item.label} (+${item.caffeineMg} mg)`, 'ok', 2000);
+    };
+    const saveCaffeineExtraEdit = (row) => {
+      if (!row) return;
+      const eid = row.dataset.caffEditRow;
+      const item = state.caffeineExtras.find((x) => String(x.id) === String(eid));
+      if (!item) return;
+      const mgEl = row.querySelector('[data-caff-edit-mg]');
+      const mg = parseInt(mgEl?.value, 10);
+      if (!Number.isFinite(mg) || mg < 1 || mg > 1000) { toast('Podaj poprawną dawkę kofeiny (1–1000 mg).', 'warn'); mgEl?.focus(); return; }
+      const nameVal = String(row.querySelector('[data-caff-edit-name]')?.value || '').trim().slice(0, 40) || 'Kawa poza V60';
+      const timeVal = row.querySelector('[data-caff-edit-time]')?.value || '';
+      item.label = nameVal;
+      item.caffeineMg = mg;
+      item.createdAt = buildDateWithTimeMs(item.createdAt, timeVal);
+      state.caffeineExtras.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      state.editingCaffExtraId = null;
+      markDirtyExcept('today'); state.histDirty = true;
+      persistState(true);
+      renderCaffeineTodayCard();
+      toast('Zaktualizowano wpis kofeiny!', 'ok', 1800);
     };
     $('caffeineTodayCard').addEventListener('click', (e) => {
       const actEl = e.target.closest('[data-caff-act]');
@@ -10485,6 +11164,7 @@ input[type="range"].rng::-moz-range-thumb {
         const act = actEl.dataset.caffAct;
         if (act === 'toggle') {
           state.caffExtraOpen = !state.caffExtraOpen;
+          if (!state.caffExtraOpen) state.editingCaffExtraId = null;
           const host = $('caffeineTodayCard');
           const dr = host?.querySelector('.caff-extra-drawer');
           if (dr) {
@@ -10502,12 +11182,29 @@ input[type="range"].rng::-moz-range-thumb {
           addCaffeineExtra(nameEl?.value || 'Inny napój', mg);
           return;
         }
+        if (act === 'cancel-edit') {
+          state.editingCaffExtraId = null;
+          renderCaffeineTodayCard();
+          return;
+        }
+        if (act === 'save-edit') {
+          saveCaffeineExtraEdit(actEl.closest('[data-caff-edit-row]'));
+          return;
+        }
       }
       const presetBtn = e.target.closest('[data-caff-preset]');
       if (presetBtn) { addCaffeineExtra(presetBtn.dataset.caffPreset, Number(presetBtn.dataset.caffMg)); return; }
+      const editBtn = e.target.closest('[data-caff-edit]');
+      if (editBtn) {
+        state.editingCaffExtraId = String(editBtn.dataset.caffEdit);
+        renderCaffeineTodayCard();
+        $('caffeineTodayCard').querySelector('[data-caff-edit-name]')?.focus();
+        return;
+      }
       const delBtn = e.target.closest('[data-caff-del]');
       if (delBtn) {
         const id = delBtn.dataset.caffDel;
+        if (state.editingCaffExtraId === String(id)) state.editingCaffExtraId = null;
         state.caffeineExtras = state.caffeineExtras.filter((x) => String(x.id) !== String(id));
         markDirtyExcept('today'); state.histDirty = true;
         persistState(true);
@@ -10516,9 +11213,33 @@ input[type="range"].rng::-moz-range-thumb {
       }
     });
     $('caffeineTodayCard').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && (e.target.id === 'caffCustomName' || e.target.id === 'caffCustomMg')) {
+      if (e.key !== 'Enter') return;
+      if (e.target.id === 'caffCustomName' || e.target.id === 'caffCustomMg') {
         e.preventDefault();
         $('caffeineTodayCard').querySelector('[data-caff-act="add-custom"]')?.click();
+      } else if (e.target.closest('[data-caff-edit-row]')) {
+        e.preventDefault();
+        saveCaffeineExtraEdit(e.target.closest('[data-caff-edit-row]'));
+      }
+    });
+    $('modalGuide')?.addEventListener('click', (e) => {
+      const accBtn = e.target.closest('.guide-acc-btn');
+      if (accBtn) {
+        const acc = accBtn.closest('.guide-acc');
+        const fold = acc?.querySelector('.guide-acc-fold');
+        if (acc && fold) {
+          const willOpen = fold.classList.contains('is-collapsed');
+          acc.classList.toggle('open', willOpen);
+          fold.classList.toggle('is-collapsed', !willOpen);
+          fold.setAttribute('aria-hidden', String(!willOpen));
+          accBtn.setAttribute('aria-expanded', String(willOpen));
+        }
+        return;
+      }
+      const p = e.target.closest('.guide-pill');
+      if (!p) return;
+      for (const [k, dk] of [['cone', 'guideCone'], ['stage', 'guideStage'], ['pour', 'guidePour'], ['taste', 'guideTaste'], ['roast', 'guideRoast'], ['proc', 'guideProc']]) {
+        if (p.dataset[dk]) { guideState[k] = p.dataset[dk]; renderGuideInteractive(); break; }
       }
     });
     // Dziennik, diagnostyka i historia
@@ -10759,6 +11480,24 @@ input[type="range"].rng::-moz-range-thumb {
 
     $('historyList').addEventListener('click', (e) => {
       if (e.target.closest('[data-hist-calendar]')) { openCalendarModal(); return; }
+      if (e.target.closest('[data-hist-compare-toggle]')) {
+        state.histCompareMode = !state.histCompareMode;
+        if (!state.histCompareMode) state.histCompareIds = [];
+        renderJournal();
+        return;
+      }
+      if (e.target.closest('[data-hist-compare-swap]')) {
+        if (Array.isArray(state.histCompareIds) && state.histCompareIds.length === 2) {
+          state.histCompareIds = [state.histCompareIds[1], state.histCompareIds[0]];
+          renderJournal();
+        }
+        return;
+      }
+      if (e.target.closest('[data-hist-compare-clear]')) {
+        state.histCompareIds = [];
+        renderJournal();
+        return;
+      }
       if (handleChartInteraction(e)) return;
       const trendBtn = e.target.closest('[data-hist-trend-toggle]');
       if (trendBtn) {
@@ -10795,6 +11534,17 @@ input[type="range"].rng::-moz-range-thumb {
         card.querySelectorAll('[data-log-act="toggle-note"].note-pill-btn').forEach((b) => { b.classList.toggle('is-open', willOpen); b.setAttribute('aria-expanded', String(willOpen)); });
         return;
       }
+      if (act === 'compare-pick') {
+        const lid = String(entry.id);
+        const cur = Array.isArray(state.histCompareIds) ? [...state.histCompareIds] : [];
+        const idx = cur.findIndex((id) => String(id) === lid);
+        if (idx !== -1) cur.splice(idx, 1);
+        else if (cur.length < 2) cur.push(lid);
+        else cur[1] = lid;
+        state.histCompareIds = cur;
+        renderJournal();
+        return;
+      }
       const coffee = state.coffees.find((x) => x.id === entry.coffeeId);
       if (act === 'card') {
         if (coffee) openCoffeeCard(coffee.id, 'history');
@@ -10815,6 +11565,31 @@ input[type="range"].rng::-moz-range-thumb {
       if (act === 'coarsen-kg79') {
         const shifted = shiftCoffeeOneClickCoarse(coffee);
         if (shifted) { if (coffee.id === state.activeCoffeeId) syncDraftFromCoffee(coffee); persistState(true); refreshUI(); toast(`Zmieniono ustawienie na ${shifted.label}!`, 'ok'); }
+        return;
+      }
+      if (act === 'pin-toggle') {
+        const dr = card.querySelector('.log-pin-drawer'); if (!dr) return;
+        const willOpen = dr.classList.contains('is-collapsed');
+        if (willOpen) {
+          $('historyList')?.querySelectorAll('.log-pin-drawer:not(.is-collapsed)').forEach((other) => {
+            if (other === dr) return;
+            other.classList.add('is-collapsed');
+            other.setAttribute('aria-hidden', 'true');
+            other.closest('.log-card')?.querySelector('[data-log-act="pin-toggle"]')?.setAttribute('aria-expanded', 'false');
+          });
+        }
+        dr.classList.toggle('is-collapsed', !willOpen);
+        dr.setAttribute('aria-hidden', String(!willOpen));
+        actEl.setAttribute('aria-expanded', String(willOpen));
+        return;
+      }
+      if (act === 'pin-profile') {
+        if (pinLogToProfile(entry, actEl.dataset.targetPid)) {
+          const dr = card.querySelector('.log-pin-drawer');
+          if (dr) dr.innerHTML = renderLogPinDrawerHtml(entry.id);
+          const cnt = state.profiles.filter((pr) => pr.id !== state.activeProfileId && (pr.logs || []).some((l) => String(l.id) === String(entry.id))).length;
+          card.querySelector('[data-log-act="pin-toggle"]')?.classList.toggle('c-acc', cnt > 0);
+        }
         return;
       }
       if (act === 'edit') { openAddLogModal(entry); return; }
@@ -10910,6 +11685,16 @@ input[type="range"].rng::-moz-range-thumb {
       state.newProfileColor = sw.dataset.newProfColor;
       syncProfileAddFormUI();
     });
+    $('waterTypeSeg')?.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-water-type]');
+      if (!b || !WATER_TYPES[b.dataset.waterType]) return;
+      state.settings.waterType = b.dataset.waterType;
+      persistState(true);
+      renderSettings();
+      if (state.tab === 'recipe') renderRecipe(false);
+      else state.dirty.recipe = true;
+      toast(`Woda: ${WATER_TYPES[b.dataset.waterType].label}`, 'info', 1800);
+    });
     $('settingsProfilesList').addEventListener('click', (e) => {
       const actEl = e.target.closest('[data-prof-act]');
       const item = e.target.closest('[data-prof-item]');
@@ -10981,6 +11766,7 @@ input[type="range"].rng::-moz-range-thumb {
     $('themeGrid').addEventListener('click', (e) => { const tile = e.target.closest('[data-theme]'); if (tile) applyTheme(tile.dataset.theme, true); });
     [
       ['tglBrewAlwaysDark', 'brewAlwaysDark', () => renderSettings()],
+      ['tglKeepAwake', 'keepAwakeGlobal', () => { renderSettings(); syncWakeLock(); }],
       ['tglToasts', 'toasts', (on) => { if (on) toast('Dymki powiadomień włączone.', 'info', 2000, true); }],
       ['tglSound', 'sound', () => renderSettings()],
       ['tglKg79', 'kg79Enabled', () => refreshUI(true)],
@@ -11204,6 +11990,10 @@ input[type="range"].rng::-moz-range-thumb {
       syncWakeLock();
       if (!document.hidden && state.tab === 'brew' && state.brewSub === 'sw' && getActive()) renderStopwatch(true);
     });
+    document.addEventListener('pointerdown', () => {
+      if (shouldHoldWakeLock() && !wakeLockSentinel) syncWakeLock();
+    }, { once: true, passive: true });
+    window.addEventListener('resize', scheduleFabClearance, { passive: true });
     window.addEventListener('beforeunload', flushLocalState);
     window.addEventListener('pagehide', flushLocalState);
   }
@@ -11264,7 +12054,7 @@ input[type="range"].rng::-moz-range-thumb {
 
       const onStart = (e) => {
         if (window.innerWidth >= 520 || e.touches.length !== 1) return;
-        if (bg.classList.contains('is-behind') || bg.classList.contains('is-closing')) return;
+        if (bg.classList.contains('is-behind') || bg.classList.contains('is-closing') || bg.classList.contains('chart-fullscreen')) return;
         if (e.target.closest('button, input, select, textarea, a')) return;
         const inHead = Boolean(e.target.closest('.modal-head')) || (e.touches[0].clientY - box.getBoundingClientRect().top <= 28);
         if (!inHead) return;
