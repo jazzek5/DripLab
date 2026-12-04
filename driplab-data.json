@@ -498,8 +498,8 @@
         "c-1796407985956": {
           "params": {
             "dose": 18,
-            "ratio": 15.5,
-            "exactWater": null,
+            "ratio": 14.1,
+            "exactWater": 254,
             "tempC": 89,
             "grindUm": 820,
             "profile": "two_pours",
@@ -510,7 +510,7 @@
           "dialedIn": null,
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1796407985957
+          "updatedAt": 1796407992384
         }
       },
       "deletedLogIds": {
@@ -527,7 +527,7 @@
         "1795633994721": 1795984820231
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796407985957
+      "updatedAt": 1796407992201
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1138,5 +1138,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796407985957
+  "updatedAt": 1796407992201
 }
