@@ -533,11 +533,11 @@
         "c-1796407985956": {
           "params": {
             "dose": 14,
-            "ratio": 17.9,
-            "exactWater": 250,
-            "tempC": 89,
-            "grindUm": 810,
-            "profile": "two_pours",
+            "ratio": 15.3,
+            "exactWater": null,
+            "tempC": 86,
+            "grindUm": 900,
+            "profile": "single_pour",
             "grinder": "3 kliki od COARSE",
             "milkType": "cow",
             "milkMl": 100
@@ -545,7 +545,7 @@
           "dialedIn": null,
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1796417291181
+          "updatedAt": 1796419729608
         }
       },
       "deletedLogIds": {
@@ -563,7 +563,7 @@
         "1796408907425": 1796417314779
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796419396835
+      "updatedAt": 1796419729608
     },
     {
       "id": "p-1795976872885-a6c",
@@ -806,7 +806,7 @@
       "schemaVersion": 1,
       "id": "c-1796407985956",
       "scope": "shared",
-      "metaUpdatedAt": 1796407985956,
+      "metaUpdatedAt": 1796419729605,
       "bagUpdatedAt": 1796408907426,
       "isFavorite": false,
       "isArchived": false,
@@ -817,56 +817,61 @@
       "name": "DECAF Meksyk Swiss Water",
       "roaster": "Podkawa",
       "origin": "Meksyk",
-      "process": "Swiss Water",
+      "process": "Swiss Water (Decaf)",
       "variety": null,
       "altitude": null,
       "scaScore": null,
       "roastLevel": "medium",
-      "roastLabel": "Średnie / uniwersalne (decaf)",
+      "roastLabel": "Średnie (omni-roast)",
       "tastingNotes": [
+        "orzechy",
+        "cytrynowa herbata",
         "czarna herbata",
-        "cytryna",
-        "gruszka",
-        "orzechy"
+        "gruszka"
       ],
-      "caffeineMgPerGram": 0.3,
-      "caffeineMgPer15g": 5,
-      "strategySummary": "Ziarna bezkofeinowe po procesie Swiss Water mają bardziej porowatą strukturę i łatwo uwalniają pył. Nieco niższa temperatura, grubsze mielenie i spokojne dwa zalania pozwalają zachować herbaciano-owocowy charakter bez goryczy i zatykania filtra.",
+      "caffeineMgPerGram": 0.2,
+      "caffeineMgPer15g": 3,
+      "strategySummary": "Ziarna bezkofeinowe Swiss Water w średnim wypale omni-roast są bardzo porowate, kruche i produkują dużo pyłu. Niska temperatura (86 °C), grube mielenie oraz pojedyncze, spokojne zalanie bez mieszania pozwolą uzyskać czysty, herbaciano-orzechowy napar bez goryczy i zatykania filtra.",
       "verificationStatus": "web_verified",
-      "verificationNote": "Zweryfikowano na karcie produktu palarni Podkawa oraz w bazie Kawoskop (na etykiecie widnieje data pakowania 01.12.26, brak osobnej daty wypalania).",
+      "verificationNote": "Zweryfikowano na oficjalnej karcie produktu palarni Podkawa (średnie palenie omni-roast pod ekspres i przelew, metoda Swiss Water) oraz w serwisach Kawoskop i Allegro. Na etykiecie widnieje data pakowania/numer partii 01.12.26 (przyjęta jako data palenia). W recenzjach użytkowników odnotowywano ciemniejszy wygląd i podatność na gorycz, co uwzględniono obniżając temperaturę i pogrubiając mielenie.",
       "sources": [
         {
-          "title": "DECAF Meksyk Swiss Water – Podkawa – palarnia kawy Łódź",
+          "title": "Podkawa - DECAF Meksyk Swiss Water",
           "url": "https://podkawa.pl/produkt/decaf-meksyk/"
         },
         {
-          "title": "DECAF Meksyk Swiss Water - Podkawa | Kawoskop",
+          "title": "Kawoskop - DECAF Meksyk Swiss Water (Podkawa)",
           "url": "https://kawoskop.pl/kawy/podkawa-pl-decaf-meksyk-swiss-water"
+        },
+        {
+          "title": "Allegro - Decaf Meksyk Podkawa (opis i opinie)",
+          "url": "https://allegro.pl/oferta/decaf-meksyk-1000g-podkawa-15784060852"
         }
       ],
-      "ratioMin": 15,
-      "ratioMax": 16,
-      "ratioRecommended": 15.5,
-      "tempMin": 88,
-      "tempMax": 90,
-      "tempRecommended": 89,
-      "grindMinUm": 760,
-      "grindMaxUm": 880,
-      "grindRecommendedUm": 820,
-      "pourProfile": "two_pours",
+      "ratioMin": 14.8,
+      "ratioMax": 15.8,
+      "ratioRecommended": 15.3,
+      "tempMin": 84,
+      "tempMax": 88,
+      "tempRecommended": 86,
+      "grindMinUm": 820,
+      "grindMaxUm": 980,
+      "grindRecommendedUm": 900,
+      "pourProfile": "single_pour",
       "checklistExtras": [
-        "Nie mieszaj łyżeczką ani nie kręć energicznie dripperem, aby nie ściągać drobnego pyłu na ścianki filtra.",
-        "Kontroluj czas przelewu — przy zbyt wolnym spływie przejdź bliżej górnej granicy przedziału mielenia."
+        "Nalewaj wodę bardzo spokojnym, niskim strumieniem i zrezygnuj z kręcenia dripperem (swirl), ponieważ ziarno po procesie Swiss Water łatwo zatyka filtr drobnym pyłem.",
+        "Kawa jest bardzo świeża (data pakowania 01.12.2026) — zastosuj dłuższy blooming (45 s) i rozważ dodatkowe kilka dni odgazowania dla gładszego smaku.",
+        "Nie podnoś temperatury powyżej 88 °C; ciemniejszy kolor ziarna jest naturalny dla dekofeinizacji wodnej, ale zbyt gorąca woda szybko uwydatni popiołową gorycz."
       ],
       "dialedIn": null,
       "suggestedFix": null,
       "params": {
         "dose": 18,
-        "ratio": 15.5,
+        "ratio": 15.3,
         "exactWater": null,
-        "tempC": 89,
-        "grindUm": 820,
-        "profile": "two_pours",
+        "tempC": 86,
+        "grindUm": 900,
+        "profile": "single_pour",
         "grinder": "",
         "milkType": "none",
         "milkMl": 0
@@ -1235,5 +1240,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796419396835
+  "updatedAt": 1796419729608
 }
