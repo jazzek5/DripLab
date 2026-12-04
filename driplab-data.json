@@ -16,7 +16,7 @@
         "brewAlwaysDark": true,
         "keepAwakeGlobal": true,
         "ratioLocked": false,
-        "kg79Enabled": true,
+        "kg79Enabled": false,
         "kg79Offset": 2,
         "swManualMode": true,
         "waterType": "filtered",
@@ -557,7 +557,7 @@
         "1796408907425": 1796417314779
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796418057128
+      "updatedAt": 1796418139298
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1229,5 +1229,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796418057128
+  "updatedAt": 1796418139298
 }
