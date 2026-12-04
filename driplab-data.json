@@ -769,15 +769,30 @@
             "milkType": "none",
             "milkMl": 0
           },
-          "dialedIn": null,
+          "dialedIn": {
+            "logId": "1796408907425",
+            "dose": 14,
+            "water": 250,
+            "ratio": 17.9,
+            "temp": 89,
+            "grindUm": 810,
+            "grinderClicks": "3 kliki od COARSE",
+            "pourProfile": "two_pours",
+            "milkType": "cow",
+            "milkMl": 100,
+            "brewTimeSec": 307,
+            "rating": 4,
+            "sharedFrom": null,
+            "updatedAt": 1796417367616
+          },
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1796417302659
+          "updatedAt": 1796417367616
         }
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1796417314779
+      "updatedAt": 1796417367616
     }
   ],
   "sharedCoffees": [
@@ -1214,5 +1229,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796417314779
+  "updatedAt": 1796417367616
 }
