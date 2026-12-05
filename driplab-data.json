@@ -24,7 +24,7 @@
         "caffeineDailyLimit": 400,
         "bedtime": "23:00"
       },
-      "activeCoffeeId": "c-1795813191375",
+      "activeCoffeeId": "c-1796490194808",
       "logs": [
         {
           "id": "1796469176156",
@@ -550,6 +550,23 @@
           "suggestedFix": null,
           "isFavorite": false,
           "updatedAt": 1796419729608
+        },
+        "c-1796490194808": {
+          "params": {
+            "dose": 18,
+            "ratio": 15.2,
+            "exactWater": null,
+            "tempC": 88,
+            "grindUm": 840,
+            "profile": "two_pours",
+            "grinder": "",
+            "milkType": "none",
+            "milkMl": 0
+          },
+          "dialedIn": null,
+          "suggestedFix": null,
+          "isFavorite": false,
+          "updatedAt": 1796490194811
         }
       },
       "deletedLogIds": {
@@ -567,7 +584,7 @@
         "1796408907425": 1796417314779
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796480752956
+      "updatedAt": 1796490194810
     },
     {
       "id": "p-1795976872885-a6c",
@@ -806,6 +823,81 @@
     }
   ],
   "sharedCoffees": [
+    {
+      "schemaVersion": 1,
+      "id": "c-1796490194808",
+      "scope": "shared",
+      "metaUpdatedAt": 1796490194808,
+      "bagUpdatedAt": 1796490194808,
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": null,
+      "bagGrams": null,
+      "remainingGrams": null,
+      "createdAt": 1796490194808,
+      "name": "For a Good Ride Espresso (Edycja 2026)",
+      "roaster": "Coffee & Sons",
+      "origin": "Brazylia",
+      "process": "Natural",
+      "variety": null,
+      "altitude": null,
+      "scaScore": null,
+      "roastLevel": "medium",
+      "roastLabel": "Średnie (pod espresso)",
+      "tastingNotes": [
+        "krówka",
+        "karmel",
+        "prażone orzechy",
+        "wanilia"
+      ],
+      "caffeineMgPerGram": 10.5,
+      "caffeineMgPer15g": 158,
+      "strategySummary": "Średnio palony natural z Brazylii pod espresso ma wysoką rozpuszczalność i produkuje więcej pyłu. Obniżona temperatura (88 °C), grubsze mielenie, krótsze ratio i dwa spokojne zalania wydobędą słodycz krówki, karmelu i wanilii bez goryczy.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Potwierdzono w oficjalnym komunikacie prasowym Coffee & Sons (7. edycja 2026) na aboutmarketing.pl oraz w zapowiedzi na mycoffeehub.pl (Brazylia, obróbka naturalna, profil pod espresso o nutach krówki, karmelu, prażonych orzechów i wanilii).",
+      "sources": [
+        {
+          "title": "aboutmarketing.pl - Coffee & Sons wraca z projektem For a Good Ride (202",
+          "url": "https://aboutmarketing.pl/coffee-sons-wraca-z-projektem-for-a-good-ride/"
+        },
+        {
+          "title": "MyCoffeeHub.pl - Coffee & Sons: For a Good Ride 7. edycja",
+          "url": "https://mycoffeehub.pl/nowosci"
+        },
+        {
+          "title": "TrustMate - Kawa ziarnista For A Good Ride Espresso (Coffee & Sons)",
+          "url": "https://trustmate.io/p/coffeeandsons-pl/product/391/kawa-ziarnista-for-a-good-ride-espresso-waga-1-kg"
+        }
+      ],
+      "ratioMin": 14.8,
+      "ratioMax": 15.8,
+      "ratioRecommended": 15.2,
+      "tempMin": 86,
+      "tempMax": 90,
+      "tempRecommended": 88,
+      "grindMinUm": 760,
+      "grindMaxUm": 920,
+      "grindRecommendedUm": 840,
+      "pourProfile": "two_pours",
+      "checklistExtras": [
+        "Po bloomingu unikaj mocnego mieszania i kręcenia dripperem, aby drobny pył ze średniego palenia nie zatkał filtra.",
+        "Nie przekraczaj 90 °C i zakończ parzenie przy krótszym ratio (ok. 1:15,2), by w końcówce nie wyciągnąć palonej goryczki.",
+        "Celuj w całkowity czas parzenia ok. 2:15–2:35; jeśli napar wyjdzie zbyt ciężki, zwiększ grubość mielenia."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 15.2,
+        "exactWater": null,
+        "tempC": 88,
+        "grindUm": 840,
+        "profile": "two_pours",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
     {
       "schemaVersion": 1,
       "id": "c-1796407985956",
@@ -1244,5 +1336,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796480752956
+  "updatedAt": 1796490194810
 }
