@@ -374,29 +374,29 @@
         }
       ],
       "lastBrew": {
-        "id": "1796409434228",
-        "finishedAt": 1796409417526,
-        "coffeeId": "c-1795894731959",
-        "coffeeName": "Pomocna Pszczoła",
-        "roaster": "CRAFTBE",
+        "id": "1796468825868",
+        "finishedAt": 1796468825858,
+        "coffeeId": "c-1795813191375",
+        "coffeeName": "Brazylia Black Rainforest",
+        "roaster": "Zacisze Anioła",
         "dose": 19,
         "water": 300,
         "ratio": 15.8,
-        "temp": 89,
-        "grindUm": 810,
-        "grinderClicks": "3 kliki od COARSE",
+        "temp": 88,
+        "grindUm": 920,
+        "grinderClicks": "2 kliki od COARSE",
         "pourProfile": "two_pours",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": 3,
-        "brewTimeSec": 212,
+        "kg79Clicks": 2,
+        "brewTimeSec": 229,
         "plannedTimeSec": 150,
-        "caffeineMg": 205,
+        "caffeineMg": 201,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:55 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:36 (plan 0:35) · Przelanie: 1:19 (plan 0:40) · Dolej mleko: 0:35 (plan 0:15)",
-        "savedLogId": "1796409434228"
+        "manualSplitsSummary": "Blooming: 0:40 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 1:51 (plan 0:40) · Dolej mleko: 0:39 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -563,7 +563,7 @@
         "1796408907425": 1796417314779
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796419775663
+      "updatedAt": 1796468825869
     },
     {
       "id": "p-1795976872885-a6c",
@@ -802,6 +802,81 @@
     }
   ],
   "sharedCoffees": [
+    {
+      "schemaVersion": 1,
+      "id": "c-1796407985956",
+      "scope": "shared",
+      "metaUpdatedAt": 1796419729605,
+      "bagUpdatedAt": 1796408907426,
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": "2026-12-01",
+      "bagGrams": 250,
+      "remainingGrams": 236,
+      "createdAt": 1796407985956,
+      "name": "DECAF Meksyk Swiss Water",
+      "roaster": "Podkawa",
+      "origin": "Meksyk",
+      "process": "Swiss Water (Decaf)",
+      "variety": null,
+      "altitude": null,
+      "scaScore": null,
+      "roastLevel": "medium",
+      "roastLabel": "Średnie (omni-roast)",
+      "tastingNotes": [
+        "orzechy",
+        "cytrynowa herbata",
+        "czarna herbata",
+        "gruszka"
+      ],
+      "caffeineMgPerGram": 0.2,
+      "caffeineMgPer15g": 3,
+      "strategySummary": "Ziarna bezkofeinowe Swiss Water w średnim wypale omni-roast są bardzo porowate, kruche i produkują dużo pyłu. Niska temperatura (86 °C), grube mielenie oraz pojedyncze, spokojne zalanie bez mieszania pozwolą uzyskać czysty, herbaciano-orzechowy napar bez goryczy i zatykania filtra.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Zweryfikowano na oficjalnej karcie produktu palarni Podkawa (średnie palenie omni-roast pod ekspres i przelew, metoda Swiss Water) oraz w serwisach Kawoskop i Allegro. Na etykiecie widnieje data pakowania/numer partii 01.12.26 (przyjęta jako data palenia). W recenzjach użytkowników odnotowywano ciemniejszy wygląd i podatność na gorycz, co uwzględniono obniżając temperaturę i pogrubiając mielenie.",
+      "sources": [
+        {
+          "title": "Podkawa - DECAF Meksyk Swiss Water",
+          "url": "https://podkawa.pl/produkt/decaf-meksyk/"
+        },
+        {
+          "title": "Kawoskop - DECAF Meksyk Swiss Water (Podkawa)",
+          "url": "https://kawoskop.pl/kawy/podkawa-pl-decaf-meksyk-swiss-water"
+        },
+        {
+          "title": "Allegro - Decaf Meksyk Podkawa (opis i opinie)",
+          "url": "https://allegro.pl/oferta/decaf-meksyk-1000g-podkawa-15784060852"
+        }
+      ],
+      "ratioMin": 14.8,
+      "ratioMax": 15.8,
+      "ratioRecommended": 15.3,
+      "tempMin": 84,
+      "tempMax": 88,
+      "tempRecommended": 86,
+      "grindMinUm": 820,
+      "grindMaxUm": 980,
+      "grindRecommendedUm": 900,
+      "pourProfile": "single_pour",
+      "checklistExtras": [
+        "Nalewaj wodę bardzo spokojnym, niskim strumieniem i zrezygnuj z kręcenia dripperem (swirl), ponieważ ziarno po procesie Swiss Water łatwo zatyka filtr drobnym pyłem.",
+        "Kawa jest bardzo świeża (data pakowania 01.12.2026) — zastosuj dłuższy blooming (45 s) i rozważ dodatkowe kilka dni odgazowania dla gładszego smaku.",
+        "Nie podnoś temperatury powyżej 88 °C; ciemniejszy kolor ziarna jest naturalny dla dekofeinizacji wodnej, ale zbyt gorąca woda szybko uwydatni popiołową gorycz."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 15.3,
+        "exactWater": null,
+        "tempC": 86,
+        "grindUm": 900,
+        "profile": "single_pour",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
     {
       "schemaVersion": 1,
       "id": "c-1795894731959",
@@ -1161,84 +1236,9 @@
         "milkType": "none",
         "milkMl": 0
       }
-    },
-    {
-      "schemaVersion": 1,
-      "id": "c-1796407985956",
-      "scope": "shared",
-      "metaUpdatedAt": 1796419729605,
-      "bagUpdatedAt": 1796408907426,
-      "isFavorite": false,
-      "isArchived": false,
-      "roastDate": "2026-12-01",
-      "bagGrams": 250,
-      "remainingGrams": 236,
-      "createdAt": 1796407985956,
-      "name": "DECAF Meksyk Swiss Water",
-      "roaster": "Podkawa",
-      "origin": "Meksyk",
-      "process": "Swiss Water (Decaf)",
-      "variety": null,
-      "altitude": null,
-      "scaScore": null,
-      "roastLevel": "medium",
-      "roastLabel": "Średnie (omni-roast)",
-      "tastingNotes": [
-        "orzechy",
-        "cytrynowa herbata",
-        "czarna herbata",
-        "gruszka"
-      ],
-      "caffeineMgPerGram": 0.2,
-      "caffeineMgPer15g": 3,
-      "strategySummary": "Ziarna bezkofeinowe Swiss Water w średnim wypale omni-roast są bardzo porowate, kruche i produkują dużo pyłu. Niska temperatura (86 °C), grube mielenie oraz pojedyncze, spokojne zalanie bez mieszania pozwolą uzyskać czysty, herbaciano-orzechowy napar bez goryczy i zatykania filtra.",
-      "verificationStatus": "web_verified",
-      "verificationNote": "Zweryfikowano na oficjalnej karcie produktu palarni Podkawa (średnie palenie omni-roast pod ekspres i przelew, metoda Swiss Water) oraz w serwisach Kawoskop i Allegro. Na etykiecie widnieje data pakowania/numer partii 01.12.26 (przyjęta jako data palenia). W recenzjach użytkowników odnotowywano ciemniejszy wygląd i podatność na gorycz, co uwzględniono obniżając temperaturę i pogrubiając mielenie.",
-      "sources": [
-        {
-          "title": "Podkawa - DECAF Meksyk Swiss Water",
-          "url": "https://podkawa.pl/produkt/decaf-meksyk/"
-        },
-        {
-          "title": "Kawoskop - DECAF Meksyk Swiss Water (Podkawa)",
-          "url": "https://kawoskop.pl/kawy/podkawa-pl-decaf-meksyk-swiss-water"
-        },
-        {
-          "title": "Allegro - Decaf Meksyk Podkawa (opis i opinie)",
-          "url": "https://allegro.pl/oferta/decaf-meksyk-1000g-podkawa-15784060852"
-        }
-      ],
-      "ratioMin": 14.8,
-      "ratioMax": 15.8,
-      "ratioRecommended": 15.3,
-      "tempMin": 84,
-      "tempMax": 88,
-      "tempRecommended": 86,
-      "grindMinUm": 820,
-      "grindMaxUm": 980,
-      "grindRecommendedUm": 900,
-      "pourProfile": "single_pour",
-      "checklistExtras": [
-        "Nalewaj wodę bardzo spokojnym, niskim strumieniem i zrezygnuj z kręcenia dripperem (swirl), ponieważ ziarno po procesie Swiss Water łatwo zatyka filtr drobnym pyłem.",
-        "Kawa jest bardzo świeża (data pakowania 01.12.2026) — zastosuj dłuższy blooming (45 s) i rozważ dodatkowe kilka dni odgazowania dla gładszego smaku.",
-        "Nie podnoś temperatury powyżej 88 °C; ciemniejszy kolor ziarna jest naturalny dla dekofeinizacji wodnej, ale zbyt gorąca woda szybko uwydatni popiołową gorycz."
-      ],
-      "dialedIn": null,
-      "suggestedFix": null,
-      "params": {
-        "dose": 18,
-        "ratio": 15.3,
-        "exactWater": null,
-        "tempC": 86,
-        "grindUm": 900,
-        "profile": "single_pour",
-        "grinder": "",
-        "milkType": "none",
-        "milkMl": 0
-      }
     }
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796420948448
+  "updatedAt": 1796468825869
 }
