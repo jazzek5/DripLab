@@ -565,8 +565,8 @@
           },
           "dialedIn": null,
           "suggestedFix": null,
-          "isFavorite": true,
-          "updatedAt": 1796490201719
+          "isFavorite": false,
+          "updatedAt": 1796490203000
         }
       },
       "deletedLogIds": {
@@ -584,7 +584,7 @@
         "1796408907425": 1796417314779
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796490201539
+      "updatedAt": 1796490202819
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1336,5 +1336,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796490201539
+  "updatedAt": 1796490202819
 }
