@@ -27,6 +27,34 @@
       "activeCoffeeId": "c-1796490194808",
       "logs": [
         {
+          "id": "1796493661521",
+          "createdAt": 1796490729992,
+          "coffeeId": "c-1796490194808",
+          "coffeeName": "For a Good Ride Espresso (Edycja 2026)",
+          "roaster": "Coffee & Sons",
+          "date": "05.12, 18:12",
+          "dose": 19,
+          "water": 300,
+          "ratio": 15.8,
+          "temp": 88,
+          "grindUm": 920,
+          "grinderClicks": "2 kliki od COARSE",
+          "pourProfile": "two_pours",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 300,
+          "brewTimeSec": 208,
+          "plannedTimeSec": 150,
+          "caffeineMg": 200,
+          "sharePct": 100,
+          "rating": 4,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:41 (plan 0:35) · Przelanie: 1:29 (plan 0:40) · Dolej mleko: 0:47 (plan 0:15)"
+        },
+        {
           "id": "1796469176156",
           "createdAt": 1796468825858,
           "coffeeId": "c-1795813191375",
@@ -402,7 +430,7 @@
         }
       ],
       "lastBrew": {
-        "id": "1796490730013",
+        "id": "1796493661521",
         "finishedAt": 1796490729992,
         "coffeeId": "c-1796490194808",
         "coffeeName": "For a Good Ride Espresso (Edycja 2026)",
@@ -424,7 +452,7 @@
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:41 (plan 0:35) · Przelanie: 1:29 (plan 0:40) · Dolej mleko: 0:47 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1796493661521"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -608,7 +636,7 @@
         "1796408907425": 1796417314779
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796493648705
+      "updatedAt": 1796493661525
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1360,5 +1388,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796493648705
+  "updatedAt": 1796493661525
 }
