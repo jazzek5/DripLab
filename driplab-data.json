@@ -15,7 +15,7 @@
         "toasts": false,
         "brewAlwaysDark": true,
         "keepAwakeGlobal": true,
-        "ratioLocked": true,
+        "ratioLocked": false,
         "kg79Enabled": true,
         "kg79Offset": 2,
         "swManualMode": true,
@@ -584,7 +584,7 @@
         "1796408907425": 1796417314779
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796490242179
+      "updatedAt": 1796490244325
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1336,5 +1336,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796490242179
+  "updatedAt": 1796490244325
 }
