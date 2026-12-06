@@ -458,11 +458,11 @@
         }
       ],
       "lastBrew": {
-        "id": "1796560560978",
-        "finishedAt": 1796559842708,
-        "coffeeId": "c-1796490194808",
-        "coffeeName": "For a Good Ride Espresso (Edycja 2026)",
-        "roaster": "Coffee & Sons",
+        "id": "1796580330031",
+        "finishedAt": 1796580330030,
+        "coffeeId": "c-1795813191375",
+        "coffeeName": "Brazylia Black Rainforest",
+        "roaster": "Zacisze Anioła",
         "dose": 19,
         "water": 300,
         "ratio": 15.8,
@@ -474,13 +474,13 @@
         "milkMl": 100,
         "plannedWater": 300,
         "kg79Clicks": 2,
-        "brewTimeSec": 217,
+        "brewTimeSec": 226,
         "plannedTimeSec": 150,
-        "caffeineMg": 200,
+        "caffeineMg": 201,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:48 (plan 0:35) · Przelanie: 1:31 (plan 0:40) · Dolej mleko: 0:38 (plan 0:15)",
-        "savedLogId": "1796560560978"
+        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:43 (plan 0:40) · Zalanie 2: 0:46 (plan 0:35) · Przelanie: 1:41 (plan 0:40) · Dolej mleko: 0:37 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -682,7 +682,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796579999027
+      "updatedAt": 1796580330032
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1575,5 +1575,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796579999027
+  "updatedAt": 1796580330032
 }
