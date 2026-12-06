@@ -629,13 +629,13 @@
             "grindUm": 780,
             "profile": "two_pours",
             "grinder": "",
-            "milkType": "none",
-            "milkMl": 0
+            "milkType": "cow",
+            "milkMl": 100
           },
           "dialedIn": null,
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1796557939220
+          "updatedAt": 1796557944178
         }
       },
       "deletedLogIds": {
@@ -653,7 +653,7 @@
         "1796408907425": 1796417314779
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796557938876
+      "updatedAt": 1796557943997
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1484,5 +1484,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796557938876
+  "updatedAt": 1796557943997
 }
