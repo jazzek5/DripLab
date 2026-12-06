@@ -24,7 +24,7 @@
         "caffeineDailyLimit": 400,
         "bedtime": "23:00"
       },
-      "activeCoffeeId": "c-1796490194808",
+      "activeCoffeeId": "c-1796557920586",
       "logs": [
         {
           "id": "1796493661521",
@@ -619,6 +619,23 @@
           "suggestedFix": null,
           "isFavorite": false,
           "updatedAt": 1796490265462
+        },
+        "c-1796557920586": {
+          "params": {
+            "dose": 18,
+            "ratio": 15.6,
+            "exactWater": null,
+            "tempC": 89,
+            "grindUm": 780,
+            "profile": "two_pours",
+            "grinder": "",
+            "milkType": "none",
+            "milkMl": 0
+          },
+          "dialedIn": null,
+          "suggestedFix": null,
+          "isFavorite": false,
+          "updatedAt": 1796557920588
         }
       },
       "deletedLogIds": {
@@ -636,7 +653,7 @@
         "1796408907425": 1796417314779
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796493661525
+      "updatedAt": 1796557920588
     },
     {
       "id": "p-1795976872885-a6c",
@@ -875,6 +892,85 @@
     }
   ],
   "sharedCoffees": [
+    {
+      "schemaVersion": 1,
+      "id": "c-1796557920586",
+      "scope": "shared",
+      "metaUpdatedAt": 1796557920586,
+      "bagUpdatedAt": 1796557920586,
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": null,
+      "bagGrams": null,
+      "remainingGrams": null,
+      "createdAt": 1796557920586,
+      "name": "Przelewowa Bezkofeinowa",
+      "roaster": "Coffee & Sons",
+      "origin": "Gwatemala, Meksyk",
+      "process": "Swiss Water (Natural)",
+      "variety": null,
+      "altitude": null,
+      "scaScore": null,
+      "roastLevel": "light",
+      "roastLabel": "Jasne (pod przelew)",
+      "tastingNotes": [
+        "czekolada",
+        "orzechy",
+        "słodkie owoce",
+        "delikatne cytrusy"
+      ],
+      "caffeineMgPerGram": 0.3,
+      "caffeineMgPer15g": 5,
+      "strategySummary": "Dekofeinizacja Swiss Water w połączeniu z obróbką naturalną czyni ziarno kruchym, bardzo rozpuszczalnym i podatnym na pylenie. Niższa temperatura, grubsze mielenie oraz dwa spokojne zalania wydobędą czekoladowo-orzechową słodycz bez zatykania filtra.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Zweryfikowano w katalogach i bazach ofertowych (ŚwieżoWypalana na podstawie opisu coffeeandsons.pl, MyCoffeeHub, Kawoskop, TrustMate) oraz skonfrontowano z etykietą: mieszanka 100% Arabiki z Gwatemali i Meksyku, obróbka naturalna, dekofeinizacja Swiss Water, palenie pod przelew.",
+      "sources": [
+        {
+          "title": "Coffee & Sons Przelewowa Bezkofeinowa – profil i pochodzenie (ŚwieżoWypa",
+          "url": "https://swiezowypalana.pl/kawa-podobna-do/coffee-sons-przelewowa-bezkofeinowa"
+        },
+        {
+          "title": "Coffee & Sons – katalog kaw (MyCoffeeHub)",
+          "url": "https://mycoffeehub.eu/palarnie/coffee-sons"
+        },
+        {
+          "title": "Coffee & Sons – oferta i przeznaczenie kaw (Kawoskop)",
+          "url": "https://kawoskop.pl/palarnie/coffee-sons"
+        },
+        {
+          "title": "Kawa ziarnista Przelewowa Bezkofeinowa 250 g – opinie (TrustMate)",
+          "url": "https://trustmate.io/p/coffeeandsons-pl/product/306/kawa-ziarnista-przelewowa-bezkofeinowa-waga-250-g-rodzaj-zmielenia-ziarna-niezmielona"
+        }
+      ],
+      "ratioMin": 15,
+      "ratioMax": 16.2,
+      "ratioRecommended": 15.6,
+      "tempMin": 88,
+      "tempMax": 91,
+      "tempRecommended": 89,
+      "grindMinUm": 700,
+      "grindMaxUm": 860,
+      "grindRecommendedUm": 780,
+      "pourProfile": "two_pours",
+      "checklistExtras": [
+        "Ziarna bezkofeinowe Swiss Water produkują znacznie więcej pyłu — unikaj kręcenia dripperem (swirl) po bloomingu, aby nie wydłużyć spływu.",
+        "Trzymaj temperaturę wody w okolicy 89 °C (poniżej 91 °C) i zmiel grubiej niż dla standardowych jasnych przelewów, by uniknąć pustej goryczy.",
+        "Lej spokojnym, niskim strumieniem, celując w łączny czas parzenia ok. 2:15–2:45."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 15.6,
+        "exactWater": null,
+        "tempC": 89,
+        "grindUm": 780,
+        "profile": "two_pours",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
     {
       "schemaVersion": 1,
       "id": "c-1796490194808",
@@ -1388,5 +1484,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796493661525
+  "updatedAt": 1796557920588
 }
