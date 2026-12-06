@@ -681,7 +681,7 @@
         "1796408907425": 1796417314779
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796558567531
+      "updatedAt": 1796558572579
     },
     {
       "id": "p-1795976872885-a6c",
@@ -705,6 +705,34 @@
       },
       "activeCoffeeId": "c-1796407985956",
       "logs": [
+        {
+          "id": "1796558567527",
+          "createdAt": 1796558507519,
+          "coffeeId": "c-1796557920586",
+          "coffeeName": "Przelewowa Bezkofeinowa",
+          "roaster": "Coffee & Sons",
+          "date": "06.12, 13:01",
+          "dose": 14,
+          "water": 250,
+          "ratio": 17.9,
+          "temp": 89,
+          "grindUm": 810,
+          "grinderClicks": "3 kliki od COARSE",
+          "pourProfile": "two_pours",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 250,
+          "brewTimeSec": 249,
+          "plannedTimeSec": 160,
+          "caffeineMg": 4,
+          "sharePct": 100,
+          "rating": 4,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:46 (plan 0:45) · Zalanie 1: 0:41 (plan 0:40) · Zalanie 2: 0:38 (plan 0:35) · Przelanie: 2:04 (plan 0:40) · Dolej mleko: 0:26 (plan 0:15)"
+        },
         {
           "id": "1796408907425",
           "createdAt": 1796408724950,
@@ -916,7 +944,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1796420948448
+      "updatedAt": 1796558572579
     }
   ],
   "sharedCoffees": [
@@ -1512,5 +1540,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796558567531
+  "updatedAt": 1796558572579
 }
