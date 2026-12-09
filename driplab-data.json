@@ -554,29 +554,29 @@
         }
       ],
       "lastBrew": {
-        "id": "1796754386030",
-        "finishedAt": 1796754317444,
-        "coffeeId": "c-1795442811163",
-        "coffeeName": "Single Origin Kolumbia",
-        "roaster": "Bellarom (Lidl)",
+        "id": "1796843241308",
+        "finishedAt": 1796843241285,
+        "coffeeId": "c-1795813191375",
+        "coffeeName": "Brazylia Black Rainforest",
+        "roaster": "Zacisze Anioła",
         "dose": 19,
         "water": 300,
         "ratio": 15.8,
         "temp": 88,
-        "grindUm": 810,
-        "grinderClicks": "3 kliki od COARSE",
+        "grindUm": 920,
+        "grinderClicks": "1 klik od COARSE",
         "pourProfile": "two_pours",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": 3,
-        "brewTimeSec": 156,
+        "kg79Clicks": 1,
+        "brewTimeSec": 285,
         "plannedTimeSec": 150,
-        "caffeineMg": 200,
+        "caffeineMg": 201,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:41 (plan 0:40) · Zalanie 2: 0:36 (plan 0:35) · Przelanie: 0:44 (plan 0:40) · Dolej mleko: 0:28 (plan 0:15)",
-        "savedLogId": "1796754386030"
+        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 1:04 (plan 0:40) · Zalanie 2: 0:50 (plan 0:35) · Przelanie: 2:16 (plan 0:40) · Dolej mleko: 0:39 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -778,7 +778,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796842879460
+      "updatedAt": 1796843241309
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1671,5 +1671,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796842879460
+  "updatedAt": 1796843241309
 }
