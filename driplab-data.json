@@ -27,6 +27,34 @@
       "activeCoffeeId": "c-1795813191375",
       "logs": [
         {
+          "id": "1796843499873",
+          "createdAt": 1796843241285,
+          "coffeeId": "c-1795813191375",
+          "coffeeName": "Brazylia Black Rainforest",
+          "roaster": "Zacisze Anioła",
+          "date": "09.12, 20:07",
+          "dose": 19,
+          "water": 300,
+          "ratio": 15.8,
+          "temp": 88,
+          "grindUm": 920,
+          "grinderClicks": "1 klik od COARSE",
+          "pourProfile": "two_pours",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 300,
+          "brewTimeSec": 285,
+          "plannedTimeSec": 150,
+          "caffeineMg": 201,
+          "sharePct": 100,
+          "rating": 5,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 1:04 (plan 0:40) · Zalanie 2: 0:50 (plan 0:35) · Przelanie: 2:16 (plan 0:40) · Dolej mleko: 0:39 (plan 0:15)"
+        },
+        {
           "id": "1796754386030",
           "createdAt": 1796754317444,
           "coffeeId": "c-1795442811163",
@@ -554,7 +582,7 @@
         }
       ],
       "lastBrew": {
-        "id": "1796843241308",
+        "id": "1796843499873",
         "finishedAt": 1796843241285,
         "coffeeId": "c-1795813191375",
         "coffeeName": "Brazylia Black Rainforest",
@@ -576,7 +604,7 @@
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 1:04 (plan 0:40) · Zalanie 2: 0:50 (plan 0:35) · Przelanie: 2:16 (plan 0:40) · Dolej mleko: 0:39 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1796843499873"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -778,7 +806,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796843491574
+      "updatedAt": 1796843499880
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1671,5 +1699,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796843491574
+  "updatedAt": 1796843499880
 }
