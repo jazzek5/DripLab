@@ -851,7 +851,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797013527016
+      "updatedAt": 1797013845237
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1156,13 +1156,13 @@
       "schemaVersion": 1,
       "id": "c-1797013469238",
       "scope": "shared",
-      "metaUpdatedAt": 1797013469238,
-      "bagUpdatedAt": 1797013469238,
+      "metaUpdatedAt": 1797013845236,
+      "bagUpdatedAt": 1797013845236,
       "isFavorite": false,
       "isArchived": false,
       "roastDate": "2026-11-26",
-      "bagGrams": null,
-      "remainingGrams": null,
+      "bagGrams": 250,
+      "remainingGrams": 250,
       "createdAt": 1797013469238,
       "name": "Dark Moon",
       "roaster": "Podkawa",
@@ -1819,5 +1819,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797013527016
+  "updatedAt": 1797013845237
 }
