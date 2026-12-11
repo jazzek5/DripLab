@@ -610,29 +610,29 @@
         }
       ],
       "lastBrew": {
-        "id": "1796929393241",
-        "finishedAt": 1796926379217,
-        "coffeeId": "c-1795442811163",
-        "coffeeName": "Single Origin Kolumbia",
-        "roaster": "Bellarom (Lidl)",
+        "id": "1797014427684",
+        "finishedAt": 1797014427679,
+        "coffeeId": "c-1797013469238",
+        "coffeeName": "Dark Moon",
+        "roaster": "Podkawa",
         "dose": 19,
         "water": 300,
         "ratio": 15.8,
-        "temp": 88,
-        "grindUm": 810,
-        "grinderClicks": "3 kliki od COARSE",
-        "pourProfile": "two_pours",
+        "temp": 85,
+        "grindUm": 920,
+        "grinderClicks": "2 kliki od COARSE",
+        "pourProfile": "single_pour",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": 3,
-        "brewTimeSec": 206,
-        "plannedTimeSec": 150,
-        "caffeineMg": 200,
+        "kg79Clicks": 2,
+        "brewTimeSec": 204,
+        "plannedTimeSec": 130,
+        "caffeineMg": 289,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:41 (plan 0:40) · Zalanie 2: 0:36 (plan 0:35) · Przelanie: 1:33 (plan 0:40) · Dolej mleko: 0:32 (plan 0:15)",
-        "savedLogId": "1796929393241"
+        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie ciągłe: 0:56 (plan 0:55) · Przelanie: 1:52 (plan 0:40) · Dolej mleko: 0:21 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -851,7 +851,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797014136177
+      "updatedAt": 1797014427685
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1819,5 +1819,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797014136177
+  "updatedAt": 1797014427685
 }
