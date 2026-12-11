@@ -24,7 +24,7 @@
         "caffeineDailyLimit": 400,
         "bedtime": "23:00"
       },
-      "activeCoffeeId": "c-1795442811163",
+      "activeCoffeeId": "c-1797013469238",
       "logs": [
         {
           "id": "1796929393241",
@@ -816,6 +816,23 @@
           "suggestedFix": null,
           "isFavorite": false,
           "updatedAt": 1796557989802
+        },
+        "c-1797013469238": {
+          "params": {
+            "dose": 18,
+            "ratio": 14.5,
+            "exactWater": null,
+            "tempC": 85,
+            "grindUm": 920,
+            "profile": "single_pour",
+            "grinder": "",
+            "milkType": "none",
+            "milkMl": 0
+          },
+          "dialedIn": null,
+          "suggestedFix": null,
+          "isFavorite": false,
+          "updatedAt": 1797013469240
         }
       },
       "deletedLogIds": {
@@ -834,7 +851,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1796929414937
+      "updatedAt": 1797013469240
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1135,6 +1152,81 @@
     }
   ],
   "sharedCoffees": [
+    {
+      "schemaVersion": 1,
+      "id": "c-1797013469238",
+      "scope": "shared",
+      "metaUpdatedAt": 1797013469238,
+      "bagUpdatedAt": 1797013469238,
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": "2026-11-26",
+      "bagGrams": null,
+      "remainingGrams": null,
+      "createdAt": 1797013469238,
+      "name": "Dark Moon",
+      "roaster": "Podkawa",
+      "origin": "Rwanda / Brazylia / Uganda",
+      "process": "Niepodana",
+      "variety": null,
+      "altitude": null,
+      "scaScore": null,
+      "roastLevel": "dark",
+      "roastLabel": "Ciemne (Italian Roast / pod espresso)",
+      "tastingNotes": [
+        "rodzynki",
+        "bakalie",
+        "przyprawy orientalne",
+        "przyprawy piernikowe"
+      ],
+      "caffeineMgPerGram": 15.2,
+      "caffeineMgPer15g": 228,
+      "strategySummary": "Bardzo ciemne palenie Italian Roast z 40% robusty ma wysoką porowatość, szybko uwalnia gorycz i generuje dużo pyłu. Niska temperatura, grube mielenie, krótkie ratio oraz jedno spokojne zalanie wyciągną słodycz bakalii i przypraw bez popiołowego finiszu.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Zweryfikowano na oficjalnej karcie produktu palarni Podkawa (kategoria Espresso) oraz w sklepach internetowych (MyTable, Allegro). Potwierdzono skład 60% Arabica (Afryka/Rwanda, Brazylia) / 40% Robusta (Uganda), ciemne palenie Italian Roast oraz profil smakowy; obróbka nie jest podawana. Data 2026-11-26 odczytana z tylnej etykiety jako data pakowania/numer partii.",
+      "sources": [
+        {
+          "title": "Podkawa - Dark Moon",
+          "url": "https://podkawa.pl/produkt/dark-moon/"
+        },
+        {
+          "title": "MyTable.shop - Kawa ziarnista PODKAWA Dark Moon",
+          "url": "https://mytable.shop/produkt/kawa-podkawa-dark-moon-100g/"
+        },
+        {
+          "title": "Allegro - Dark Moon 250g Podkawa Stajnia Kawy",
+          "url": "https://allegro.pl/produkt/kawa-ziarnista-podkawa-dark-moon-mieszanka-nieokreslona-250-g-1b312269-91d9-45cc-b23b-3832df489061"
+        }
+      ],
+      "ratioMin": 14,
+      "ratioMax": 15,
+      "ratioRecommended": 14.5,
+      "tempMin": 84,
+      "tempMax": 87,
+      "tempRecommended": 85,
+      "grindMinUm": 860,
+      "grindMaxUm": 1000,
+      "grindRecommendedUm": 920,
+      "pourProfile": "single_pour",
+      "checklistExtras": [
+        "Unikaj kręcenia dripperem (swirl) i mieszania — kruche, ciemno palone ziarna z 40% robusty produkują dużo pyłu i łatwo zatykają filtr.",
+        "Wykonaj krótki, łagodny blooming (ok. 30 s w 85 °C), a następnie pojedyncze, wolne zalanie środkiem stożka, by ograniczyć nadekstrakcję.",
+        "Jeśli napar wyjdzie zbyt ciężki lub gorzki, obniż temperaturę do 84 °C albo zastosuj delikatny bypass (15–20 ml czystej wody po zaparzeniu)."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 14.5,
+        "exactWater": null,
+        "tempC": 85,
+        "grindUm": 920,
+        "profile": "single_pour",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
     {
       "schemaVersion": 1,
       "id": "c-1796557920586",
@@ -1727,5 +1819,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1796929414937
+  "updatedAt": 1797013469240
 }
