@@ -22,7 +22,7 @@
         "c3sOffset": 0,
         "swManualMode": true,
         "waterType": "filtered",
-        "shelfView": "list",
+        "shelfView": "bags",
         "shelfCols": 2,
         "shelfHideFinished": false,
         "caffeineEnabled": true,
@@ -912,7 +912,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797101875861
+      "updatedAt": 1797103178989
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1981,5 +1981,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797103172228
+  "updatedAt": 1797103178989
 }
