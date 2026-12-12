@@ -939,7 +939,7 @@
         "caffeineDailyLimit": 400,
         "bedtime": "23:00"
       },
-      "activeCoffeeId": "c-1796407985956",
+      "activeCoffeeId": "c-1795442370251",
       "logs": [
         {
           "id": "1796558567527",
@@ -1210,11 +1210,28 @@
           "suggestedFix": null,
           "isFavorite": false,
           "updatedAt": 1796558575928
+        },
+        "c-1797013469238": {
+          "params": {
+            "dose": 18,
+            "ratio": 14.5,
+            "exactWater": null,
+            "tempC": 85,
+            "grindUm": 920,
+            "profile": "single_pour",
+            "grinder": "",
+            "milkType": "none",
+            "milkMl": 0
+          },
+          "dialedIn": null,
+          "suggestedFix": null,
+          "isFavorite": false,
+          "updatedAt": 1797101879282
         }
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1796558578686
+      "updatedAt": 1797101882031
     }
   ],
   "sharedCoffees": [
@@ -1912,5 +1929,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797101875861
+  "updatedAt": 1797101882031
 }
