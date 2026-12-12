@@ -926,8 +926,8 @@
         "brewAlwaysDark": true,
         "keepAwakeGlobal": true,
         "ratioLocked": true,
-        "grinderModel": "kg79",
-        "kg79Enabled": true,
+        "grinderModel": "c3s",
+        "kg79Enabled": false,
         "kg79Offset": 2,
         "c3sOffset": 0,
         "swManualMode": true,
@@ -1231,7 +1231,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1797101882031
+      "updatedAt": 1797101888771
     }
   ],
   "sharedCoffees": [
@@ -1929,5 +1929,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797101882031
+  "updatedAt": 1797101888771
 }
