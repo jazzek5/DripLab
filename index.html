@@ -14,7 +14,9 @@
   <link id="pwaManifestLink" rel="manifest" />
 
   <!-- Natychmiastowe przywrócenie motywu + pojedyncze źródło logo dla ikony PWA i UI -->
-  <script>
+  <!-- Pasek szybkich akcji Baristy dla paczki na półce -->
+<div id="bagQuickBar" class="bag-quickbar hidden" role="menu" aria-label="Szybkie akcje paczki"></div>
+<script>
     (function () {
       var rib = 'M430 247.5 A8.5 8.5 0 0 1 430 264.5 Q372 296 295 304 A4.2 4.2 0 0 1 301 298.5 Q372 282 430 247.5 Z';
       var ribs = '';
@@ -1489,8 +1491,8 @@ input[type="range"].rng::-moz-range-thumb {
 /* 8. POKRĘTŁO MIELENIA, FILIŻANKA SVG I PRESETY FAB */
 .grind-dial-card { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 214px; padding: 0; overflow: visible; }
 .grind-dial-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; z-index: 2; }
-.grind-mode-seg { width: auto; align-self: flex-start; padding: 2px; gap: 2px; }
-.grind-mode-seg .seg-btn { flex: 0 0 auto; min-height: 26px; padding: 2px 12px; }
+.grind-mode-seg { width: auto; grid-template-columns: repeat(3, auto); align-self: flex-start; padding: 2px; gap: 2px; max-width: 100%; }
+.grind-mode-seg .seg-btn { flex: 0 0 auto; min-height: 26px; padding: 2px 7px; gap: 3px; }
 .grind-readout {
   padding: 9px 10px; border-radius: 12px; background: var(--bg); border: 1.5px solid var(--border);
   display: flex; flex-direction: column; align-items: stretch; gap: 7px;
@@ -1685,6 +1687,301 @@ input[type="range"].rng::-moz-range-thumb {
 .guide-acc-fold { max-height: 180px; }
 .guide-acc-body { padding: 0 12px 10px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
 #guidePanelV60:not(.hidden), #guidePanelCoffee:not(.hidden) { animation: viewEnter var(--t-med) both; }
+
+/* Wizualna półka z realistycznymi paczkami kawy */
+.shelf-ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.shelf-cols-seg {
+  grid-template-columns: repeat(4, minmax(0, 1fr)); width: 148px; flex: 0 0 auto; max-width: 148px;
+  transition: max-width var(--t-med), width var(--t-med), opacity var(--t-fast), padding var(--t-med), border-width var(--t-med); overflow: hidden;
+}
+.shelf-cols-seg .seg-btn { padding: 4px 2px; min-height: 28px; }
+.shelf-cols-seg.is-collapsed { width: 0; max-width: 0; opacity: 0; pointer-events: none; margin: 0; padding: 0; border-width: 0; }
+.shelf-bags-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; overflow: hidden;
+  max-height: 36px; opacity: 1; transition: max-height var(--t-med), opacity var(--t-fast), margin var(--t-med);
+}
+.shelf-bags-bar.is-collapsed { max-height: 0; opacity: 0; pointer-events: none; margin: 0; }
+.shelf-opt-pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--border);
+  cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+.shelf-opt-pill:active { transform: scale(0.96); }
+.shelf-opt-pill.active { background: var(--accent-bg); border-color: var(--accent-bd); color: var(--accent); }
+
+.shelf-visual-wrap {
+  position: relative; display: flex; flex-direction: column; gap: 26px; width: 100%;
+  padding: 12px 6px 8px; border-radius: var(--r-lg);
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 224, 185, 0.08) 0%, transparent 72%);
+}
+[data-theme="cappuccino"] .shelf-visual-wrap {
+  background: radial-gradient(ellipse at 50% 0%, rgba(212, 165, 114, 0.14) 0%, rgba(236, 220, 198, 0.22) 60%, transparent 100%);
+}
+[data-theme="espresso"] .shelf-visual-wrap,
+[data-theme="coldbrew"] .shelf-visual-wrap {
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(217, 155, 82, 0.12) 0%, rgba(217, 155, 82, 0.03) 56%, transparent 82%),
+    linear-gradient(180deg, rgba(255, 240, 220, 0.035) 0%, transparent 100%);
+}
+.shelf-row {
+  position: relative; display: flex; flex-direction: column; align-items: stretch;
+  background: radial-gradient(ellipse at 50% 78%, rgba(255, 232, 200, 0.08) 0%, transparent 72%);
+}
+[data-theme="cappuccino"] .shelf-row {
+  background: radial-gradient(ellipse at 50% 82%, rgba(168, 120, 68, 0.08) 0%, transparent 70%);
+}
+.shelf-bags {
+  display: grid; align-items: end; justify-items: center; gap: 12px; padding: 0 8px; z-index: 2;
+}
+.shelf-bags[data-cols="1"] { grid-template-columns: minmax(0, 1fr); }
+.shelf-bags[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0 10px; }
+.shelf-bags[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 4px; }
+.shelf-bags[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 0 2px; }
+.shelf-plank {
+  position: relative; height: 17px; margin-top: -1px; z-index: 1; border-radius: 3px 3px 6px 6px;
+  background:
+    repeating-linear-gradient(179deg, rgba(255, 230, 198, 0.04) 0 2px, rgba(0, 0, 0, 0.055) 2px 5px, rgba(255, 230, 198, 0.02) 5px 9px),
+    linear-gradient(180deg, #624733 0%, #4a3424 32%, #39271b 78%, #281a11 100%);
+  border-top: 1px solid rgba(255, 229, 198, 0.24); border-bottom: 1px solid rgba(0, 0, 0, 0.56);
+  box-shadow: 0 14px 20px -8px rgba(0, 0, 0, 0.72), 0 4px 7px -2px rgba(0, 0, 0, 0.44), inset 0 2px 3px rgba(255, 238, 214, 0.09);
+}
+[data-theme="cappuccino"] .shelf-plank {
+  background:
+    repeating-linear-gradient(179deg, rgba(255, 248, 236, 0.08) 0 2px, rgba(114, 72, 34, 0.055) 2px 5px, rgba(255, 248, 236, 0.03) 5px 9px),
+    linear-gradient(180deg, #e0bd95 0%, #c99d6e 34%, #b58758 80%, #9b6f43 100%);
+  border-top: 1px solid rgba(255, 248, 236, 0.65); border-bottom: 1px solid rgba(114, 72, 34, 0.44);
+  box-shadow: 0 12px 18px -8px rgba(72, 42, 16, 0.36), 0 3px 6px -2px rgba(72, 42, 16, 0.22), inset 0 1px 2px rgba(255, 250, 240, 0.45);
+}
+[data-theme="coldbrew"] .shelf-plank {
+  background:
+    repeating-linear-gradient(179deg, rgba(214, 230, 250, 0.035) 0 2px, rgba(0, 0, 0, 0.055) 2px 5px, rgba(214, 230, 250, 0.015) 5px 9px),
+    linear-gradient(180deg, #3c4a5d 0%, #2a3646 34%, #202a38 80%, #151c26 100%);
+  border-top: 1px solid rgba(214, 230, 250, 0.2); border-bottom: 1px solid rgba(0, 0, 0, 0.56);
+}
+.shelf-swap-in { animation: shelfSwapIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes shelfSwapIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.coffee-bag {
+  --bag-bg: #d9c8b4; --bag-ink: #2b1a0f; --bag-lbl-bg: rgba(253, 249, 244, 0.87); --bag-lbl-ink: #1f1510; --bag-lbl-mut: #655143;
+  --bag-pad-l: 10.5%; --bag-pad-r: 10.5%; --bag-fcx: 50%;
+  position: relative; width: 100%; min-width: 0; max-width: 186px; aspect-ratio: 180 / 245;
+  padding: 0; border: 0; background: transparent; display: block; text-align: left; cursor: pointer;
+  transform-origin: center bottom; user-select: none; -webkit-user-select: none;
+  transition: transform var(--t-spr), filter var(--t-fast), opacity var(--t-med);
+}
+.coffee-bag.size-md { aspect-ratio: 180 / 252; }
+.coffee-bag.size-lg { aspect-ratio: 180 / 258; }
+.shelf-bags[data-cols="1"] .coffee-bag { max-width: 218px; }
+.coffee-bag:hover { transform: translateY(-4px); }
+.coffee-bag:active { transform: translateY(-1px) scale(0.978); }
+.coffee-bag.active { transform: translateY(-3px); }
+.coffee-bag.active:hover { transform: translateY(-5px); }
+.coffee-bag.is-dragging { opacity: 0.42; transform: scale(0.95); }
+.coffee-bag.is-drag-over { transform: translateY(-6px) scale(1.03); }
+/* Miękki cień stykowy pod płaskim dnem paczki stojącej na półce */
+.coffee-bag::after {
+  content: ""; position: absolute; left: 3%; right: 3%; bottom: -2px; height: 6px; z-index: 0;
+  border-radius: 50%; background: radial-gradient(ellipse at center, rgba(20, 10, 4, 0.52) 0%, rgba(20, 10, 4, 0.18) 62%, transparent 82%);
+  pointer-events: none; transition: opacity var(--t-fast), transform var(--t-spr);
+}
+.coffee-bag.active .bag-art,
+.coffee-bag.is-open .bag-art {
+  filter: drop-shadow(0 0 8px var(--accent-bd)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.24));
+}
+[data-theme="espresso"] .coffee-bag:not(.active) .bag-art,
+[data-theme="coldbrew"] .coffee-bag:not(.active) .bag-art {
+  filter: drop-shadow(0 -1px 4px rgba(255, 224, 185, 0.12)) drop-shadow(0 5px 10px rgba(0, 0, 0, 0.36));
+}
+[data-theme="cappuccino"] .coffee-bag:not(.active) .bag-art {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+}
+.coffee-bag.is-finished .bag-art,
+.coffee-bag.is-finished .bag-content { filter: grayscale(0.42) contrast(0.95); opacity: 0.74; }
+
+.bag-art {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 1;
+}
+.bag-content {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 14.5% var(--bag-pad-r) 5.5% var(--bag-pad-l); min-width: 0;
+}
+.coffee-bag[data-bag-state="rolled"] .bag-content { padding-top: 17%; }
+.bag-roaster-hero {
+  flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
+  padding: 8px 2% 4px; min-height: 0; text-align: center;
+}
+.bag-roaster-txt {
+  font-size: 20px; font-weight: 900; line-height: 0.98; letter-spacing: 0.01em; text-transform: uppercase;
+  color: var(--bag-ink); opacity: 0.94;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  word-break: break-word;
+}
+.bag-roaster-txt.is-long { font-size: 16px; line-height: 1.02; }
+.bag-label {
+  position: relative;
+  background: linear-gradient(162deg, rgba(252, 248, 242, 0.91) 0%, rgba(246, 239, 230, 0.88) 100%);
+  color: var(--bag-lbl-ink);
+  border-radius: 10px; padding: 8px 9px 7px; min-height: 43%;
+  box-shadow: 0 1px 4px rgba(24, 12, 4, 0.11), inset 0 1px 0 rgba(255, 252, 246, 0.35);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+  min-width: 0; overflow: visible;
+}
+/* 3 style etykiet: klasyczna / opaska / minimalna */
+.coffee-bag[data-label-style="band"] .bag-label {
+  border-radius: 2px;
+  margin: 0 -6%;
+  padding: 8px 11% 7px;
+  background: linear-gradient(90deg, rgba(226, 214, 198, 0.88) 0%, rgba(252, 248, 242, 0.93) 14%, rgba(250, 245, 237, 0.92) 86%, rgba(224, 211, 195, 0.88) 100%);
+  box-shadow: 0 2px 5px rgba(20, 10, 4, 0.14), inset 7px 0 8px -6px rgba(24, 12, 4, 0.28), inset -7px 0 8px -6px rgba(24, 12, 4, 0.28);
+}
+.coffee-bag[data-label-style="minimal"] .bag-label {
+  background: transparent; box-shadow: none; border-radius: 0;
+  padding: 6px 2px 4px; border-top: 1.5px solid rgba(43, 26, 15, 0.24);
+  color: var(--bag-ink);
+}
+.coffee-bag[data-label-style="minimal"]:not([data-bag-light="1"]) .bag-label { border-top-color: rgba(246, 238, 227, 0.30); }
+.coffee-bag[data-label-style="minimal"] .bag-name { color: var(--bag-ink); }
+.coffee-bag[data-label-style="minimal"] .bag-sub,
+.coffee-bag[data-label-style="minimal"] .bag-meta-val { color: var(--bag-ink); opacity: 0.82; }
+.coffee-bag[data-label-style="minimal"] .bag-fav { color: var(--bag-ink); opacity: 0.72; }
+.coffee-bag[data-label-style="minimal"]:not([data-bag-light="1"]) .bag-pill {
+  background: rgba(247, 238, 226, 0.18); border-color: rgba(247, 238, 226, 0.38); color: #f7eee2;
+}
+/* Fizyczne naklejki/stemple statusu */
+.bag-seal-dialed {
+  position: absolute; top: -10px; right: 6px; width: 16px; height: 16px; border-radius: 50%; z-index: 4;
+  background: radial-gradient(circle at 35% 30%, #f5d488 0%, #c88d32 62%, #8e5b16 100%);
+  color: #2b1806; font-size: 9.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 4px rgba(20, 10, 4, 0.32), inset 0 1px 0 rgba(255, 248, 220, 0.65);
+  border: 1px solid rgba(110, 68, 12, 0.55); pointer-events: none;
+}
+.bag-note-fix {
+  position: absolute; top: -13px; left: 6px; width: 14px; height: 14px; border-radius: 3px 3px 1px 1px; z-index: 4;
+  background: linear-gradient(180deg, #f3cb84 0%, #dda44f 100%);
+  color: #361e06; font-size: 9px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 1px 3px rgba(20, 10, 4, 0.28); transform: rotate(-4deg); pointer-events: none;
+}
+.bag-reorder-bar {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 6;
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 5px; border-radius: 999px;
+  background: rgba(24, 16, 11, 0.84); border: 1px solid rgba(255, 232, 200, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+.bag-reorder-btn {
+  width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(255, 248, 236, 0.14);
+  color: #fff6ea; font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.bag-reorder-btn:hover { background: var(--accent); color: var(--on-accent); }
+.bag-quickbar {
+  position: fixed; left: 50%; bottom: calc(var(--bnav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  transform: translateX(-50%); z-index: 90; width: calc(100% - 20px); max-width: 490px;
+  background: var(--surface-2); border: 1px solid var(--accent-bd); border-radius: 16px;
+  padding: 8px 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  display: flex; flex-direction: column; gap: 7px;
+  animation: shelfSwapIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bag-quickbar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.bag-quickbar-acts { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.bag-quickbar-acts .btn { padding: 6px 10px; font-size: 11.5px; min-height: 32px; }
+.cc-bag-style-box {
+  display: flex; flex-direction: column; gap: 8px; padding: 9px 10px;
+  border-radius: var(--r-md); background: var(--bg); border: 1px solid var(--border);
+}
+.bag-label-top { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bag-name {
+  font-size: 12.5px; font-weight: 700; line-height: 1.18; letter-spacing: -0.015em; color: var(--bag-lbl-ink);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.bag-sub {
+  font-size: 10px; font-weight: 500; line-height: 1.2; color: var(--bag-lbl-mut);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.bag-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; margin-top: auto;
+}
+.bag-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 7.5px; border-radius: 99px; font-size: 9.5px; font-weight: 700; line-height: 1.25;
+  background: rgba(217, 155, 82, 0.2); border: 1px solid rgba(182, 104, 36, 0.34); color: #754016;
+  white-space: nowrap; flex-shrink: 0;
+}
+.bag-foot-r { display: inline-flex; align-items: center; gap: 3px; min-width: 0; margin-left: auto; }
+.bag-meta-val { font-size: 10.5px; font-weight: 700; color: var(--bag-lbl-ink); white-space: nowrap; }
+.bag-fav {
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 50%; border: 0; background: transparent; padding: 0; cursor: pointer;
+  font-size: 13px; line-height: 1; color: rgba(65, 42, 26, 0.56);
+  transition: transform var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+}
+.bag-fav:hover { transform: scale(1.15); color: #2b1a0f; background: rgba(0, 0, 0, 0.06); }
+.bag-fav.on { color: #d97706; }
+.bag-stamp-empty {
+  position: absolute; left: 50%; top: 53%; transform: translate(-50%, -50%) rotate(-7deg);
+  padding: 2px 7px; border-radius: 3px; border: 1.5px dashed rgba(155, 38, 28, 0.85); color: rgba(155, 38, 28, 0.92);
+  background: rgba(250, 244, 236, 0.82); font-size: 8.5px; font-weight: 900; letter-spacing: 0.09em;
+  pointer-events: none; z-index: 5; white-space: nowrap;
+}
+.shelf-bags[data-cols="3"] .bag-seal-dialed { width: 14px; height: 14px; font-size: 8px; top: -9px; right: 5px; }
+.shelf-bags[data-cols="3"] .bag-note-fix { width: 12px; height: 12px; font-size: 8px; top: -11px; left: 4px; }
+.shelf-bags[data-cols="4"] .bag-seal-dialed,
+.shelf-bags[data-cols="4"] .bag-note-fix { display: none; }
+.shelf-bags[data-cols="3"] .coffee-bag[data-label-style="band"] .bag-label { padding: 5.5px 9% 5px; }
+.shelf-bags[data-cols="4"] .coffee-bag[data-label-style="band"] .bag-label { padding: 4px 8% 4px; }
+
+/* Skala dla 1, 3 i 4 kolumn na półce */
+.shelf-bags[data-cols="1"] .bag-roaster-txt { font-size: 25px; }
+.shelf-bags[data-cols="1"] .bag-roaster-txt.is-long { font-size: 20px; }
+.shelf-bags[data-cols="1"] .bag-label { padding: 10px 12px 9px; border-radius: 12px; }
+.shelf-bags[data-cols="1"] .bag-name { font-size: 15px; }
+.shelf-bags[data-cols="1"] .bag-sub { font-size: 11px; }
+.shelf-bags[data-cols="1"] .bag-pill { font-size: 10.5px; padding: 2.5px 9px; }
+.shelf-bags[data-cols="1"] .bag-meta-val { font-size: 11.5px; }
+
+.shelf-bags[data-cols="3"] .bag-content { padding: 14.5% var(--bag-pad-r) 5% var(--bag-pad-l); }
+.shelf-bags[data-cols="3"] .bag-roaster-hero { padding: 6px 1% 2px; }
+.shelf-bags[data-cols="3"] .bag-roaster-txt { font-size: 15.5px; line-height: 0.98; }
+.shelf-bags[data-cols="3"] .bag-roaster-txt.is-long { font-size: 12.5px; }
+.shelf-bags[data-cols="3"] .bag-label { padding: 5.5px 6px 5px; border-radius: 8px; gap: 3px; min-height: 44%; }
+.shelf-bags[data-cols="3"] .bag-name { font-size: 10.8px; line-height: 1.13; }
+.shelf-bags[data-cols="3"] .bag-sub { display: none; }
+.shelf-bags[data-cols="3"] .bag-pill { font-size: 7.5px; padding: 1px 4.5px; }
+.shelf-bags[data-cols="3"] .bag-meta-val { font-size: 8px; }
+.shelf-bags[data-cols="3"] .bag-fav { width: 14px; height: 14px; font-size: 10px; }
+.shelf-bags[data-cols="3"] .bag-active-dot { font-size: 6px; padding: 1px 4.5px; top: 10.6%; }
+
+@media (max-width: 430px) {
+  .shelf-bags[data-cols="3"] { gap: 6px; padding: 0 3px; }
+  .shelf-bags[data-cols="3"] .bag-roaster-txt { font-size: 13px; }
+  .shelf-bags[data-cols="3"] .bag-roaster-txt.is-long { font-size: 10.5px; }
+  .shelf-bags[data-cols="3"] .bag-label { padding: 4px 4.5px; }
+  .shelf-bags[data-cols="3"] .bag-pill { font-size: 7px; padding: 1px 4px; }
+  .shelf-bags[data-cols="3"] .bag-meta-val { font-size: 7.5px; }
+  .shelf-bags[data-cols="3"] .bag-fav { width: 13px; height: 13px; font-size: 9px; }
+}
+
+.shelf-bags[data-cols="4"] .bag-content { padding: 14.5% var(--bag-pad-r) 4.8% var(--bag-pad-l); }
+.shelf-bags[data-cols="4"] .bag-roaster-hero { padding: 3px 1% 1px; }
+.shelf-bags[data-cols="4"] .bag-roaster-txt { font-size: 11.5px; letter-spacing: 0.01em; }
+.shelf-bags[data-cols="4"] .bag-roaster-txt.is-long { font-size: 9.5px; }
+.shelf-bags[data-cols="4"] .bag-label { padding: 4px 5px 4px; border-radius: 6px; gap: 2px; min-height: 46%; }
+.shelf-bags[data-cols="4"] .bag-name { font-size: 9px; line-height: 1.12; }
+.shelf-bags[data-cols="4"] .bag-sub { display: none; }
+.shelf-bags[data-cols="4"] .bag-pill { font-size: 7.5px; padding: 1px 4.5px; }
+.shelf-bags[data-cols="4"] .bag-meta-val { font-size: 8px; }
+.shelf-bags[data-cols="4"] .bag-fav { width: 14px; height: 14px; font-size: 9.5px; }
+.shelf-bags[data-cols="4"] .bag-active-dot { display: none; }
+
+.bag-color-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.bag-color-chip {
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: var(--text);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+}
+.bag-color-chip:active { transform: scale(0.9); }
+.bag-color-chip.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.bag-color-chip.is-auto { width: auto; padding: 0 9px; border-radius: 99px; background: var(--surface-2); }
+
 .hidden { display: none !important; }
 </style>
 </head>
@@ -1699,6 +1996,71 @@ input[type="range"].rng::-moz-range-thumb {
     <linearGradient id="sharedFoamGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#faf3e8" stop-opacity="0.96"/><stop offset="68%" stop-color="#f0e1cd" stop-opacity="0.91"/>
       <stop offset="100%" stop-color="#dfbfa0" stop-opacity="0.73"/>
+    </linearGradient>
+    <filter id="bagMatteWide" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9.5"/>
+    </filter>
+    <filter id="bagMatteFold" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.2"/>
+    </filter>
+    <filter id="bagPaperGrain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55 0.85" numOctaves="3" seed="7" stitchTiles="stitch" result="noise"/>
+      <feDiffuseLighting in="noise" surfaceScale="1.05" diffuseConstant="1.08" lighting-color="#fffaf2">
+        <feDistantLight azimuth="130" elevation="64"/>
+      </feDiffuseLighting>
+    </filter>
+    <filter id="bagPaperSpeck" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.45" numOctaves="2" stitchTiles="stitch" result="speck"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.14  0 0 0 0 0.06  0 0 0 0.075 0" in="speck"/>
+    </filter>
+    <linearGradient id="bagFrontLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#221006" stop-opacity="0.18"/><stop offset="10%" stop-color="#f8ead8" stop-opacity="0.06"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.02"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.0"/>
+      <stop offset="74%" stop-color="#261206" stop-opacity="0.05"/><stop offset="90%" stop-color="#f8ead8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#221006" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="bagVertShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8ead8" stop-opacity="0.07"/><stop offset="7.5%" stop-color="#000000" stop-opacity="0.01"/>
+      <stop offset="10.2%" stop-color="#221006" stop-opacity="0.16"/><stop offset="18%" stop-color="#f8ead8" stop-opacity="0.05"/>
+      <stop offset="60%" stop-color="#000000" stop-opacity="0.01"/><stop offset="88%" stop-color="#221006" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#180a02" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="bagSideWallL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a0b03" stop-opacity="0.38"/><stop offset="44%" stop-color="#261206" stop-opacity="0.50"/>
+      <stop offset="54%" stop-color="#1a0b03" stop-opacity="0.30"/><stop offset="88%" stop-color="#281408" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f5e6d2" stop-opacity="0.09"/>
+    </linearGradient>
+    <linearGradient id="bagSideWallR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f5e6d2" stop-opacity="0.09"/><stop offset="12%" stop-color="#281408" stop-opacity="0.16"/>
+      <stop offset="46%" stop-color="#1a0b03" stop-opacity="0.30"/><stop offset="56%" stop-color="#261206" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#1a0b03" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="bagCenterRimL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a0b03" stop-opacity="0.36"/><stop offset="58%" stop-color="#281408" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bagCenterRimR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/><stop offset="42%" stop-color="#281408" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1a0b03" stop-opacity="0.36"/>
+    </linearGradient>
+    <linearGradient id="bagSealShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0b03" stop-opacity="0.20"/><stop offset="48%" stop-color="#1a0b03" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bagBottomAO" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0b03" stop-opacity="0"/><stop offset="65%" stop-color="#1a0b03" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#140702" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="bagInsideCavity" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#361f12" stop-opacity="0.88"/><stop offset="42%" stop-color="#211007" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#110702" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="bagFoldShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#160902" stop-opacity="0.34"/><stop offset="50%" stop-color="#1c0c04" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bagClipMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d4635"/><stop offset="35%" stop-color="#3c2b1f"/><stop offset="100%" stop-color="#211710"/>
     </linearGradient>
     <symbol id="icoEdit" viewBox="0 0 24 24" stroke-width="2.1"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
     <symbol id="icoTrash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
@@ -1754,6 +2116,8 @@ input[type="range"].rng::-moz-range-thumb {
     <symbol id="appLogoArt" viewBox="0 0 512 512"><rect width="512" height="512" fill="#18120e"/></symbol>
   </defs>
 </svg>
+<!-- Pasek szybkich akcji Baristy dla paczki na półce -->
+<div id="bagQuickBar" class="bag-quickbar hidden" role="menu" aria-label="Szybkie akcje paczki"></div>
 <script>(function(){var s=document.getElementById('appLogoArt');if(s&&window.__DRIPLAB_LOGO)s.insertAdjacentHTML('beforeend',window.__DRIPLAB_LOGO);})();</script>
 
 <!-- Powiadomienia Toast -->
@@ -1810,11 +2174,29 @@ input[type="range"].rng::-moz-range-thumb {
         </select>
         <select id="shelfSort" class="input fs11 fw7" aria-label="Sortowanie kaw">
           <option value="fav">★ Ulubione</option>
+          <option value="active_first">Otwarta pierwsza</option>
+          <option value="custom">Własna kolejność</option>
           <option value="newest">Najnowsze</option>
           <option value="name">Nazwa (A–Z)</option>
           <option value="roast_asc">Palenie: najjaśniejsze</option>
           <option value="roast_desc">Palenie: najciemniejsze</option>
         </select>
+      </div>
+      <div class="shelf-ctrl-row">
+        <div id="shelfViewSeg" class="seg f1" role="tablist" aria-label="Widok półki">
+          <button type="button" role="tab" aria-selected="true" data-shelf-view="list" class="seg-btn active fs11">Lista</button>
+          <button type="button" role="tab" aria-selected="false" data-shelf-view="bags" class="seg-btn fs11">Półka</button>
+        </div>
+        <div id="shelfColsSeg" class="seg shelf-cols-seg is-collapsed" role="group" aria-label="Liczba paczek w rzędzie" aria-hidden="true">
+          <button type="button" data-shelf-cols="1" class="seg-btn fs11">1</button>
+          <button type="button" data-shelf-cols="2" class="seg-btn active fs11">2</button>
+          <button type="button" data-shelf-cols="3" class="seg-btn fs11">3</button>
+          <button type="button" data-shelf-cols="4" class="seg-btn fs11">4</button>
+        </div>
+      </div>
+      <div id="shelfBagsBar" class="shelf-bags-bar is-collapsed" aria-hidden="true">
+        <button id="btnShelfHideFinished" type="button" class="shelf-opt-pill" aria-pressed="false" title="Ukryj skończone kawy w widoku półki">Ukryj skończone</button>
+        <button id="btnShelfReorderMode" type="button" class="shelf-opt-pill" aria-pressed="false" title="Zmień kolejność paczek na półce">⇅ Kolejność</button>
       </div>
       <div id="shelfFilterChips" class="chips-scroll" role="group" aria-label="Filtry półki"></div>
     </div>
@@ -2570,6 +2952,14 @@ input[type="range"].rng::-moz-range-thumb {
             <input id="coffeeRemGrams" type="number" inputmode="decimal" min="0" max="5000" step="1" placeholder="auto" class="input mono fs12" style="padding:6px 9px" />
           </label>
         </div>
+        <div class="col-xs gap4 w100 mt1">
+          <div class="row"><span class="sub-xs fw7">Kolor paczki na półce</span><span id="bagColorName" class="sub-xs fw7 c-acc">Auto</span></div>
+          <div id="bagColorRow" class="bag-color-row" role="radiogroup" aria-label="Kolor paczki"></div>
+        </div>
+        <div class="col-xs gap4 w100 mt1">
+          <span class="sub-xs fw7">Styl etykiety paczki</span>
+          <div id="bagLabelStyleSeg" class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="radiogroup" aria-label="Styl etykiety paczki"></div>
+        </div>
       </div>
 
       <div id="coffeeScopeBox" class="row-item p-compact hidden">
@@ -2801,19 +3191,26 @@ input[type="range"].rng::-moz-range-thumb {
           <div class="min0 f1"><strong class="fs13 db">Sygnał dźwiękowy etapów</strong><span class="sub-xs">Odliczanie 3-2-1 i dzwonek kolejnego zalania V60</span></div>
           <input id="tglSound" type="checkbox" checked class="chk-box" />
         </label>
-        <label class="row-item clickable">
-          <div class="min0 f1"><strong class="fs13 db">Młynek De'Longhi KG79</strong><span class="sub-xs">Pokazuj przelicznik klików od MAX COARSE i podpowiedzi pod pył</span></div>
-          <input id="tglKg79" type="checkbox" checked class="chk-box" />
-        </label>
+        <div class="row-item col-xs gap6 ai-s">
+          <div class="min0">
+            <strong class="fs13 db">Młynek do kawy</strong>
+            <span id="grinderModelDesc" class="sub-xs">Timemore Chestnut C3S MAX lub De'Longhi KG79 z przelicznikiem klików</span>
+          </div>
+          <div id="grinderModelSeg" class="seg w100" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="radiogroup" aria-label="Wybór młynka">
+            <button type="button" role="radio" aria-checked="false" data-grinder-model="c3s" class="seg-btn fs11">C3S MAX</button>
+            <button type="button" role="radio" aria-checked="false" data-grinder-model="kg79" class="seg-btn fs11">KG79</button>
+            <button type="button" role="radio" aria-checked="false" data-grinder-model="um" class="seg-btn fs11">Mikrony (µm)</button>
+          </div>
+        </div>
         <div id="kg79CalibRow" class="row-item fold-box">
           <div class="min0 f1">
-            <strong class="fs13 db">Kalibracja mojego KG79</strong>
-            <span class="sub-xs">Korekta klików (− gdy Twój młynek miele drobniej, + gdy grubiej)</span>
+            <strong id="grinderCalibTitle" class="fs13 db">Kalibracja młynka</strong>
+            <span id="grinderCalibDesc" class="sub-xs">Korekta klików (− gdy Twój młynek miele drobniej, + gdy grubiej)</span>
           </div>
           <div class="wrap gap6 f0">
-            <button id="btnKg79CalMinus" type="button" class="btn-icon btn-icon-sm" aria-label="Przesuń kalibrację w stronę COARSE">−</button>
+            <button id="btnKg79CalMinus" type="button" class="btn-icon btn-icon-sm" aria-label="Przesuń kalibrację na drobniejszy przemiał">−</button>
             <strong id="kg79CalibVal" class="mono ta-c fs13" style="min-width:28px">0</strong>
-            <button id="btnKg79CalPlus" type="button" class="btn-icon btn-icon-sm" aria-label="Przesuń kalibrację w stronę FINE">+</button>
+            <button id="btnKg79CalPlus" type="button" class="btn-icon btn-icon-sm" aria-label="Przesuń kalibrację na grubszy przemiał">+</button>
           </div>
         </div>
         <div class="row-item col-xs gap6 ai-s">
@@ -2968,7 +3365,7 @@ input[type="range"].rng::-moz-range-thumb {
       </div>
       <div class="row-item col-xs gap4">
         <span class="lbl">O aplikacji</span>
-        <p class="muted lh14">DripLab V60 to autorski asystent parzenia przelewowego Hario V60 z obsługą profili ziaren JSON, przelicznikiem młynka De'Longhi KG79, stoperem etapów oraz dziennikiem smakowym.</p>
+        <p class="muted lh14">DripLab V60 to autorski asystent parzenia przelewowego Hario V60 z obsługą profili ziaren JSON, przelicznikami młynków Timemore Chestnut C3S MAX i De'Longhi KG79, stoperem etapów oraz dziennikiem smakowym.</p>
       </div>
     </div>
   </div>
@@ -3100,6 +3497,8 @@ input[type="range"].rng::-moz-range-thumb {
     </div>
   </div>
 </div>
+<!-- Pasek szybkich akcji Baristy dla paczki na półce -->
+<div id="bagQuickBar" class="bag-quickbar hidden" role="menu" aria-label="Szybkie akcje paczki"></div>
 <script>
 (() => {
   'use strict';
@@ -3111,12 +3510,46 @@ input[type="range"].rng::-moz-range-thumb {
   const LS_ACTIVE_PROFILE = 'driplab_v60_active_profile_v1';
 
   const PROFILE_COLORS = ['#c97b36', '#4f8a6e', '#5878a8', '#b5566a', '#8c6bb1', '#b88b32', '#3f8f9b'];
-  const BOOL_SETTINGS = ['sound', 'toasts', 'brewAlwaysDark', 'keepAwakeGlobal', 'ratioLocked', 'kg79Enabled', 'swManualMode', 'caffeineEnabled'];
+  const BOOL_SETTINGS = ['sound', 'toasts', 'brewAlwaysDark', 'keepAwakeGlobal', 'ratioLocked', 'kg79Enabled', 'swManualMode', 'shelfHideFinished', 'caffeineEnabled'];
   const DEFAULT_SETTINGS = () => ({
     sound: true, toasts: false, brewAlwaysDark: true, keepAwakeGlobal: false, ratioLocked: false,
-    kg79Enabled: true, kg79Offset: 0, swManualMode: false, waterType: 'filtered',
+    grinderModel: 'kg79', kg79Enabled: true, kg79Offset: 0, c3sOffset: 0, swManualMode: false, waterType: 'filtered',
+    shelfView: 'list', shelfCols: 2, shelfHideFinished: false,
     caffeineEnabled: true, caffeineDailyLimit: 400, bedtime: '23:00',
   });
+  const BAG_COLORS = [
+    { id: 'auto', name: 'Auto (wg nut i palenia)', hex: null },
+    { id: 'kraft', name: 'Kraft (karmelowy)', hex: '#b87c4a', ink: '#2c190d', lblBg: 'rgba(252, 248, 243, 0.91)', lblInk: '#1f1510', lblMut: '#675243', tex: 'kraft', light: true },
+    { id: 'cream', name: 'Kremowy mat', hex: '#d8c7b3', ink: '#2c1b10', lblBg: 'rgba(252, 248, 243, 0.90)', lblInk: '#1f1510', lblMut: '#675243', light: true },
+    { id: 'matte_black', name: 'Matowa czerń', hex: '#282422', ink: '#f6eee3', lblBg: 'rgba(252, 248, 243, 0.92)', lblInk: '#1f1510', lblMut: '#665244' },
+    { id: 'terracotta', name: 'Terakota', hex: '#b5553a', ink: '#fbf4eb', lblBg: 'rgba(252, 248, 243, 0.91)', lblInk: '#1f1510', lblMut: '#675243' },
+    { id: 'sage', name: 'Szałwia', hex: '#5f7b65', ink: '#f8f3eb', lblBg: 'rgba(252, 248, 243, 0.91)', lblInk: '#1e221e', lblMut: '#5b675c' },
+    { id: 'cobalt', name: 'Kobalt', hex: '#38597f', ink: '#f7f3ec', lblBg: 'rgba(252, 248, 243, 0.92)', lblInk: '#181e27', lblMut: '#556274' },
+    { id: 'plum', name: 'Śliwka / Jagoda', hex: '#6e3e5a', ink: '#fbf2f5', lblBg: 'rgba(252, 248, 243, 0.91)', lblInk: '#23161e', lblMut: '#68505f' },
+    { id: 'ochre', name: 'Ochra / Cytrus', hex: '#c78c3a', ink: '#2c190c', lblBg: 'rgba(252, 248, 243, 0.91)', lblInk: '#22170e', lblMut: '#695540', light: true },
+    { id: 'forest', name: 'Ciemny las', hex: '#2e4b3f', ink: '#f5efe6', lblBg: 'rgba(252, 248, 243, 0.92)', lblInk: '#18221e', lblMut: '#55655e' },
+  ];
+  const BAG_COLOR_MAP = Object.fromEntries(BAG_COLORS.map((b) => [b.id, b]));
+  const BAG_LABEL_STYLES = [
+    { id: 'classic', name: 'Klasyczna' },
+    { id: 'band', name: 'Opaska' },
+    { id: 'minimal', name: 'Minimalna' },
+  ];
+  const BAG_LABEL_STYLE_MAP = Object.fromEntries(BAG_LABEL_STYLES.map((s) => [s.id, s]));
+  function resolveBagColor(coffee) {
+    const manual = coffee?.bagColor && coffee.bagColor !== 'auto' ? BAG_COLOR_MAP[coffee.bagColor] : null;
+    if (manual) return manual;
+    const notes = (coffee?.tastingNotes || []).join(' ').toLowerCase();
+    if (/jagod|borów|malin|wiśn|porzecz|truskaw|śliw|hibisk|win/.test(notes)) return BAG_COLOR_MAP.plum;
+    if (/cytr|pomarań|mandar|grejpfr|bergam|brzoskw|morel|mango|marakuj/.test(notes)) return BAG_COLOR_MAP.ochre;
+    if (/herb|jaśmin|kwiat|zielon|traw/.test(notes)) return BAG_COLOR_MAP.sage;
+    if (/czekolad|kakao|orzech|karmel|migdał|marcep|toffi/.test(notes)) return coffee?.roastLevel === 'dark' ? BAG_COLOR_MAP.matte_black : BAG_COLOR_MAP.kraft;
+    if (coffee?.roastLevel === 'light') return BAG_COLOR_MAP.cream;
+    if (coffee?.roastLevel === 'dark') return BAG_COLOR_MAP.matte_black;
+    const pool = ['terracotta', 'cobalt', 'sage', 'kraft', 'forest', 'ochre'];
+    const h = Array.from(String(coffee?.name || 'v60')).reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    return BAG_COLOR_MAP[pool[h % pool.length]];
+  }
   const WATER_TYPES = {
     filtered: { label: 'Filtrowana', desc: 'Zbilansowana woda z dzbanka / filtra', hint: '' },
     soft: { label: 'Miękka', desc: 'Podkreśla owocową kwasowość i lekkość', hint: 'Miękka woda podbija owocową kwasowość i czystość naparu.' },
@@ -3127,7 +3560,7 @@ input[type="range"].rng::-moz-range-thumb {
   const LIMITS = {
     dose: [10, 30], logDose: [5, 60], water: [50, 1200], ratio: [8, 25],
     temp: [84, 99], grindUm: [450, 1050], milk: [0, 250], logMilk: [0, 300],
-    kg79Clicks: [0, 15], kg79Offset: [-2, 2],
+    kg79Clicks: [0, 15], kg79Offset: [-2, 2], c3sClicks: [6, 30], c3sOffset: [-3, 3],
   };
 
   const DIAL_GEO = { W: 146, H: 228, CX: 146, CY: 114, R: 88, A_START: 112, A_END: 248 };
@@ -3286,7 +3719,7 @@ input[type="range"].rng::-moz-range-thumb {
 
   const COFFEE_EXPORT_KEYS = [
     'name', 'roaster', 'origin', 'process', 'variety', 'altitude', 'scaScore', 'roastDate',
-    'roastLevel', 'roastLabel', 'tastingNotes', 'caffeineMgPerGram', 'caffeineMgPer15g',
+    'roastLevel', 'roastLabel', 'tastingNotes', 'caffeineMgPerGram', 'caffeineMgPer15g', 'bagColor', 'bagLabelStyle', 'shelfOrder',
     'ratioMin', 'ratioMax', 'ratioRecommended', 'tempMin', 'tempMax', 'tempRecommended',
     'grindMinUm', 'grindMaxUm', 'grindRecommendedUm', 'pourProfile',
     'strategySummary', 'checklistExtras', 'verificationStatus', 'verificationNote', 'sources',
@@ -3318,7 +3751,8 @@ input[type="range"].rng::-moz-range-thumb {
     dirty: { today: true, shelf: true, recipe: true, brew: true, journal: true },
     coffees: [], logs: [], caffeineExtras: [], activeCoffeeId: null, recipeCoffeeId: null, recipeShuffleReturnId: null,
     profiles: [], sharedCoffees: [], deletedSharedCoffeeIds: {}, deletedProfileIds: {}, activeProfileId: 'p-default',
-    addCoffeeScope: 'shared', profileAddOpen: false, newProfileColor: PROFILE_COLORS[0], editingProfileId: null, delProfileAskId: null,
+    addCoffeeScope: 'shared', editBagColor: 'auto', editBagLabelStyle: 'classic', shelfReorderMode: false, bagQuickCoffeeId: null, bagDragId: null,
+    profileAddOpen: false, newProfileColor: PROFILE_COLORS[0], editingProfileId: null, delProfileAskId: null,
     settings: DEFAULT_SETTINGS(),
     search: '', filter: 'all', roasterFilter: 'all', sort: 'fav', shelfToolbarMin: false, histToolbarMin: false,
     histSearch: '', histRoasterFilter: 'all', histSort: 'newest',
@@ -3356,6 +3790,19 @@ input[type="range"].rng::-moz-range-thumb {
     if (el) el.classList.toggle('hidden', !cond);
   };
   const kgOff = () => clamp(Math.round(state.settings.kg79Offset || 0), ...LIMITS.kg79Offset);
+  const c3sOff = () => clamp(Math.round(state.settings.c3sOffset || 0), ...LIMITS.c3sOffset);
+  const getGrinderMode = () => (['c3s', 'kg79', 'um'].includes(state.settings?.grinderModel)
+    ? state.settings.grinderModel
+    : (state.settings?.kg79Enabled === false ? 'um' : 'kg79'));
+  const isC3sMode = () => getGrinderMode() === 'c3s';
+  const isKg79Mode = () => getGrinderMode() === 'kg79';
+  const isClickGrinderMode = () => { const m = getGrinderMode(); return m === 'c3s' || m === 'kg79'; };
+  function setGrinderMode(mode) {
+    const clean = ['c3s', 'kg79', 'um'].includes(mode) ? mode : 'kg79';
+    state.settings.grinderModel = clean;
+    state.settings.kg79Enabled = (clean === 'kg79');
+    return clean;
+  }
   const hasMilk = (o) => Boolean(o && o.milkType && o.milkType !== 'none' && o.milkMl > 0);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const fmtMMSS = (s) => `${String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0')}:${String(Math.floor(Math.max(0, s)) % 60).padStart(2, '0')}`;
@@ -3465,6 +3912,9 @@ input[type="range"].rng::-moz-range-thumb {
       roastDate: nextNormalized.roastDate || prev.roastDate || null,
       bagGrams: nextBag,
       remainingGrams: nextRem,
+      bagColor: nextNormalized.bagColor && BAG_COLOR_MAP[nextNormalized.bagColor] ? nextNormalized.bagColor : (prev.bagColor || 'auto'),
+      bagLabelStyle: nextNormalized.bagLabelStyle && BAG_LABEL_STYLE_MAP[nextNormalized.bagLabelStyle] ? nextNormalized.bagLabelStyle : (prev.bagLabelStyle || 'classic'),
+      shelfOrder: nextNormalized.shelfOrder != null ? nextNormalized.shelfOrder : (prev.shelfOrder ?? null),
       createdAt: prev.createdAt, dialedIn: prev.dialedIn, suggestedFix: prev.suggestedFix || null,
       params: {
         ...prev.params,
@@ -3491,14 +3941,15 @@ input[type="range"].rng::-moz-range-thumb {
   function isSuggestedFixApplied(c, d = null) {
     const fix = c?.suggestedFix;
     if (!c || !fix) return false;
-    const off = kgOff();
-    const kgOn = Boolean(state.settings.kg79Enabled);
+    const gMode = getGrinderMode(), clickOn = gMode !== 'um';
     const curRatio = d && Number.isFinite(d.dose) && d.dose > 0 && Number.isFinite(d.water) && d.water > 0
       ? +(d.water / d.dose).toFixed(1) : c.params.ratio;
     const curTemp = d && Number.isFinite(d.temp) ? d.temp : c.params.tempC;
     const curProfile = normProfile(d?.pourProfile || c.params.profile);
     const curGrindUm = d && Number.isFinite(d.grindUm) ? d.grindUm : c.params.grindUm;
-    const curClicks = kgOn ? (d && Number.isFinite(d.kg79Clicks) ? d.kg79Clicks : getActiveKg79Info(c).clicks) : null;
+    const curClicks = clickOn
+      ? (d ? (parseManualActiveClicks(d.grinderClicks, gMode) ?? mapUmToActiveMode(curGrindUm, gMode).clicks) : getActiveGrinderInfo(c, gMode).clicks)
+      : null;
 
     let checked = 0;
     if (Number.isFinite(fix.ratio)) { checked++; if (Math.abs(curRatio - fix.ratio) > 0.15) return false; }
@@ -3506,9 +3957,9 @@ input[type="range"].rng::-moz-range-thumb {
     if (fix.profile) { checked++; if (curProfile !== normProfile(fix.profile)) return false; }
     if (Number.isFinite(fix.grindUm) || fix.grinder) {
       checked++;
-      if (kgOn) {
-        const targetManual = parseManualKg79Clicks(fix.grinder);
-        const targetClicks = targetManual !== null ? targetManual : mapUmToKg79(fix.grindUm, off).clicks;
+      if (clickOn) {
+        const targetManual = parseManualActiveClicks(fix.grinder, gMode);
+        const targetClicks = targetManual !== null ? targetManual : mapUmToActiveMode(fix.grindUm, gMode).clicks;
         if (curClicks !== targetClicks) return false;
       } else if (Number.isFinite(fix.grindUm) && Math.abs(curGrindUm - fix.grindUm) > 15) return false;
     }
@@ -3541,7 +3992,10 @@ input[type="range"].rng::-moz-range-thumb {
       grindUm: d.grindUm,
       profile: d.pourProfile || c.params.profile,
     } : c.params;
-    const curClicks = ctx.kgOn ? (d && Number.isFinite(d.kg79Clicks) ? d.kg79Clicks : getActiveKg79Info(c).clicks) : 0;
+    const mode = ctx.mode || getGrinderMode();
+    const curClicks = (mode === 'c3s' || mode === 'kg79')
+      ? (d ? (parseManualActiveClicks(d.grinderClicks, mode) ?? mapUmToActiveMode(d.grindUm, mode).clicks) : getActiveGrinderInfo(c, mode).clicks)
+      : 0;
     const changes = {}, steps = [];
     return {
       changes, steps, curClicks,
@@ -3559,8 +4013,16 @@ input[type="range"].rng::-moz-range-thumb {
         steps.push(`Ratio: 1:${p.ratio.toFixed(1)} → 1:${next.toFixed(1)}`);
         return true;
       },
-      grind(clickDelta, umDelta, { minC = 0, maxC = 15, minUm = 450, maxUm = 1050, note = '' } = {}) {
-        if (ctx.kgOn) {
+      grind(clickDelta, umDelta, { minC = 0, maxC = 15, c3sMin = 10, c3sMax = 26, minUm = 450, maxUm = 1050, note = '' } = {}) {
+        if (mode === 'c3s') {
+          const next = clamp(curClicks - clickDelta, c3sMin, c3sMax);
+          if (next === curClicks) return false;
+          changes.grinder = formatC3sShort(next);
+          changes.grindUm = c3sClicksToUm(next, ctx.off);
+          steps.push(`C3S MAX: ${curClicks} → ${next} kl. (${formatC3sTurns(next)})${note ? ` (${note})` : ''}`);
+          return true;
+        }
+        if (mode === 'kg79') {
           const next = clamp(curClicks + clickDelta, minC, maxC);
           if (next === curClicks) return false;
           changes.grinder = formatKg79Short(next);
@@ -3662,7 +4124,21 @@ input[type="range"].rng::-moz-range-thumb {
     },
   ];
 
-  /* 2C. WARSTWA TŁUMACZĄCA DE'LONGHI KG79 + BEZ-INNERHTML POKRĘTŁO SVG */
+  /* 2C. WARSTWA TŁUMACZĄCA MŁYNKÓW (TIMEMORE C3S MAX + DE'LONGHI KG79) + POKRĘTŁO SVG */
+  const GRINDER_META = {
+    c3s: {
+      id: 'c3s', name: 'Timemore Chestnut C3S MAX', short: 'C3S MAX', chartLbl: 'Kliki C3S',
+      desc: 'Żarna S2C660 · 12 klików/obrót (zakres V60: 11–18 kl., od zera)',
+    },
+    kg79: {
+      id: 'kg79', name: "De'Longhi KG79", short: 'KG79', chartLbl: 'Kliki KG79',
+      desc: 'Przelicznik klików od MAX COARSE oraz ostrzeżenia przed pyłem',
+    },
+    um: {
+      id: 'um', name: 'Mikrony (µm)', short: 'µm', chartLbl: 'Mielenie',
+      desc: 'Uniwersalna skala przemiału w mikronach (450–1050 µm)',
+    },
+  };
   function plPlural(n, one, few, many) {
     const abs = Math.abs(Math.round(n)), m10 = abs % 10, m100 = abs % 100;
     if (abs === 1) return one;
@@ -3694,16 +4170,9 @@ input[type="range"].rng::-moz-range-thumb {
     return { baseClicks, ...classifyKg79Clicks(clicks), headline: formatKg79Clicks(clicks), shortLabel: formatKg79Short(clicks), hint };
   }
 
-  function getEffectiveGrinderDisplay(c) {
-    if (!c || !state.settings.kg79Enabled) return '';
-    const manual = (c.params.grinder || '').trim();
-    if (manual) return manual;
-    return mapUmToKg79(c.params.grindUm, state.settings.kg79Offset).shortLabel;
-  }
-
   function parseManualKg79Clicks(grinderStr) {
     const s = String(grinderStr || '').trim();
-    if (!s) return null;
+    if (!s || /c3s|od\s*zera/i.test(s)) return null;
     if (/max\s*coarse/i.test(s) && !/[1-9]/.test(s)) return 0;
     const m = s.match(/^(\d{1,2})(?:\s*(?:klik(?:i|ów)?)(?:\s*od\s*(?:max\s*)?coarse)?)?$/i);
     if (!m) return null;
@@ -3712,7 +4181,7 @@ input[type="range"].rng::-moz-range-thumb {
   }
 
   function getActiveKg79Info(c) {
-    const mapped = mapUmToKg79(c.params.grindUm, state.settings.kg79Offset);
+    const mapped = mapUmToKg79(c.params.grindUm, kgOff());
     const manualClicks = parseManualKg79Clicks(c.params.grinder);
     if (manualClicks === null) return { ...mapped, isOverridden: false };
     return {
@@ -3722,35 +4191,133 @@ input[type="range"].rng::-moz-range-thumb {
     };
   }
 
-  function shiftCoffeeOneClickCoarse(c) {
-    if (!c) return null;
-    const info = getActiveKg79Info(c);
-    if (info.clicks <= 0) return null;
-    const nextClicks = clamp(info.clicks - 1, 0, 15);
-    c.params.grinder = formatKg79Short(nextClicks);
-    c.params.grindUm = kg79ClicksToUm(nextClicks, kgOff());
-    return { prevClicks: info.clicks, nextClicks, label: c.params.grinder };
-  }
-
   const KG79_UM_TABLE = [920, 810, 710, 620, 540, 500, 470, 450];
   function kg79ClicksToUm(clicks, offset = 0) {
     const base = clamp(Math.round(clicks) - clamp(Math.round(offset || 0), -2, 2), 0, 15);
     return base < KG79_UM_TABLE.length ? KG79_UM_TABLE[base] : 450;
   }
 
+  // Timemore Chestnut C3S MAX (żarna S2C660, 12 klików/obrót, wyższe kliki = grubiej)
+  function formatC3sTurns(clicks) {
+    const n = clamp(Math.round(clicks), ...LIMITS.c3sClicks);
+    const turns = Math.floor(n / 12), rem = n % 12;
+    if (turns === 0) return `${n} od zera`;
+    return rem === 0 ? `${turns} obr.` : `${turns} obr. + ${rem}`;
+  }
+  const formatC3sShort = (clicks) => `${clamp(Math.round(clicks), ...LIMITS.c3sClicks)} kl. C3S`;
+  function formatC3sClicks(clicks, short = false) {
+    const n = clamp(Math.round(clicks), ...LIMITS.c3sClicks);
+    return short ? formatC3sShort(n) : `${n} ${clickWord(n)} (${formatC3sTurns(n)})`;
+  }
+  function classifyC3sClicks(clicks) {
+    const c = clamp(Math.round(clicks), ...LIMITS.c3sClicks);
+    const isSweetSpot = c >= 11 && c <= 18;
+    const isSafeWindow = c >= 10 && c <= 24;
+    const isFineRisk = c <= 9;
+    return { clicks: c, isSweetSpot, isSafeWindow, isFineRisk, isClogRisk: isFineRisk };
+  }
+  function c3sClicksToUm(clicks, offset = 0) {
+    const base = clamp(Math.round(clicks) - clamp(Math.round(offset || 0), ...LIMITS.c3sOffset), ...LIMITS.c3sClicks);
+    return clamp(Math.round((40 * base + 60) / 10) * 10, ...LIMITS.grindUm);
+  }
+  function mapUmToC3s(um, offset = 0) {
+    const cleanUm = Number.isFinite(um) ? um : 660;
+    const baseClicks = clamp(Math.round((cleanUm - 60) / 40), ...LIMITS.c3sClicks);
+    const clicks = clamp(baseClicks + clamp(Math.round(offset || 0), ...LIMITS.c3sOffset), ...LIMITS.c3sClicks);
+    let hint = 'Gruby przemiał pod 4:6 lub duże batch przelewy';
+    if (clicks <= 9) hint = 'Bardzo drobno (ryzyko goryczy w V60 — blisko granicy aero/moka)';
+    else if (clicks <= 12) hint = 'Jasne palenia / wysokogórskie (Etiopia, Kenia)';
+    else if (clicks <= 16) hint = 'Uniwersalny sweet spot V60 (czystość i słodycz)';
+    else if (clicks <= 19) hint = 'Średnie/ciemniejsze palenia, większe dozy lub 4:6';
+    return {
+      baseClicks, ...classifyC3sClicks(clicks), turnsLabel: formatC3sTurns(clicks),
+      headline: formatC3sClicks(clicks, false), shortLabel: formatC3sShort(clicks), hint,
+    };
+  }
+  function parseManualC3sClicks(grinderStr) {
+    const s = String(grinderStr || '').trim();
+    if (!s || !/(?:c3s|od\s*zera)/i.test(s)) return null;
+    const m = s.match(/^(\d{1,2})\s*(?:kl\.?|klik(?:i|ów)?)\s*(?:c3s|od\s*zera)/i);
+    if (!m) return null;
+    const n = parseInt(m[1], 10);
+    return (n >= LIMITS.c3sClicks[0] && n <= LIMITS.c3sClicks[1]) ? n : null;
+  }
+  function getActiveC3sInfo(c) {
+    const mapped = mapUmToC3s(c.params.grindUm, c3sOff());
+    const manualClicks = parseManualC3sClicks(c.params.grinder);
+    if (manualClicks === null) return { ...mapped, isOverridden: false };
+    return {
+      ...mapped, ...classifyC3sClicks(manualClicks), turnsLabel: formatC3sTurns(manualClicks),
+      headline: formatC3sClicks(manualClicks, false), shortLabel: formatC3sShort(manualClicks),
+      hint: 'Ustawienie C3S MAX zapisane indywidualnie dla tej paczki', isOverridden: true,
+    };
+  }
+
+  // Wspólne API aktywnego młynka
+  const formatModeClicks = (clicks, mode = getGrinderMode()) => (mode === 'c3s' ? formatC3sShort(clicks) : formatKg79Short(clicks));
+  const modeClicksToUm = (clicks, mode = getGrinderMode()) => (mode === 'c3s' ? c3sClicksToUm(clicks, c3sOff()) : kg79ClicksToUm(clicks, kgOff()));
+  const mapUmToActiveMode = (um, mode = getGrinderMode()) => (mode === 'c3s' ? mapUmToC3s(um, c3sOff()) : mapUmToKg79(um, kgOff()));
+  const parseManualActiveClicks = (str, mode = getGrinderMode()) => (mode === 'c3s' ? parseManualC3sClicks(str) : mode === 'kg79' ? parseManualKg79Clicks(str) : null);
+  function getActiveGrinderInfo(c, mode = getGrinderMode()) {
+    if (!c) return null;
+    if (mode === 'c3s') return getActiveC3sInfo(c);
+    if (mode === 'kg79') return getActiveKg79Info(c);
+    return null;
+  }
+
+  function ensureGrindSelectOptions(sel, mode = getGrinderMode()) {
+    if (!sel || (mode !== 'c3s' && mode !== 'kg79')) return;
+    if (sel.dataset.grinderOpts === mode) return;
+    sel.dataset.grinderOpts = mode;
+    if (mode === 'c3s') {
+      sel.innerHTML = Array.from({ length: LIMITS.c3sClicks[1] - LIMITS.c3sClicks[0] + 1 }, (_, k) => {
+        const i = LIMITS.c3sClicks[0] + k;
+        return `<option value="${i}">${i} kl. (${formatC3sTurns(i)})</option>`;
+      }).join('');
+    } else {
+      sel.innerHTML = Array.from({ length: 16 }, (_, i) => `<option value="${i}">${i} ${clickWord(i)}${i === 0 ? ' (MAX)' : ''}</option>`).join('');
+    }
+  }
+
+  function getEffectiveGrinderDisplay(c) {
+    const mode = getGrinderMode();
+    if (!c || mode === 'um') return '';
+    const manualStr = (c.params.grinder || '').trim();
+    if (parseManualActiveClicks(manualStr, mode) !== null) return manualStr;
+    return mapUmToActiveMode(c.params.grindUm, mode).shortLabel;
+  }
+
+  function shiftCoffeeOneClickCoarse(c) {
+    const mode = getGrinderMode();
+    if (!c || mode === 'um') return null;
+    const info = getActiveGrinderInfo(c, mode);
+    if (mode === 'c3s') {
+      if (info.clicks >= LIMITS.c3sClicks[1]) return null;
+      const nextClicks = clamp(info.clicks + 1, ...LIMITS.c3sClicks);
+      c.params.grinder = formatC3sShort(nextClicks);
+      c.params.grindUm = c3sClicksToUm(nextClicks, c3sOff());
+      return { prevClicks: info.clicks, nextClicks, label: c.params.grinder };
+    }
+    if (info.clicks <= 0) return null;
+    const nextClicks = clamp(info.clicks - 1, ...LIMITS.kg79Clicks);
+    c.params.grinder = formatKg79Short(nextClicks);
+    c.params.grindUm = kg79ClicksToUm(nextClicks, kgOff());
+    return { prevClicks: info.clicks, nextClicks, label: c.params.grinder };
+  }
+
   function resolveGrindState(coffee, overrideUm = null, overrideGrinder = null) {
-    const off = kgOff();
-    const manualClicks = parseManualKg79Clicks(overrideGrinder);
+    const mode = getGrinderMode();
+    const off = mode === 'c3s' ? c3sOff() : kgOff();
+    const manualClicks = parseManualActiveClicks(overrideGrinder, mode);
     const um = Number.isFinite(overrideUm)
       ? clamp(Math.round(overrideUm), ...LIMITS.grindUm)
-      : (manualClicks !== null ? kg79ClicksToUm(manualClicks, off) : (coffee?.params?.grindUm || 700));
-    const clicks = manualClicks !== null ? manualClicks : mapUmToKg79(um, off).clicks;
-    return { clicks, um, label: formatKg79Short(clicks), off };
+      : (manualClicks !== null ? modeClicksToUm(manualClicks, mode) : (coffee?.params?.grindUm || 700));
+    const clicks = mode === 'um' ? null : (manualClicks !== null ? manualClicks : mapUmToActiveMode(um, mode).clicks);
+    return { mode, clicks, um, label: clicks !== null ? formatModeClicks(clicks, mode) : `${um} µm`, off };
   }
 
   function getRecommendedPreset(c) {
-    const kgOn = Boolean(state.settings.kg79Enabled);
-    const fineKg = kgOn && c.grindRecommendedUm < 580;
+    const fineKg = isKg79Mode() && c.grindRecommendedUm < 580;
     return {
       ratio: c.ratioRecommended,
       tempC: fineKg ? clamp(c.tempRecommended + 2, ...LIMITS.temp) : c.tempRecommended,
@@ -3849,7 +4416,7 @@ input[type="range"].rng::-moz-range-thumb {
       ticks: $('dialTicks'), tickNums: $('dialTickNums'),
       pointer: $('dialPointer'), knob: $('dialKnob'),
       topVal: $('dialTopVal'), subVal: $('dialSubVal'),
-      modeKg: null, tickEls: [], lastActiveTick: -1,
+      modeKg: null, dialMode: null, tickEls: [], lastActiveTick: -1,
     };
     return dialUi;
   }
@@ -3875,17 +4442,37 @@ input[type="range"].rng::-moz-range-thumb {
     const ui = ensureGrindDialSvg();
     if (!ui || !c) return;
     const p = c.params, dl = c.dialedIn, fix = c.suggestedFix;
-    const kgOn = Boolean(state.settings.kg79Enabled);
-    const off = kgOff();
+    const mode = getGrinderMode();
+    const off = mode === 'c3s' ? c3sOff() : kgOff();
     const dialColor = TONE_COLOR[tone] || 'var(--accent)';
-    const sig = `${c.id}|${kgOn ? 1 : 0}|${off}|${tone}|${p.grindUm}|${p.grinder}|${c.grindMinUm}|${c.grindMaxUm}|${c.grindRecommendedUm}|${dl?.grindUm ?? ''}|${dl?.grinderClicks ?? ''}|${fix?.grindUm ?? ''}|${fix?.grinder ?? ''}`;
+    const sig = `${c.id}|${mode}|${off}|${tone}|${p.grindUm}|${p.grinder}|${c.grindMinUm}|${c.grindMaxUm}|${c.grindRecommendedUm}|${dl?.grindUm ?? ''}|${dl?.grinderClicks ?? ''}|${fix?.grindUm ?? ''}|${fix?.grinder ?? ''}`;
     if (ui.lastSig === sig) return;
     ui.lastSig = sig;
 
-    let curNorm, bandStartNorm, bandEndNorm, aiNorm, dlNorm = null, fixNorm = null, activeTick = -1;
-    if (kgOn) {
+    let curNorm, bandStartNorm, bandEndNorm, aiNorm, dlNorm = null, fixNorm = null, activeTick = -1, ariaVal = Math.round(p.grindUm);
+    if (mode === 'c3s') {
+      const c3s = getActiveC3sInfo(c);
+      const toNorm = (cl) => clamp((30 - cl) / 24, 0, 1);
+      activeTick = 30 - c3s.clicks;
+      ariaVal = c3s.clicks;
+      curNorm = toNorm(c3s.clicks);
+      const fineCl = mapUmToC3s(c.grindMinUm, off).clicks, coarseCl = mapUmToC3s(c.grindMaxUm, off).clicks;
+      bandStartNorm = toNorm(Math.max(fineCl, coarseCl));
+      bandEndNorm = toNorm(Math.min(fineCl, coarseCl));
+      aiNorm = toNorm(mapUmToC3s(c.grindRecommendedUm, off).clicks);
+      if (dl) {
+        const m = parseManualC3sClicks(dl.grinderClicks);
+        dlNorm = toNorm(m !== null ? m : mapUmToC3s(dl.grindUm, off).clicks);
+      }
+      if (fix && (fix.grindUm !== null || fix.grinder)) {
+        fixNorm = toNorm(resolveGrindState(c, fix.grindUm, fix.grinder).clicks);
+      }
+      ui.topVal.textContent = String(c3s.clicks);
+      ui.subVal.textContent = 'C3S KL.';
+    } else if (mode === 'kg79') {
       const kg = getActiveKg79Info(c);
       activeTick = kg.clicks;
+      ariaVal = kg.clicks;
       curNorm = clamp(kg.clicks / 15, 0, 1);
       const minKg = mapUmToKg79(c.grindMaxUm, off).clicks, maxKg = mapUmToKg79(c.grindMinUm, off).clicks;
       bandStartNorm = Math.min(minKg, maxKg) / 15;
@@ -3911,22 +4498,26 @@ input[type="range"].rng::-moz-range-thumb {
       ui.subVal.textContent = 'µm';
     }
 
-    if (ui.modeKg !== kgOn) {
-      ui.modeKg = kgOn;
+    if (ui.dialMode !== mode) {
+      ui.dialMode = mode;
       ui.lastActiveTick = -1;
-      ui.lblTop.textContent = kgOn ? 'FINE' : '450 µm';
-      ui.lblMid.textContent = kgOn ? 'MEDIUM' : '750 µm';
-      ui.lblMid.setAttribute('class', kgOn ? 'dial-lbl' : 'dial-lbl acc');
-      ui.lblBot.textContent = kgOn ? 'COARSE' : '1050 µm';
-      const steps = kgOn ? 15 : 12;
+      ui.lblTop.textContent = mode === 'c3s' ? 'FINE (6)' : mode === 'kg79' ? 'FINE' : '450 µm';
+      ui.lblMid.textContent = mode === 'c3s' ? '18 kl.' : mode === 'kg79' ? 'MEDIUM' : '750 µm';
+      ui.lblMid.setAttribute('class', mode === 'um' ? 'dial-lbl acc' : 'dial-lbl');
+      ui.lblBot.textContent = mode === 'c3s' ? 'COARSE (30)' : mode === 'kg79' ? 'COARSE' : '1050 µm';
+      const steps = mode === 'c3s' ? 24 : mode === 'kg79' ? 15 : 12;
       const lines = [], nums = [];
       for (let i = 0; i <= steps; i++) {
         const ang = dialAngleFromNorm(i / steps);
-        const major = kgOn ? (i === 0 || i === 3 || i === 7 || i === 11 || i === 15) : (i % 3 === 0);
+        const clicksVal = 30 - i;
+        const major = mode === 'c3s' ? (clicksVal % 6 === 0) : mode === 'kg79' ? (i === 0 || i === 3 || i === 7 || i === 11 || i === 15) : (i % 3 === 0);
         const pIn = dialPolar(ang, DIAL_GEO.R + 0.5), pOut = dialPolar(ang, DIAL_GEO.R + (major ? 7 : 4.2));
-        const sweet = kgOn && (i === 2 || i === 3);
+        const sweet = mode === 'c3s' ? (clicksVal >= 11 && clicksVal <= 18) : mode === 'kg79' ? (i === 2 || i === 3) : false;
         lines.push(`<line x1="${pIn.x}" y1="${pIn.y}" x2="${pOut.x}" y2="${pOut.y}" stroke="${sweet ? 'var(--ai)' : 'var(--border-2)'}" stroke-width="${major ? 1.8 : 1.1}" stroke-linecap="round"/>`);
-        if (kgOn && (i === 3 || i === 7 || i === 11)) {
+        if (mode === 'c3s' && (clicksVal === 12 || clicksVal === 24)) {
+          const pN = dialPolar(ang, DIAL_GEO.R + 17.5);
+          nums.push(`<text x="${pN.x}" y="${pN.y + 2.5}" text-anchor="middle" class="mono dial-tick-num">${clicksVal}</text>`);
+        } else if (mode === 'kg79' && (i === 3 || i === 7 || i === 11)) {
           const pN = dialPolar(ang, DIAL_GEO.R + 17.5);
           nums.push(`<text x="${pN.x}" y="${pN.y + 2.5}" text-anchor="middle" class="mono dial-tick-num">${i}</text>`);
         }
@@ -3936,12 +4527,13 @@ input[type="range"].rng::-moz-range-thumb {
       ui.tickEls = Array.from(ui.ticks.children);
     }
 
-    if (kgOn) {
+    if (mode === 'c3s' || mode === 'kg79') {
       const styleTick = (idx, on) => {
         const el = ui.tickEls[idx];
         if (!el) return;
-        const major = idx === 0 || idx === 3 || idx === 7 || idx === 11 || idx === 15;
-        const sweet = idx === 2 || idx === 3;
+        const clicksVal = 30 - idx;
+        const major = mode === 'c3s' ? (clicksVal % 6 === 0) : (idx === 0 || idx === 3 || idx === 7 || idx === 11 || idx === 15);
+        const sweet = mode === 'c3s' ? (clicksVal >= 11 && clicksVal <= 18) : (idx === 2 || idx === 3);
         el.setAttribute('stroke', on ? dialColor : sweet ? 'var(--ai)' : 'var(--border-2)');
         el.setAttribute('stroke-width', on ? '2.8' : major ? '1.8' : '1.1');
       };
@@ -3973,9 +4565,9 @@ input[type="range"].rng::-moz-range-thumb {
     }
     const dock = $('grindDialDock');
     if (dock) {
-      dock.setAttribute('aria-valuemin', kgOn ? '0' : '450');
-      dock.setAttribute('aria-valuemax', kgOn ? '15' : '1050');
-      dock.setAttribute('aria-valuenow', kgOn ? String(activeTick) : String(Math.round(p.grindUm)));
+      dock.setAttribute('aria-valuemin', mode === 'c3s' ? '6' : mode === 'kg79' ? '0' : '450');
+      dock.setAttribute('aria-valuemax', mode === 'c3s' ? '30' : mode === 'kg79' ? '15' : '1050');
+      dock.setAttribute('aria-valuenow', String(ariaVal));
     }
   }
 
@@ -4150,6 +4742,9 @@ input[type="range"].rng::-moz-range-thumb {
       roastDate: normRoastDate(raw.roastDate),
       bagGrams,
       remainingGrams,
+      bagColor: typeof raw.bagColor === 'string' && BAG_COLOR_MAP[raw.bagColor] ? raw.bagColor : 'auto',
+      bagLabelStyle: typeof raw.bagLabelStyle === 'string' && BAG_LABEL_STYLE_MAP[raw.bagLabelStyle] ? raw.bagLabelStyle : 'classic',
+      shelfOrder: raw.shelfOrder != null && Number.isFinite(Number(raw.shelfOrder)) ? Math.round(Number(raw.shelfOrder)) : null,
       createdAt,
       name: String(raw.name || 'Kawa bez nazwy').trim(),
       roaster: String(raw.roaster || 'Palarnia').trim(),
@@ -4252,12 +4847,24 @@ input[type="range"].rng::-moz-range-thumb {
     const out = DEFAULT_SETTINGS();
     if (!raw || typeof raw !== 'object') return out;
     BOOL_SETTINGS.forEach((k) => { if (typeof raw[k] === 'boolean') out[k] = raw[k]; });
+    if (typeof raw.grinderModel === 'string' && GRINDER_META[raw.grinderModel]) {
+      out.grinderModel = raw.grinderModel;
+      out.kg79Enabled = (out.grinderModel === 'kg79');
+    } else {
+      out.grinderModel = (raw.kg79Enabled === false ? 'um' : 'kg79');
+      out.kg79Enabled = (out.grinderModel === 'kg79');
+    }
     if (typeof raw.kg79Offset === 'number' && Number.isFinite(raw.kg79Offset)) {
       out.kg79Offset = clamp(Math.round(raw.kg79Offset), ...LIMITS.kg79Offset);
+    }
+    if (typeof raw.c3sOffset === 'number' && Number.isFinite(raw.c3sOffset)) {
+      out.c3sOffset = clamp(Math.round(raw.c3sOffset), ...LIMITS.c3sOffset);
     }
     if (raw.caffeineDailyLimit != null) out.caffeineDailyLimit = normCaffLimit(raw.caffeineDailyLimit);
     if (raw.bedtime) out.bedtime = normBedtime(raw.bedtime);
     if (typeof raw.waterType === 'string' && WATER_TYPES[raw.waterType]) out.waterType = raw.waterType;
+    if (raw.shelfView === 'bags' || raw.shelfView === 'list') out.shelfView = raw.shelfView;
+    if (raw.shelfCols != null && Number.isFinite(Number(raw.shelfCols))) out.shelfCols = clamp(Math.round(Number(raw.shelfCols)), 1, 4);
     return out;
   }
 
@@ -4473,7 +5080,8 @@ input[type="range"].rng::-moz-range-thumb {
     const extSec = overrides.brewTimeSec != null
       ? Math.max(0, Math.round(overrides.brewTimeSec))
       : Math.max(0, Math.round(state.swExtractionSec !== null ? state.swExtractionSec : swElapsed()));
-    const kgInfo = state.settings.kg79Enabled ? getActiveKg79Info(c) : null;
+    const gMode = getGrinderMode();
+    const gInfo = getActiveGrinderInfo(c, gMode);
     const isManual = overrides.manualMode !== undefined ? Boolean(overrides.manualMode) : Boolean(state.settings.swManualMode);
     const splitsSum = overrides.manualSplitsSummary !== undefined
       ? overrides.manualSplitsSummary
@@ -4493,7 +5101,7 @@ input[type="range"].rng::-moz-range-thumb {
       temp: p.tempC,
       grindUm: p.grindUm,
       grinderClicks: getEffectiveGrinderDisplay(c),
-      kg79Clicks: kgInfo ? kgInfo.clicks : null,
+      kg79Clicks: gMode === 'kg79' && gInfo ? gInfo.clicks : null,
       pourProfile: p.profile || c.pourProfile || 'two_pours',
       milkType: p.milkType || 'none',
       milkMl: actualMilk,
@@ -4522,7 +5130,11 @@ input[type="range"].rng::-moz-range-thumb {
       markDirtyExcept('journal');
       renderHeader();
     }
-    const kgClicks = lb.kg79Clicks != null ? lb.kg79Clicks : (state.settings.kg79Enabled ? mapUmToKg79(lb.grindUm, kgOff()).clicks : null);
+    const gMode = getGrinderMode(), clickOn = gMode !== 'um';
+    const modeManual = parseManualActiveClicks(lb.grinderClicks, gMode);
+    const kgClicks = gMode === 'kg79'
+      ? (lb.kg79Clicks != null ? lb.kg79Clicks : (modeManual !== null ? modeManual : mapUmToKg79(lb.grindUm, kgOff()).clicks))
+      : (clickOn ? (modeManual !== null ? modeManual : mapUmToActiveMode(lb.grindUm, gMode).clicks) : null);
     Object.assign(state, {
       capturedSec: lb.brewTimeSec > 0 ? lb.brewTimeSec : null,
       capturedWater: lb.water,
@@ -4540,7 +5152,7 @@ input[type="range"].rng::-moz-range-thumb {
         temp: lb.temp,
         grindUm: lb.grindUm,
         kg79Clicks: kgClicks,
-        grinderClicks: lb.grinderClicks || (kgClicks != null ? formatKg79Short(kgClicks) : ''),
+        grinderClicks: (parseManualActiveClicks(lb.grinderClicks, gMode) !== null ? lb.grinderClicks : '') || (kgClicks != null ? formatModeClicks(kgClicks, gMode) : ''),
         pourProfile: lb.pourProfile,
         milkType: lb.milkType || 'none',
         milkMl: lb.milkMl || 0,
@@ -4564,7 +5176,28 @@ input[type="range"].rng::-moz-range-thumb {
     show('subDiagDot', hasPending && state.journalSub === 'hist');
   }
 
-  function syncBagStockInputs(bagGrams = null, remGrams = null) {
+  function syncBagColorUI(colorId = 'auto') {
+    const clean = BAG_COLOR_MAP[colorId] ? colorId : 'auto';
+    state.editBagColor = clean;
+    if ($('bagColorName')) $('bagColorName').textContent = BAG_COLOR_MAP[clean].name;
+    document.querySelectorAll('#bagColorRow [data-bag-color]').forEach((b) => {
+      const on = b.dataset.bagColor === clean;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-checked', String(on));
+    });
+  }
+
+  function syncBagLabelStyleUI(styleId = 'classic') {
+    const clean = BAG_LABEL_STYLE_MAP[styleId] ? styleId : 'classic';
+    state.editBagLabelStyle = clean;
+    document.querySelectorAll('#bagLabelStyleSeg [data-bag-label-style]').forEach((b) => {
+      const on = b.dataset.bagLabelStyle === clean;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-checked', String(on));
+    });
+  }
+
+  function syncBagStockInputs(bagGrams = null, remGrams = null, bagColor = undefined, bagLabelStyle = undefined) {
     const bEl = $('coffeeBagGrams'), rEl = $('coffeeRemGrams');
     if (bEl) bEl.value = bagGrams > 0 ? String(Math.round(bagGrams)) : '';
     if (rEl) rEl.value = bagGrams > 0 && remGrams != null ? fmtDose(remGrams) : '';
@@ -4572,17 +5205,21 @@ input[type="range"].rng::-moz-range-thumb {
       const pv = Number(btn.dataset.bagPreset);
       btn.classList.toggle('active', pv === 0 ? !(bagGrams > 0) : Math.round(bagGrams || 0) === pv);
     });
+    if (bagColor !== undefined) syncBagColorUI(bagColor);
+    if (bagLabelStyle !== undefined) syncBagLabelStyleUI(bagLabelStyle);
   }
 
   function readBagStockInputs() {
     const rawB = Number($('coffeeBagGrams')?.value);
-    if (!Number.isFinite(rawB) || rawB < 50) return { bagGrams: null, remainingGrams: null };
+    const bagColor = BAG_COLOR_MAP[state.editBagColor] ? state.editBagColor : 'auto';
+    const bagLabelStyle = BAG_LABEL_STYLE_MAP[state.editBagLabelStyle] ? state.editBagLabelStyle : 'classic';
+    if (!Number.isFinite(rawB) || rawB < 50) return { bagGrams: null, remainingGrams: null, bagColor, bagLabelStyle };
     const bagGrams = clamp(Math.round(rawB), 50, 5000);
     const rawRStr = $('coffeeRemGrams')?.value?.trim();
     const remainingGrams = rawRStr !== '' && Number.isFinite(Number(rawRStr))
       ? clamp(+(Number(rawRStr)).toFixed(1), 0, bagGrams)
       : bagGrams;
-    return { bagGrams, remainingGrams };
+    return { bagGrams, remainingGrams, bagColor, bagLabelStyle };
   }
 
   function getBagStockMeta(coffee) {
@@ -4633,13 +5270,13 @@ input[type="range"].rng::-moz-range-thumb {
 
   function syncDraftFromCoffee(c, overrideWater = null, overrideMilkMl = null) {
     if (!c) { state.draft = null; return; }
-    const p = c.params;
-    const kgInfo = state.settings.kg79Enabled ? getActiveKg79Info(c) : null;
+    const p = c.params, gMode = getGrinderMode();
+    const gInfo = getActiveGrinderInfo(c, gMode);
     state.draft = {
       coffeeId: c.id, dose: p.dose,
       water: overrideWater !== null ? overrideWater : getWater(c),
       temp: p.tempC, grindUm: p.grindUm,
-      kg79Clicks: kgInfo ? kgInfo.clicks : null,
+      kg79Clicks: gInfo ? gInfo.clicks : null,
       grinderClicks: getEffectiveGrinderDisplay(c),
       pourProfile: p.profile || c.pourProfile || 'two_pours',
       milkType: p.milkType || 'none',
@@ -4665,7 +5302,7 @@ input[type="range"].rng::-moz-range-thumb {
       ratio: clamp(+(src.ratio).toFixed(1), ...LIMITS.ratio),
       exactWater: Math.abs(nextDose - src.dose) < 0.05 ? src.water : null,
       tempC: src.temp, grindUm: src.grindUm, profile: src.pourProfile,
-      grinder: src.grinderClicks || (state.settings.kg79Enabled ? '' : (keepGrinder ? target.params.grinder : '')),
+      grinder: src.grinderClicks || (isClickGrinderMode() ? '' : (keepGrinder ? target.params.grinder : '')),
       milkType, milkMl: milkType !== 'none' ? clamp(src.milkMl || 60, ...LIMITS.milk) : 0,
     });
   }
@@ -5634,6 +6271,15 @@ input[type="range"].rng::-moz-range-thumb {
     const renderChips = (arr, attr) => arr.map((f) => `<button type="button" ${attr}="${f.id}" class="chip ${f.cls || ''} ${f.id === 'all' ? 'active' : ''}">${f.label}</button>`).join('');
     $('shelfFilterChips').innerHTML = renderChips(FILTER_CHIPS, 'data-filter');
     $('histFilterChips').innerHTML = renderChips(HIST_FILTER_CHIPS, 'data-hfilter');
+    if ($('bagColorRow')) {
+      $('bagColorRow').innerHTML = BAG_COLORS.map((bc) => bc.id === 'auto'
+        ? `<button type="button" role="radio" aria-checked="true" data-bag-color="auto" class="bag-color-chip is-auto active" title="${bc.name}">Auto</button>`
+        : `<button type="button" role="radio" aria-checked="false" data-bag-color="${bc.id}" class="bag-color-chip" style="background:${bc.hex}" title="${bc.name}" aria-label="${bc.name}"></button>`).join('');
+    }
+    if ($('bagLabelStyleSeg')) {
+      $('bagLabelStyleSeg').innerHTML = BAG_LABEL_STYLES.map((st, idx) =>
+        `<button type="button" role="radio" aria-checked="${idx === 0}" data-bag-label-style="${st.id}" class="seg-btn fs11${idx === 0 ? ' active' : ''}">${st.name}</button>`).join('');
+    }
 
     $('profileGrid').innerHTML = PROFILES.map((pr) => `
       <button type="button" data-profile="${pr.id}" class="seg-btn">
@@ -5703,10 +6349,9 @@ input[type="range"].rng::-moz-range-thumb {
 
     const milkOpts = MILK_TYPES.map((m) => `<option value="${m.id}">${m.label}</option>`).join('');
     const profOpts = PROFILES.map((pr) => `<option value="${pr.id}">${pr.name}</option>`).join('');
-    const kg79Opts = Array.from({ length: 16 }, (_, i) => `<option value="${i}">${i} ${clickWord(i)}${i === 0 ? ' (MAX)' : ''}</option>`).join('');
     ['diagMilkType', 'mLogMilkType'].forEach((id) => { $(id).innerHTML = milkOpts; });
     ['diagProfileSelect', 'mLogProfileSelect'].forEach((id) => { $(id).innerHTML = profOpts; });
-    ['diagKg79Select', 'mLogKg79Select'].forEach((id) => { $(id).innerHTML = kg79Opts; });
+    ['diagKg79Select', 'mLogKg79Select'].forEach((id) => ensureGrindSelectOptions($(id), getGrinderMode()));
 
     $('aiSlidersHost').innerHTML = AI_WINDOWS.map((w, i) => w.dial ? `
       ${i > 0 ? '<div class="hr"></div>' : ''}
@@ -5714,6 +6359,7 @@ input[type="range"].rng::-moz-range-thumb {
         <div class="grind-dial-info">
           <div class="wrap gap6 ai-c min0"><span class="lbl">${w.label}</span><span id="st-${w.key}" class="param-hint hidden"></span></div>
           <div class="seg grind-mode-seg" role="group" aria-label="Wybór młynka">
+            <button id="btnModeC3s" type="button" class="seg-btn fs10">${ICONS.gear}<span>C3S</span></button>
             <button id="btnModeKg79" type="button" class="seg-btn active fs10">${ICONS.gear}<span>KG79</span></button>
             <button id="btnModeUm" type="button" class="seg-btn fs10">${ICONS.ruler}<span>µm</span></button>
           </div>
@@ -6223,7 +6869,9 @@ input[type="range"].rng::-moz-range-thumb {
 
   function getFilteredShelf() {
     const q = state.search.trim().toLowerCase(), f = state.filter;
+    const hideArch = state.settings.shelfView === 'bags' && state.settings.shelfHideFinished && f !== 'archived';
     return state.coffees.filter((c) => {
+      if (hideArch && c.isArchived) return false;
       if (f === 'archived' && !c.isArchived) return false;
       if (f === 'fav' && !c.isFavorite) return false;
       if (f === 'dialed' && !c.dialedIn) return false;
@@ -6233,12 +6881,76 @@ input[type="range"].rng::-moz-range-thumb {
       return !q || `${c.name} ${c.roaster} ${c.origin} ${c.variety || ''} ${c.tastingNotes.join(' ')}`.toLowerCase().includes(q);
     }).sort((a, b) => {
       if (f !== 'archived' && Boolean(a.isArchived) !== Boolean(b.isArchived)) return a.isArchived ? 1 : -1;
-      if (state.sort === 'fav') return a.isFavorite !== b.isFavorite ? (a.isFavorite ? -1 : 1) : (b.createdAt || 0) - (a.createdAt || 0);
+      if (state.sort === 'active_first') {
+        const aAct = a.id === state.activeCoffeeId ? 1 : 0, bAct = b.id === state.activeCoffeeId ? 1 : 0;
+        if (aAct !== bAct) return bAct - aAct;
+      }
+      if (state.sort === 'custom') {
+        const ao = a.shelfOrder != null ? a.shelfOrder : 999999, bo = b.shelfOrder != null ? b.shelfOrder : 999999;
+        if (ao !== bo) return ao - bo;
+      }
+      if (state.sort === 'fav' || state.sort === 'active_first') return a.isFavorite !== b.isFavorite ? (a.isFavorite ? -1 : 1) : (b.createdAt || 0) - (a.createdAt || 0);
       if (state.sort === 'name') return a.name.localeCompare(b.name, 'pl');
       if (state.sort === 'roast_asc') return (ROAST_META[a.roastLevel]?.rank || 2) - (ROAST_META[b.roastLevel]?.rank || 2);
       if (state.sort === 'roast_desc') return (ROAST_META[b.roastLevel]?.rank || 2) - (ROAST_META[a.roastLevel]?.rank || 2);
       return (b.createdAt || 0) - (a.createdAt || 0);
     });
+  }
+
+  function closeBagQuickBar() {
+    state.bagQuickCoffeeId = null;
+    const bar = $('bagQuickBar');
+    if (bar) { bar.classList.add('hidden'); bar.innerHTML = ''; }
+  }
+
+  function openBagQuickBar(coffeeId) {
+    const c = state.coffees.find((x) => x.id === coffeeId);
+    const bar = $('bagQuickBar');
+    if (!c || !bar) return;
+    state.bagQuickCoffeeId = c.id;
+    const isActive = c.id === state.activeCoffeeId;
+    bar.innerHTML = `
+      <div class="bag-quickbar-head">
+        <strong class="fs12 trunc">${esc(c.name)} <span class="muted fw5">· ${esc(c.roaster)}</span></strong>
+        <button type="button" data-qact="close" class="btn-icon btn-icon-sm" aria-label="Zamknij">${svgIco('icoClose', 13)}</button>
+      </div>
+      <div class="bag-quickbar-acts">
+        ${!c.isArchived && !isActive ? `<button type="button" data-qact="activate" class="btn btn-primary btn-sm">Otwórz na półce</button>` : ''}
+        ${!c.isArchived ? `<button type="button" data-qact="brew" class="btn btn-sec btn-sm">${svgIco('icoPlay', 12)} Parz</button>` : ''}
+        <button type="button" data-qact="recipe" class="btn btn-sec btn-sm">Receptura</button>
+        <button type="button" data-qact="move-left" class="btn btn-ghost btn-sm" title="Przesuń w lewo">←</button>
+        <button type="button" data-qact="move-right" class="btn btn-ghost btn-sm" title="Przesuń w prawo">→</button>
+        <button type="button" data-qact="card" class="btn btn-ghost btn-sm">Karta ›</button>
+      </div>`;
+    bar.classList.remove('hidden');
+  }
+
+  function moveCoffeeOrder(coffeeId, deltaOrTargetId, isTarget = false) {
+    if (!coffeeId) return;
+    const current = getFilteredShelf().map((c) => c.id);
+    if (!current.includes(coffeeId)) return;
+    const byId = new Map(state.coffees.map((c) => [c.id, c]));
+    let nextIds = current.slice();
+    const fromIdx = nextIds.indexOf(coffeeId);
+    if (isTarget) {
+      const toIdx = nextIds.indexOf(deltaOrTargetId);
+      if (toIdx < 0 || fromIdx === toIdx) return;
+      nextIds.splice(fromIdx, 1);
+      nextIds.splice(toIdx, 0, coffeeId);
+    } else {
+      const toIdx = clamp(fromIdx + Number(deltaOrTargetId || 0), 0, nextIds.length - 1);
+      if (fromIdx === toIdx) return;
+      nextIds.splice(fromIdx, 1);
+      nextIds.splice(toIdx, 0, coffeeId);
+    }
+    const rest = state.coffees.filter((c) => !nextIds.includes(c.id)).map((c) => c.id);
+    nextIds.concat(rest).forEach((id, i) => {
+      const item = byId.get(id);
+      if (item) item.shelfOrder = (i + 1) * 10;
+    });
+    state.sort = 'custom';
+    persistState();
+    animateListFlip($('shelfList'), '.coffee-bag[data-id]', 'data-id', renderShelf, { pulseId: coffeeId });
   }
 
   function renderShelf() {
@@ -6259,6 +6971,33 @@ input[type="range"].rng::-moz-range-thumb {
       if (el.dataset.filter === 'archived') el.innerHTML = finishedTotal > 0 ? `${ICONS.archiveSm} Skończone (${finishedTotal})` : `${ICONS.archiveSm} Skończone`;
     });
     $('shelfSort').value = state.sort;
+    const isBagsView = state.settings.shelfView === 'bags';
+    const shelfCols = clamp(Math.round(Number(state.settings.shelfCols) || 2), 1, 4);
+    document.querySelectorAll('#shelfViewSeg [data-shelf-view]').forEach((b) => {
+      const on = b.dataset.shelfView === (isBagsView ? 'bags' : 'list');
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    const colsSeg = $('shelfColsSeg');
+    if (colsSeg) {
+      colsSeg.classList.toggle('is-collapsed', !isBagsView);
+      colsSeg.setAttribute('aria-hidden', String(!isBagsView));
+      colsSeg.querySelectorAll('[data-shelf-cols]').forEach((b) => b.classList.toggle('active', Number(b.dataset.shelfCols) === shelfCols));
+    }
+    const bagsBar = $('shelfBagsBar');
+    if (bagsBar) {
+      bagsBar.classList.toggle('is-collapsed', !isBagsView);
+      bagsBar.setAttribute('aria-hidden', String(!isBagsView));
+    }
+    if ($('btnShelfHideFinished')) {
+      $('btnShelfHideFinished').classList.toggle('active', Boolean(state.settings.shelfHideFinished));
+      $('btnShelfHideFinished').setAttribute('aria-pressed', String(Boolean(state.settings.shelfHideFinished)));
+    }
+    if ($('btnShelfReorderMode')) {
+      $('btnShelfReorderMode').classList.toggle('active', Boolean(state.shelfReorderMode));
+      $('btnShelfReorderMode').setAttribute('aria-pressed', String(Boolean(state.shelfReorderMode)));
+    }
+    if (!isBagsView) closeBagQuickBar();
 
     if (total === 0) {
       $('shelfList').innerHTML = renderEmptyState({
@@ -6286,6 +7025,229 @@ input[type="range"].rng::-moz-range-thumb {
       if ((l.rating || 0) > 0) { st.sum += l.rating; st.rated++; }
     }
 
+    if (isBagsView) {
+      let clipSeq = 0;
+      const renderBagCard = (c, colIdx, cols) => {
+        const active = c.id === state.activeCoffeeId;
+        const bc = resolveBagColor(c);
+        const st = logStats.get(c.id);
+        const avg = st && st.rated ? (st.sum / st.rated).toFixed(1) : null;
+        const bag = getBagStockMeta(c), fresh = getFreshnessInfo(c.roastDate);
+        const sizeCls = c.bagGrams >= 900 ? ' size-lg' : c.bagGrams >= 450 ? ' size-md' : '';
+        const bagWeightTxt = bag
+          ? (bag.isEmpty ? '0g' : `${fmtDose(bag.rem)}g`)
+          : (c.bagGrams >= 1000 ? `${+(c.bagGrams / 1000).toFixed(1)}kg` : c.bagGrams ? `${c.bagGrams}g` : '');
+        const pillTxt = fresh?.days != null ? `${fresh.days} d` : (ROAST_META[c.roastLevel]?.short || 'Średnie');
+        const rightMeta = bagWeightTxt || (avg ? `★ ${avg}` : '');
+        const subTxt = c.origin || (c.tastingNotes || []).slice(0, 2).join(', ');
+        const labelStyle = BAG_LABEL_STYLE_MAP[c.bagLabelStyle] ? c.bagLabelStyle : 'classic';
+        const isOpen = active && !c.isArchived;
+        const isRolled = !isOpen && !c.isArchived && Boolean(bag && !bag.isEmpty && bag.rem < bag.bagGrams);
+        const bagState = isOpen ? 'open' : isRolled ? 'rolled' : 'sealed';
+        const isLowVol = Boolean(c.isArchived || (bag && (bag.isEmpty || bag.pctLeft <= 25)));
+        const pinch = isLowVol ? 2.4 : 0;
+
+        // Perspektywa 3D zależna od położenia paczki w rzędzie + organiczne pofalowania papieru
+        const offset = cols <= 1 ? 0 : ((colIdx - (cols - 1) / 2) / ((cols - 1) / 2));
+        const pos = offset < -0.05 ? 'left' : offset > 0.05 ? 'right' : 'center';
+        const sideW = Math.round(Math.abs(offset) * 14);
+        let topL = 14, topR = 166, botL = 6, botR = 174;
+        let flTop = 14, frTop = 166, flBot = 6, frBot = 174;
+        let sideWallSvg = '';
+        if (pos === 'left' && sideW > 0) {
+          topL = 12; topR = 166; botL = 4; botR = 177;
+          flTop = 12; flBot = 4;
+          frTop = +(166 - sideW * 0.45).toFixed(1);
+          frBot = 177 - sideW;
+          const midTop = +((frTop + topR) / 2).toFixed(1), midBot = +((frBot + botR) / 2).toFixed(1);
+          sideWallSvg = `<path class="bag-side-wall" d="M ${frTop} 24 L ${topR} 24 C ${topR + 2} 66 ${botR + 2} 148 ${botR} 245 L ${frBot} 245 C ${frBot + 1} 150 ${frTop + 1} 66 ${frTop} 24 Z" fill="url(#bagSideWallR)"/>
+            <path d="M ${midTop} 25 C ${midTop + 1} 72 ${midBot + 1} 152 ${midBot} 245" fill="none" stroke="#180a02" stroke-opacity="0.40" stroke-width="1.2"/>
+            <path d="M ${frTop} 25 C ${frTop + 1} 68 ${frBot + 1} 150 ${frBot} 245" fill="none" stroke="#f5e6d2" stroke-opacity="0.11" stroke-width="1.2"/>`;
+        } else if (pos === 'right' && sideW > 0) {
+          topL = 14; topR = 168; botL = 3; botR = 176;
+          frTop = 168; frBot = 176;
+          flTop = +(14 + sideW * 0.45).toFixed(1);
+          flBot = 3 + sideW;
+          const midTop = +((topL + flTop) / 2).toFixed(1), midBot = +((botL + flBot) / 2).toFixed(1);
+          sideWallSvg = `<path class="bag-side-wall" d="M ${topL} 24 L ${flTop} 24 C ${flTop - 1} 66 ${flBot - 1} 150 ${flBot} 245 L ${botL} 245 C ${botL - 2} 148 ${topL - 2} 66 ${topL} 24 Z" fill="url(#bagSideWallL)"/>
+            <path d="M ${midTop} 25 C ${midTop - 1} 72 ${midBot - 1} 152 ${midBot} 245" fill="none" stroke="#180a02" stroke-opacity="0.40" stroke-width="1.2"/>
+            <path d="M ${flTop} 25 C ${flTop - 1} 68 ${flBot - 1} 150 ${flBot} 245" fill="none" stroke="#f5e6d2" stroke-opacity="0.11" stroke-width="1.2"/>`;
+        } else {
+          sideWallSvg = `<path d="M ${topL} 24 L ${topL + 5} 24 C ${topL + 2} 72 ${botL + 3} 152 ${botL + 4} 245 L ${botL} 245 C ${botL - 2} 148 ${topL - 2} 66 ${topL} 24 Z" fill="url(#bagCenterRimL)"/>
+            <path d="M ${topR - 5} 24 L ${topR} 24 C ${topR + 2} 66 ${botR + 2} 148 ${botR} 245 L ${botR - 4} 245 C ${botR - 3} 152 ${topR - 2} 72 ${topR - 5} 24 Z" fill="url(#bagCenterRimR)"/>`;
+        }
+
+        const fCenterX = (flBot + frBot) / 2;
+        const fWidth = frBot - flBot;
+        const fx = (u) => +(flBot + fWidth * u).toFixed(1);
+        const padL = +(7.5 + ((flBot / 180) * 100)).toFixed(1);
+        const padR = +(7.5 + (((180 - frBot) / 180) * 100)).toFixed(1);
+        const fcxPct = +((fCenterX / 180) * 100).toFixed(1);
+        const clipId = `bagClip_${++clipSeq}`;
+        const waveVariant = (colIdx + Math.floor((clipSeq - 1) / Math.max(1, cols))) % 3;
+
+        let wavesWideSvg = '', wavesCreaseSvg = '', sealWaveSvg = '';
+        if (waveVariant === 0) {
+          wavesWideSvg = `<path d="M ${fx(0.06)} 32 Q ${fx(0.24)} 58 ${fx(0.18)} 118 Q ${fx(0.08)} 88 ${fx(0.06)} 32 Z" fill="#f7ead6" fill-opacity="0.14"/>
+            <path d="M ${fx(0.92)} 34 Q ${fx(0.70)} 62 ${fx(0.84)} 118 Q ${fx(0.96)} 86 ${fx(0.92)} 34 Z" fill="#f7ead6" fill-opacity="0.12"/>
+            <path d="M ${fx(0.66)} 30 Q ${fx(0.86)} 56 ${fx(0.74)} 106 Q ${fx(0.56)} 74 ${fx(0.66)} 30 Z" fill="#2a1508" fill-opacity="0.18" style="mix-blend-mode:multiply"/>
+            <path d="M ${fx(0.55)} 186 Q ${fx(0.86)} 206 ${fx(0.96)} 242 L ${fx(0.68)} 244 Z" fill="#2a1508" fill-opacity="0.20" style="mix-blend-mode:multiply"/>`;
+          wavesCreaseSvg = `<path d="M ${fx(0.84)} 33 Q ${fx(0.66)} 64 ${fx(0.79)} 108 Q ${fx(0.72)} 70 ${fx(0.84)} 33 Z" fill="#f7ead6" fill-opacity="0.15"/>
+            <path d="M ${fx(0.75)} 35 Q ${fx(0.57)} 68 ${fx(0.71)} 110 Q ${fx(0.65)} 72 ${fx(0.75)} 35 Z" fill="#2a1508" fill-opacity="0.17" style="mix-blend-mode:multiply"/>
+            <path d="M ${fx(0.18)} 34 Q ${fx(0.32)} 64 ${fx(0.24)} 98 Q ${fx(0.25)} 66 ${fx(0.18)} 34 Z" fill="#2a1508" fill-opacity="0.14" style="mix-blend-mode:multiply"/>`;
+          sealWaveSvg = `<ellipse cx="${fx(0.32)}" cy="12" rx="16" ry="5" fill="#f7ead6" fill-opacity="0.11"/><ellipse cx="${fx(0.65)}" cy="11" rx="14" ry="5" fill="#2a1508" fill-opacity="0.14" style="mix-blend-mode:multiply"/>`;
+        } else if (waveVariant === 1) {
+          wavesWideSvg = `<path d="M ${fx(0.12)} 30 Q ${fx(0.34)} 68 ${fx(0.14)} 124 Q ${fx(0.05)} 86 ${fx(0.12)} 30 Z" fill="#f7ead6" fill-opacity="0.14"/>
+            <path d="M ${fx(0.66)} 30 Q ${fx(0.92)} 64 ${fx(0.88)} 124 Q ${fx(0.68)} 92 ${fx(0.66)} 30 Z" fill="#2a1508" fill-opacity="0.21" style="mix-blend-mode:multiply"/>
+            <ellipse cx="${fx(0.46)}" cy="134" rx="${(fWidth * 0.28).toFixed(1)}" ry="26" fill="#f7ead6" fill-opacity="0.09"/>
+            <path d="M ${fx(0.08)} 210 Q ${fx(0.50)} 234 ${fx(0.94)} 210 L ${fx(0.98)} 245 L ${fx(0.02)} 245 Z" fill="#2a1508" fill-opacity="0.22" style="mix-blend-mode:multiply"/>`;
+          wavesCreaseSvg = `<path d="M ${fx(0.24)} 32 Q ${fx(0.12)} 72 ${fx(0.26)} 114 Q ${fx(0.21)} 72 ${fx(0.24)} 32 Z" fill="#f7ead6" fill-opacity="0.15"/>
+            <path d="M ${fx(0.74)} 38 Q ${fx(0.86)} 70 ${fx(0.76)} 106 Q ${fx(0.81)} 70 ${fx(0.74)} 38 Z" fill="#2a1508" fill-opacity="0.18" style="mix-blend-mode:multiply"/>
+            <path d="M ${fx(0.84)} 42 Q ${fx(0.95)} 74 ${fx(0.87)} 112 Q ${fx(0.91)} 76 ${fx(0.84)} 42 Z" fill="#f7ead6" fill-opacity="0.12"/>`;
+          sealWaveSvg = `<ellipse cx="${fx(0.48)}" cy="12" rx="18" ry="5" fill="#2a1508" fill-opacity="0.13" style="mix-blend-mode:multiply"/><ellipse cx="${fx(0.78)}" cy="11" rx="15" ry="5" fill="#f7ead6" fill-opacity="0.11"/>`;
+        } else {
+          wavesWideSvg = `<path d="M ${fx(0.76)} 32 Q ${fx(0.96)} 78 ${fx(0.86)} 132 Q ${fx(0.68)} 88 ${fx(0.76)} 32 Z" fill="#f7ead6" fill-opacity="0.15"/>
+            <path d="M ${fx(0.06)} 30 Q ${fx(0.24)} 68 ${fx(0.12)} 118 Q ${fx(0.02)} 76 ${fx(0.06)} 30 Z" fill="#2a1508" fill-opacity="0.19" style="mix-blend-mode:multiply"/>
+            <ellipse cx="${fx(0.45)}" cy="112" rx="${(fWidth * 0.26).toFixed(1)}" ry="22" fill="#2a1508" fill-opacity="0.12" style="mix-blend-mode:multiply"/>`;
+          wavesCreaseSvg = `<path d="M ${fx(0.16)} 34 Q ${fx(0.28)} 68 ${fx(0.18)} 108 Q ${fx(0.22)} 68 ${fx(0.16)} 34 Z" fill="#f7ead6" fill-opacity="0.14"/>
+            <path d="M ${fx(0.24)} 36 Q ${fx(0.35)} 70 ${fx(0.26)} 110 Q ${fx(0.29)} 70 ${fx(0.24)} 36 Z" fill="#2a1508" fill-opacity="0.16" style="mix-blend-mode:multiply"/>
+            <path d="M ${fx(0.90)} 192 Q ${fx(0.76)} 218 ${fx(0.88)} 242 Q ${fx(0.82)} 218 ${fx(0.90)} 192 Z" fill="#f7ead6" fill-opacity="0.12"/>`;
+          sealWaveSvg = `<ellipse cx="${fx(0.24)}" cy="11" rx="15" ry="5" fill="#f7ead6" fill-opacity="0.11"/><ellipse cx="${fx(0.60)}" cy="12" rx="17" ry="5" fill="#2a1508" fill-opacity="0.14" style="mix-blend-mode:multiply"/>`;
+        }
+
+        const lowCrumpleSvg = isLowVol
+          ? `<path d="M ${fx(0.12)} 58 Q ${fx(0.50)} 96 ${fx(0.88)} 56 Q ${fx(0.62)} 118 ${fx(0.42)} 108 Q ${fx(0.20)} 98 ${fx(0.12)} 58 Z" fill="#241106" fill-opacity="0.18" style="mix-blend-mode:multiply"/>`
+          : '';
+        const roasterTxt = String(c.roaster || 'SPECIALTY').trim();
+        const roasterLongCls = roasterTxt.length > 13 ? ' is-long' : '';
+        const mouthPoints = [
+          [topL, 21.2],
+          [+(topL + (topR - topL) * 0.14).toFixed(1), 22.8],
+          [+(topL + (topR - topL) * 0.27).toFixed(1), 21.9],
+          [+(topL + (topR - topL) * 0.41).toFixed(1), 24.4],
+          [+(topL + (topR - topL) * 0.54).toFixed(1), 23.6],
+          [+(topL + (topR - topL) * 0.69).toFixed(1), 24.8],
+          [+(topL + (topR - topL) * 0.84).toFixed(1), 22.5],
+          [topR, 21.2],
+        ];
+        const tornLipPath = `M ${mouthPoints.map((pt) => `${pt[0]} ${pt[1]}`).join(' L ')}`;
+        const openZipPath = `M ${topL + 3} 25.8 Q ${fCenterX} 29.2 ${topR - 3} 25.8`;
+        const openRimL = topL + 0.6, openRimR = topR - 0.6;
+        const backLipY = 12.2;
+        const backWallPath = `M ${openRimL} 21.4 Q ${topL + (topR - topL) * 0.28} 13.4 ${fCenterX} ${backLipY} Q ${topR - (topR - topL) * 0.28} 13.4 ${openRimR} 21.4 L ${openRimR} 32 L ${openRimL} 32 Z`;
+        const backRimPath = `M ${openRimL} 21.4 Q ${topL + (topR - topL) * 0.28} 13.4 ${fCenterX} ${backLipY} Q ${topR - (topR - topL) * 0.28} 13.4 ${openRimR} 21.4`;
+        const beanSpecs = [
+          { u: 0.21, y: 21.5, rot: -22, c: '#3a1f10' },
+          { u: 0.34, y: 19.6, rot: 14, c: '#4a2915' },
+          { u: 0.48, y: 20.4, rot: -10, c: '#331b0d' },
+          { u: 0.60, y: 19.4, rot: 26, c: '#4c2b17' },
+          { u: 0.72, y: 21.0, rot: -18, c: '#3b2011' },
+          { u: 0.81, y: 22.0, rot: 12, c: '#2e180b' },
+        ];
+        const openMouthSvg = isOpen ? `<g class="bag-open-mouth">
+          <path d="${backWallPath}" fill="var(--bag-bg)"/>
+          <path d="${backWallPath}" fill="url(#bagInsideCavity)"/>
+          <g>
+            ${beanSpecs.map((b) => {
+              const bx = fx(b.u);
+              return `<g transform="translate(${bx} ${b.y}) rotate(${b.rot})"><ellipse cx="0" cy="0" rx="7.6" ry="4.6" fill="${b.c}"/><path d="M -5.2 0.2 Q 0 -1.3 5.2 0.2" fill="none" stroke="#160a03" stroke-width="0.95" stroke-linecap="round"/><ellipse cx="-1.8" cy="-1.6" rx="2.6" ry="1.0" fill="#6b4024" fill-opacity="0.32"/></g>`;
+            }).join('')}
+          </g>
+          <path d="${backRimPath}" fill="none" stroke="#efe2ce" stroke-opacity="0.42" stroke-width="1.15" stroke-linejoin="round"/>
+        </g>` : '';
+
+        const sideRightCtrl = `C ${(topR + 1.5 - pinch).toFixed(1)} 62 ${(botR + 1.5 - pinch * 0.5).toFixed(1)} 146 ${botR} 244`;
+        const sideLeftCtrl = `C ${(botL - 1.5 + pinch * 0.5).toFixed(1)} 146 ${(topL - 1.5 + pinch).toFixed(1)} 62`;
+        const bagPath = isOpen
+          ? `${tornLipPath} ${sideRightCtrl} Q ${botR} 245 ${botR - 2} 245 L ${botL + 2} 245 Q ${botL} 245 ${botL} 244 ${sideLeftCtrl} ${topL} 21.2 Z`
+          : isRolled
+            ? `M ${topL - 1} 17 Q ${topL - 1} 13 ${topL + 3} 13 L ${topR - 3} 13 Q ${topR + 1} 13 ${topR + 1} 17 L ${topR} 30 ${sideRightCtrl} Q ${botR} 245 ${botR - 2} 245 L ${botL + 2} 245 Q ${botL} 245 ${botL} 244 ${sideLeftCtrl} ${topL} 30 Z`
+            : `M ${topL} 5 Q ${topL} 1 ${topL + 4} 1 L ${topR - 4} 1 Q ${topR} 1 ${topR} 5 L ${topR} 19 L ${topR - 4} 22 L ${topR} 25 ${sideRightCtrl} Q ${botR} 245 ${botR - 2} 245 L ${botL + 2} 245 Q ${botL} 245 ${botL} 244 ${sideLeftCtrl} ${topL} 25 L ${topL + 4} 22 L ${topL} 19 Z`;
+
+        const clipW = Math.round(fWidth * 0.34);
+        const clipX = +(fCenterX - clipW / 2).toFixed(1);
+        const rolledFlapSvg = isRolled ? `<g class="bag-rolled-flap">
+          <path d="M ${topL - 1} 17 Q ${topL - 1} 13 ${topL + 3} 13 L ${topR - 3} 13 Q ${topR + 1} 13 ${topR + 1} 17 L ${topR} 31 Q ${fCenterX} 33.5 ${topL} 31 Z" fill="var(--bag-bg)"/>
+          <path d="M ${topL - 1} 17 Q ${topL - 1} 13 ${topL + 3} 13 L ${topR - 3} 13 Q ${topR + 1} 13 ${topR + 1} 17 L ${topR} 31 Q ${fCenterX} 33.5 ${topL} 31 Z" fill="#f7ead6" fill-opacity="0.06"/>
+          <path d="M ${topL} 31 Q ${fCenterX} 33.5 ${topR} 31 L ${topR} 44 Q ${fCenterX} 46 ${topL} 44 Z" fill="url(#bagFoldShadow)"/>
+          <path d="M ${topL} 30.8 Q ${fCenterX} 33.3 ${topR} 30.8" fill="none" stroke="#180a02" stroke-opacity="0.34" stroke-width="1.1"/>
+          <g class="bag-clip">
+            <rect x="${clipX}" y="11" width="${clipW}" height="18" rx="3" fill="url(#bagClipMetal)" stroke="#1b1109" stroke-opacity="0.45" stroke-width="0.8"/>
+            <line x1="${clipX + 4}" y1="14.5" x2="${clipX + clipW - 4}" y2="14.5" stroke="#d8b996" stroke-opacity="0.32" stroke-width="1"/>
+          </g>
+        </g>` : '';
+
+        const zipTracksSvg = isOpen
+          ? `<path d="${openZipPath}" fill="none" stroke="#1e0d04" stroke-opacity="0.20" stroke-width="1.0"/>
+             <path d="M ${topL + 3} 27.6 Q ${fCenterX} 31.0 ${topR - 3} 27.6" fill="none" stroke="#f7ead6" stroke-opacity="0.11" stroke-width="0.8"/>`
+          : isRolled
+            ? ''
+            : `<line x1="${topL + 3}" y1="20.5" x2="${topR - 3}" y2="20.5" stroke="#f7ead6" stroke-opacity="0.11" stroke-width="0.9"/>
+               <line x1="${topL + 4}" y1="22" x2="${topR - 4}" y2="22" stroke="#1e0d04" stroke-opacity="0.19" stroke-width="1.0"/>
+               <line x1="${topL + 3}" y1="24.5" x2="${topR - 3}" y2="24.5" stroke="#f7ead6" stroke-opacity="0.10" stroke-width="0.8"/>
+               <line x1="${topL + 4}" y1="26" x2="${topR - 4}" y2="26" stroke="#1e0d04" stroke-opacity="0.17" stroke-width="0.9"/>`;
+
+        const reorderControlsHtml = state.shelfReorderMode
+          ? `<div class="bag-reorder-bar" onclick="event.stopPropagation()">
+               <button type="button" data-act="move-left" class="bag-reorder-btn" title="Przesuń w lewo" aria-label="Przesuń w lewo">←</button>
+               <button type="button" data-act="move-right" class="bag-reorder-btn" title="Przesuń w prawo" aria-label="Przesuń w prawo">→</button>
+             </div>`
+          : '';
+
+        return `<div role="button" tabindex="0" draggable="true" class="coffee-bag${sizeCls}${active ? ' active' : ''}${isOpen ? ' is-open' : ''}${isLowVol ? ' is-low-vol' : ''}${c.isArchived ? ' is-finished' : ''}" data-id="${esc(c.id)}" data-act="card" data-bag-pos="${pos}" data-bag-open="${isOpen ? '1' : '0'}" data-bag-state="${bagState}" data-label-style="${labelStyle}" ${bc.light ? 'data-bag-light="1"' : ''} style="--bag-bg:${bc.hex};--bag-ink:${bc.ink || '#2b1a0f'};--bag-lbl-bg:${bc.lblBg};--bag-lbl-ink:${bc.lblInk};--bag-lbl-mut:${bc.lblMut};--bag-pad-l:${padL}%;--bag-pad-r:${padR}%;--bag-fcx:${fcxPct}%" aria-label="Otwórz kartę kawy: ${esc(c.name)}${isOpen ? ' (aktywna, otwarta)' : isRolled ? ' (napoczęta)' : ''}">
+          <svg class="bag-art" viewBox="0 0 180 245" preserveAspectRatio="none" aria-hidden="true">
+            <defs><clipPath id="${clipId}"><path d="${bagPath}"/></clipPath></defs>
+            ${openMouthSvg}
+            <path d="${bagPath}" fill="var(--bag-bg)"/>
+            <g clip-path="url(#${clipId})">
+              <rect x="0" y="0" width="180" height="245" fill="#f6ece0" fill-opacity="0.045"/>
+              <polygon points="${flTop},24 ${frTop},24 ${frBot},245 ${flBot},245" fill="url(#bagFrontLight)"/>
+              <g filter="url(#bagMatteWide)">${wavesWideSvg}${lowCrumpleSvg}</g>
+              <g filter="url(#bagMatteFold)">${wavesCreaseSvg}${bagState === 'sealed' ? sealWaveSvg : ''}</g>
+              <rect x="0" y="0" width="180" height="245" fill="url(#bagVertShade)"/>
+              <rect x="0" y="205" width="180" height="40" fill="url(#bagBottomAO)"/>
+              ${sideWallSvg}
+              ${bagState === 'sealed' ? `<rect x="${topL}" y="25" width="${topR - topL}" height="16" fill="url(#bagSealShade)"/>` : ''}
+              ${rolledFlapSvg}
+              <rect x="0" y="0" width="180" height="245" filter="url(#bagPaperGrain)" opacity="0.22" style="mix-blend-mode:multiply"/>
+              <rect x="0" y="0" width="180" height="245" filter="url(#bagPaperSpeck)" opacity="0.45" style="mix-blend-mode:multiply"/>
+              ${zipTracksSvg}
+            </g>
+            ${isOpen ? `<path d="${tornLipPath}" fill="none" stroke="#efe2ce" stroke-opacity="0.50" stroke-width="1.35" stroke-linejoin="round"/>` : ''}
+          </svg>
+          <div class="bag-content">
+            <div class="bag-roaster-hero"><span class="bag-roaster-txt${roasterLongCls}">${esc(roasterTxt)}</span></div>
+            <div class="bag-label">
+              ${c.dialedIn ? '<span class="bag-seal-dialed" title="Kawa ma zapisany wzorzec">★</span>' : ''}
+              ${c.suggestedFix ? '<span class="bag-note-fix" title="Dostępna sugerowana korekta">!</span>' : ''}
+              <div class="bag-label-top">
+                <strong class="bag-name">${esc(c.name)}</strong>
+                ${subTxt ? `<span class="bag-sub">${esc(subTxt)}</span>` : ''}
+              </div>
+              <div class="bag-foot">
+                <span class="bag-pill">${esc(pillTxt)}</span>
+                <div class="bag-foot-r">
+                  ${rightMeta ? `<span class="bag-meta-val mono">${esc(rightMeta)}</span>` : ''}
+                  <button type="button" data-act="fav" class="bag-fav${c.isFavorite ? ' on' : ''}" title="${c.isFavorite ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}" aria-label="Ulubiona">${c.isFavorite ? '★' : '☆'}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          ${reorderControlsHtml}
+          ${c.isArchived || bag?.isEmpty ? `<span class="bag-stamp-empty">${c.isArchived ? 'SKOŃCZONA' : 'PUSTA'}</span>` : ''}
+        </div>`;
+      };
+      const rows = [];
+      for (let i = 0; i < list.length; i += shelfCols) {
+        const chunk = list.slice(i, i + shelfCols);
+        rows.push(`<div class="shelf-row"><div class="shelf-bags" data-cols="${shelfCols}">${chunk.map((c, idx) => renderBagCard(c, idx, shelfCols)).join('')}</div><div class="shelf-plank" aria-hidden="true"></div></div>`);
+      }
+      $('shelfList').innerHTML = `<div class="shelf-visual-wrap">${rows.join('')}</div>`;
+      refreshToolbarMetrics('shelf');
+      scheduleFabClearance();
+      return;
+    }
+
     $('shelfList').innerHTML = list.map((c) => {
       const active = c.id === state.activeCoffeeId;
       const p = c.params, dl = c.dialedIn, rm = ROAST_META[c.roastLevel] || ROAST_META.medium;
@@ -6293,8 +7255,9 @@ input[type="range"].rng::-moz-range-thumb {
       const st = logStats.get(c.id);
       const avg = st && st.rated ? (st.sum / st.rated).toFixed(1) : null;
       const src = dl || { dose: p.dose, water: getWater(c), temp: p.tempC, grinderClicks: getEffectiveGrinderDisplay(c), grindUm: p.grindUm, milkType: p.milkType, milkMl: p.milkMl };
-      const grindTxt = state.settings.kg79Enabled
-        ? esc(compactClicksText(src.grinderClicks || mapUmToKg79(src.grindUm, kgOff()).shortLabel))
+      const gMode = getGrinderMode();
+      const grindTxt = gMode !== 'um'
+        ? esc(compactClicksText(resolveGrindState(null, src.grindUm, src.grinderClicks).label))
         : `${src.grindUm}µm`;
       const paramLine = `${dl ? `${ICONS.target} ` : ''}${fmtDose(src.dose)}g/${src.water}ml · ${src.temp}°C · ${grindTxt}${hasMilk(src) ? ` · +${src.milkMl}ml ${ICONS.milk}` : ''}`;
       let bagHtml = '';
@@ -6362,7 +7325,7 @@ input[type="range"].rng::-moz-range-thumb {
     if (nextId) update(nextId, true);
   }
 
-  function animateListFlip(listEl, itemSelector, idAttr, mutateAndRender, { pulseId = null, fadeRemoved = false } = {}) {
+  function animateListFlip(listEl, itemSelector, idAttr, mutateAndRender, { pulseId = null, fadeRemoved = false, scale = false } = {}) {
     const vh = window.innerHeight || 900;
     const oldRects = new Map(), oldClones = fadeRemoved ? new Map() : null;
     listEl.querySelectorAll(itemSelector).forEach((el) => {
@@ -6385,14 +7348,18 @@ input[type="range"].rng::-moz-range-thumb {
       const inView = r.bottom >= -40 && r.top <= vh + 40;
       const prevRect = oldRects.get(id);
       if (prevRect) {
+        const dx = prevRect.left - r.left;
         const dy = prevRect.top - r.top;
-        if (Math.abs(dy) > 1 && inView) moves.push([el, dy]);
+        const sx = scale && r.width > 0 ? prevRect.width / r.width : 1;
+        const sy = scale && r.height > 0 ? prevRect.height / r.height : 1;
+        if ((Math.abs(dx) > 1 || Math.abs(dy) > 1 || Math.abs(sx - 1) > 0.04) && inView) moves.push([el, dx, dy, sx, sy]);
         else if (pulseId && id === String(pulseId)) pulseEl = el;
       } else if (fadeRemoved && inView) enters.push(el);
     });
     // Pass 2 (WRITE only): apply transforms/animations in one batch
-    for (const [el, dy] of moves) {
-      el.style.transform = `translateY(${dy}px)`; el.style.transition = 'none';
+    for (const [el, dx, dy, sx, sy] of moves) {
+      el.style.transform = scale ? `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` : `translate(${dx}px, ${dy}px)`;
+      el.style.transition = 'none';
     }
     if (moves.length) {
       requestAnimationFrame(() => {
@@ -6502,7 +7469,7 @@ input[type="range"].rng::-moz-range-thumb {
     const avgRating = rated.length ? (rated.reduce((a, b) => a + b.rating, 0) / rated.length).toFixed(1) : '';
     const peerDialedList = (!c.dialedIn && c.scope !== 'private') ? getOtherProfilesDialedIn(c) : [];
     const peerSig = peerDialedList.map((p) => `${p.profileId}:${p.dialedIn.updatedAt || 0}`).join(',');
-    const metaSig = `${c.id}|${c.name}|${c.roaster}|${c.origin}|${c.process}|${c.variety}|${c.altitude}|${c.scaScore}|${c.roastDate}|${c.roastLevel}|${c.roastLabel}|${c.isFavorite}|${c.isArchived}|${c.bagGrams}|${c.remainingGrams}|${cLogs.length}|${avgRating}|${isDiff}|${state.recipeShuffleReturnId}|${Boolean(c.dialedIn)}|${Boolean(c.suggestedFix)}|${state.stratOpen}|${c.verificationStatus}|${c.tastingNotes.join(',')}|${c.sources.length}|${state.settings.kg79Enabled}|${kgOff()}|${peerSig}`;
+    const metaSig = `${c.id}|${c.name}|${c.roaster}|${c.origin}|${c.process}|${c.variety}|${c.altitude}|${c.scaScore}|${c.roastDate}|${c.roastLevel}|${c.roastLabel}|${c.isFavorite}|${c.isArchived}|${c.bagGrams}|${c.remainingGrams}|${cLogs.length}|${avgRating}|${isDiff}|${state.recipeShuffleReturnId}|${Boolean(c.dialedIn)}|${Boolean(c.suggestedFix)}|${state.stratOpen}|${c.verificationStatus}|${c.tastingNotes.join(',')}|${c.sources.length}|${getGrinderMode()}|${kgOff()}|${c3sOff()}|${peerSig}`;
     if (!force && lastRecMetaSig === metaSig) return;
     lastRecMetaSig = metaSig;
 
@@ -6693,8 +7660,8 @@ input[type="range"].rng::-moz-range-thumb {
   function renderRecipeParams(c) {
     if (!c) return;
     const p = c.params, dl = c.dialedIn, fix = c.suggestedFix;
-    const kgOn = Boolean(state.settings.kg79Enabled), off = kgOff();
-    const curClicks = kgOn ? getActiveKg79Info(c).clicks : null;
+    const gMode = getGrinderMode(), kgOn = gMode === 'kg79', c3sOn = gMode === 'c3s', clickOn = gMode !== 'um';
+    const curClicks = clickOn ? getActiveGrinderInfo(c, gMode).clicks : null;
 
     const dlBtn = $('btnMatchDialed'), fixBtn = $('btnMatchFix');
     show(dlBtn, Boolean(dl));
@@ -6704,15 +7671,15 @@ input[type="range"].rng::-moz-range-thumb {
 
     const rec = getRecommendedPreset(c);
     const isProfileSelected = !p.exactWater && Math.abs(p.ratio - rec.ratio) < 0.06 && Math.abs(p.tempC - rec.tempC) <= 0.5 &&
-      (kgOn ? curClicks === mapUmToKg79(rec.grindUm, off).clicks : Math.abs(p.grindUm - rec.grindUm) <= 5) &&
+      (clickOn ? curClicks === mapUmToActiveMode(rec.grindUm, gMode).clicks : Math.abs(p.grindUm - rec.grindUm) <= 5) &&
       normProfile(p.profile) === normProfile(rec.profile);
 
     const isDialedSelected = Boolean(dl) && (() => {
-      const dlManual = parseManualKg79Clicks(dl.grinderClicks);
-      const dlClicks = kgOn ? (dlManual !== null ? dlManual : mapUmToKg79(dl.grindUm, off).clicks) : null;
+      const dlManual = parseManualActiveClicks(dl.grinderClicks, gMode);
+      const dlClicks = clickOn ? (dlManual !== null ? dlManual : mapUmToActiveMode(dl.grindUm, gMode).clicks) : null;
       const curM = hasMilk(p) ? p.milkMl : 0, dlM = hasMilk(dl) ? dl.milkMl : 0;
       return Math.abs(p.dose - dl.dose) < 0.05 && Math.abs(getWater(c) - dl.water) <= 1 && Math.abs(p.tempC - dl.temp) <= 0.5 &&
-        (kgOn ? curClicks === dlClicks : Math.abs(p.grindUm - dl.grindUm) <= 5) &&
+        (clickOn ? curClicks === dlClicks : Math.abs(p.grindUm - dl.grindUm) <= 5) &&
         normProfile(p.profile) === normProfile(dl.pourProfile) &&
         Math.abs(curM - dlM) <= 2;
     })();
@@ -6848,41 +7815,52 @@ input[type="range"].rng::-moz-range-thumb {
     AI_WINDOWS.forEach((w) => {
       const val = p[w.key], loW = c[w.minK], hiW = c[w.maxK], recW = c[w.recK];
       if (w.dial) {
+        $('btnModeC3s')?.classList.toggle('active', c3sOn);
         $('btnModeKg79')?.classList.toggle('active', kgOn);
-        $('btnModeUm')?.classList.toggle('active', !kgOn);
-        const kg = kgOn ? getActiveKg79Info(c) : null;
-        $('dialSubCaption').textContent = kgOn ? `≈ ${Math.round(val)} µm • ${grindLabel(val)}` : `${grindLabel(val)} (450–1050 µm)`;
-        $(`snap-ai-${w.key}`).textContent = kgOn ? `✦ ${compactClicksText(formatKg79Short(mapUmToKg79(recW, off).clicks))} (${recW} µm)` : `✦ ${w.fmt(recW)}`;
+        $('btnModeUm')?.classList.toggle('active', gMode === 'um');
+        const gInfo = clickOn ? getActiveGrinderInfo(c, gMode) : null;
+        $('dialSubCaption').textContent = c3sOn
+          ? `${gInfo.turnsLabel} · ≈ ${Math.round(val)} µm • ${grindLabel(val)}`
+          : kgOn
+            ? `≈ ${Math.round(val)} µm • ${grindLabel(val)}`
+            : `${grindLabel(val)} (450–1050 µm)`;
+        $(`snap-ai-${w.key}`).textContent = clickOn
+          ? `✦ ${compactClicksText(formatModeClicks(mapUmToActiveMode(recW, gMode).clicks, gMode))} (${recW} µm)`
+          : `✦ ${w.fmt(recW)}`;
 
         const dSnap = $(`snap-dl-${w.key}`);
         show(dSnap, Boolean(dl));
         if (dl) {
-          const m = parseManualKg79Clicks(dl.grinderClicks);
-          dSnap.innerHTML = kgOn ? `${ICONS.target} ${esc(compactClicksText(formatKg79Short(m !== null ? m : mapUmToKg79(dl[w.dKey], off).clicks)))}` : `${ICONS.target} ${esc(w.fmt(dl[w.dKey]))}`;
+          const m = parseManualActiveClicks(dl.grinderClicks, gMode);
+          dSnap.innerHTML = clickOn
+            ? `${ICONS.target} ${esc(compactClicksText(formatModeClicks(m !== null ? m : mapUmToActiveMode(dl[w.dKey], gMode).clicks, gMode)))}`
+            : `${ICONS.target} ${esc(w.fmt(dl[w.dKey]))}`;
         }
         const fSnap = $(`snap-fx-${w.key}`), hasGFix = Boolean(fix && (fix.grindUm !== null || fix.grinder));
         show(fSnap, hasGFix);
         const fxG = hasGFix ? resolveGrindState(c, fix.grindUm, fix.grinder) : null;
-        if (fxG) fSnap.innerHTML = kgOn ? `${ICONS.bulb} ${esc(compactClicksText(fxG.label))}` : `${ICONS.bulb} ${esc(w.fmt(fxG.um))}`;
+        if (fxG) fSnap.innerHTML = clickOn ? `${ICONS.bulb} ${esc(compactClicksText(fxG.label))}` : `${ICONS.bulb} ${esc(w.fmt(fxG.um))}`;
 
         const stEl = $(`st-${w.key}`);
-        const dlClicks = dl ? (parseManualKg79Clicks(dl.grinderClicks) ?? mapUmToKg79(dl[w.dKey], off).clicks) : null;
-        const isGFixMatch = fxG && ((kgOn && kg.clicks === fxG.clicks) || (!kgOn && fix.grindUm !== null && Math.abs(val - fix.grindUm) < 1));
-        const isGDlMatch = Boolean(dl && (kgOn ? kg.clicks === dlClicks : Math.abs(val - dl[w.dKey]) < 0.01));
+        const dlClicks = dl && clickOn ? (parseManualActiveClicks(dl.grinderClicks, gMode) ?? mapUmToActiveMode(dl[w.dKey], gMode).clicks) : null;
+        const isGFixMatch = fxG && ((clickOn && gInfo.clicks === fxG.clicks) || (!clickOn && fix.grindUm !== null && Math.abs(val - fix.grindUm) < 1));
+        const isGDlMatch = Boolean(dl && (clickOn ? gInfo.clicks === dlClicks : Math.abs(val - dl[w.dKey]) < 0.01));
         const isGAi = val >= loW - 0.001 && val <= hiW + 0.001;
         const gTone = isGFixMatch ? 'fix' : isGDlMatch ? 'dialed' : isGAi ? 'ai' : (val < loW ? 'warn' : 'bad');
 
-        setParamVal($(`val-${w.key}`), gTone, kgOn ? kg.shortLabel : w.fmt(val));
+        setParamVal($(`val-${w.key}`), gTone, clickOn ? gInfo.shortLabel : w.fmt(val));
         $('grindReadout')?.setAttribute('data-tone', gTone);
         if (kgOn) {
-          if (kg.isClogRisk) { stEl.className = `param-hint ${kg.clicks === 4 ? 'warn' : 'bad'}`; stEl.textContent = '· Granica pyłu'; }
+          if (gInfo.isClogRisk) { stEl.className = `param-hint ${gInfo.clicks === 4 ? 'warn' : 'bad'}`; stEl.textContent = '· Granica pyłu'; }
           else { stEl.className = 'param-hint hidden'; stEl.textContent = ''; }
+        } else if (c3sOn && gInfo.isFineRisk) {
+          stEl.className = 'param-hint warn'; stEl.textContent = '· Bardzo drobno pod V60';
         } else if (gTone === 'warn') { stEl.className = 'param-hint warn'; stEl.textContent = `· ${w.lowMsg}`; }
         else if (gTone === 'bad') { stEl.className = 'param-hint bad'; stEl.textContent = `· ${w.highMsg}`; }
         else { stEl.className = 'param-hint hidden'; stEl.textContent = ''; }
 
-        $('btnDialMinus').disabled = kgOn ? kg.clicks <= 0 : val >= 1050;
-        $('btnDialPlus').disabled = kgOn ? kg.clicks >= 15 : val <= 450;
+        $('btnDialMinus').disabled = c3sOn ? gInfo.clicks >= LIMITS.c3sClicks[1] : kgOn ? gInfo.clicks <= 0 : val >= 1050;
+        $('btnDialPlus').disabled = c3sOn ? gInfo.clicks <= LIMITS.c3sClicks[0] : kgOn ? gInfo.clicks >= 15 : val <= 450;
         renderGrindDialSvg(c, gTone);
         return;
       }
@@ -6927,6 +7905,7 @@ input[type="range"].rng::-moz-range-thumb {
     });
 
     if (kgOn) {
+      const off = kgOff();
       const kg = getActiveKg79Info(c);
       const dragging = document.body.dataset.dialDragging === '1';
       setFoldOpen('kg79WarnBox', kg.isClogRisk && !dragging);
@@ -6980,17 +7959,25 @@ input[type="range"].rng::-moz-range-thumb {
     if (!c) return;
 
     const p = c.params, water = getWater(c), milkOn = hasMilk(p);
+    const gMode = getGrinderMode(), c3sOn = gMode === 'c3s', kgOn = gMode === 'kg79';
+    const gInfo = getActiveGrinderInfo(c, gMode);
     const effGrinder = getEffectiveGrinderDisplay(c);
-    const clk = effGrinder ? ` · <strong class="mono c-acc2">${esc(effGrinder)}</strong>` : '';
-    const kgSafety = state.settings.kg79Enabled ? ` <span class="sub-xs db mt2">${ICONS.shield} Reguluj pokrętło przy wyłączonym silniku i pustych żarnach.</span>` : '';
+    const clk = effGrinder ? ` · <strong class="mono c-acc2">${esc(c3sOn && gInfo ? gInfo.headline : effGrinder)}</strong>` : '';
+    const kgSafety = kgOn
+      ? ` <span class="sub-xs db mt2">${ICONS.shield} Reguluj pokrętło przy wyłączonym silniku i pustych żarnach.</span>`
+      : c3sOn
+        ? ` <span class="sub-xs db mt2">${ICONS.shield} Odliczaj kliki od zera (zakres bezpieczny żaren S2C660: min. 6 klików).</span>`
+        : '';
 
     const fresh = getFreshnessInfo(c.roastDate);
     const tipsList = [...c.checklistExtras];
     if (fresh && Number.isFinite(fresh.days) && fresh.days < 6 && !tipsList.some((t) => /odgaz|blooming/i.test(t))) {
       tipsList.unshift(`Świeże ziarno (${fresh.days} dni od palenia) — wydłuż blooming o 10–15 s i delikatnie zamieszaj, aby uwolnić CO₂.`);
     }
-    if (state.settings.kg79Enabled && !tipsList.some((t) => /kręć dripperem|rao spin/i.test(t))) {
+    if (kgOn && !tipsList.some((t) => /kręć dripperem|rao spin/i.test(t))) {
       tipsList.push('KG79: ogranicz agitację — lej z niskiej wysokości i nie kręć mocno dripperem (bez Rao spina), by pył nie zablokował filtra.');
+    } else if (c3sOn && !tipsList.some((t) => /c3s|s2c660/i.test(t))) {
+      tipsList.push('C3S MAX (S2C660): żarna generują mało pyłu — możesz śmiało stosować 3 zalania lub delikatny Rao spin po zalaniu.');
     }
     const hasTips = tipsList.length > 0;
     show('chkTipsBox', hasTips);
@@ -7070,9 +8057,23 @@ input[type="range"].rng::-moz-range-thumb {
     ['tab-brew', 'brewBottomDock', 'brewFabDock'].forEach((id) => $(id).classList.toggle('brew-locked-dark', brewDark));
     renderSwModeControl();
 
-    const kgOn = Boolean(state.settings.kg79Enabled), off = kgOff();
-    $('tglKg79').checked = kgOn;
-    setFoldOpen('kg79CalibRow', kgOn);
+    const gMode = getGrinderMode(), clickOn = gMode !== 'um';
+    const gMeta = GRINDER_META[gMode] || GRINDER_META.kg79;
+    if ($('grinderModelDesc')) $('grinderModelDesc').textContent = gMeta.desc;
+    document.querySelectorAll('#grinderModelSeg [data-grinder-model]').forEach((b) => {
+      const on = b.dataset.grinderModel === gMode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-checked', String(on));
+    });
+    setFoldOpen('kg79CalibRow', clickOn);
+    const off = gMode === 'c3s' ? c3sOff() : kgOff();
+    const offLim = gMode === 'c3s' ? LIMITS.c3sOffset : LIMITS.kg79Offset;
+    if ($('grinderCalibTitle')) $('grinderCalibTitle').textContent = gMode === 'c3s' ? 'Kalibracja mojego C3S MAX' : 'Kalibracja mojego KG79';
+    if ($('grinderCalibDesc')) {
+      $('grinderCalibDesc').textContent = gMode === 'c3s'
+        ? 'Korekta od punktu zero (+ gdy miele drobniej od normy, − gdy grubiej)'
+        : 'Korekta klików (− gdy Twój młynek miele drobniej, + gdy grubiej)';
+    }
     $('kg79CalibVal').textContent = off > 0 ? `+${off}` : String(off);
     const wtId = WATER_TYPES[state.settings.waterType] ? state.settings.waterType : 'filtered';
     if ($('waterTypeDesc')) $('waterTypeDesc').textContent = WATER_TYPES[wtId].desc;
@@ -7082,8 +8083,8 @@ input[type="range"].rng::-moz-range-thumb {
       b.classList.toggle('btn-sec', !on);
       b.setAttribute('aria-checked', String(on));
     });
-    $('btnKg79CalMinus').disabled = off <= -2;
-    $('btnKg79CalPlus').disabled = off >= 2;
+    $('btnKg79CalMinus').disabled = !clickOn || off <= offLim[0];
+    $('btnKg79CalPlus').disabled = !clickOn || off >= offLim[1];
 
     const caffOn = state.settings.caffeineEnabled !== false;
     const caffLim = normCaffLimit(state.settings.caffeineDailyLimit);
@@ -7117,7 +8118,12 @@ input[type="range"].rng::-moz-range-thumb {
   function getDiagContext(c) {
     const actualSec = parseTimeToSec($('diagTimeInput')?.value.trim()) || (state.capturedSec || 0);
     const planSec = getPlannedExtractionSec(c);
-    return { kgOn: Boolean(state.settings.kg79Enabled), off: kgOff(), actualSec, planSec, overSec: actualSec > 0 && planSec > 0 ? actualSec - planSec : 0 };
+    const mode = getGrinderMode();
+    return {
+      mode, kgOn: mode === 'kg79', c3sOn: mode === 'c3s',
+      off: mode === 'c3s' ? c3sOff() : kgOff(),
+      actualSec, planSec, overSec: actualSec > 0 && planSec > 0 ? actualSec - planSec : 0,
+    };
   }
 
   function renderQuickFixProposal() {
@@ -7132,16 +8138,26 @@ input[type="range"].rng::-moz-range-thumb {
   }
 
   function updateDiagClogAlert() {
-    const c = getActive();
-    if (!c || !state.settings.kg79Enabled) { setFoldOpen('diagClogAlert', false); return; }
+    const c = getActive(), mode = getGrinderMode();
+    if (!c || mode === 'um') { setFoldOpen('diagClogAlert', false); return; }
     const { overSec, planSec } = getDiagContext(c);
     const visible = overSec >= 20;
     setFoldOpen('diagClogAlert', visible);
     if (visible) {
-      const curClicks = getActiveKg79Info(c).clicks;
+      const curClicks = getActiveGrinderInfo(c, mode).clicks;
       $('diagClogDeltaBadge').textContent = `+${overSec}s`;
-      $('diagClogMsg').innerHTML = `Czas ekstrakcji przekroczył plan (${fmtMMSS(planSec)}) o <strong>+${overSec}s</strong>. W młynku KG79 oznacza to najczęściej przytkanie filtra drobnym pyłem — ustaw <strong>${formatKg79Short(clamp(curClicks - 1, 0, 15))}</strong>.`;
-      show('btnDiagCoarsenKg79', curClicks > 0);
+      if (mode === 'c3s') {
+        const nextC = clamp(curClicks + 1, ...LIMITS.c3sClicks);
+        $('diagClogMsg').innerHTML = `Czas ekstrakcji przekroczył plan (${fmtMMSS(planSec)}) o <strong>+${overSec}s</strong>. W młynku C3S MAX oznacza to zbyt drobny przemiał — ustaw <strong>${formatC3sShort(nextC)}</strong> (${formatC3sTurns(nextC)}).`;
+        const btn = $('btnDiagCoarsenKg79');
+        if (btn) btn.innerHTML = `${ICONS.gear} Zmień o +1 klik (grubiej)`;
+        show('btnDiagCoarsenKg79', curClicks < LIMITS.c3sClicks[1]);
+      } else {
+        $('diagClogMsg').innerHTML = `Czas ekstrakcji przekroczył plan (${fmtMMSS(planSec)}) o <strong>+${overSec}s</strong>. W młynku KG79 oznacza to najczęściej przytkanie filtra drobnym pyłem — ustaw <strong>${formatKg79Short(clamp(curClicks - 1, 0, 15))}</strong>.`;
+        const btn = $('btnDiagCoarsenKg79');
+        if (btn) btn.innerHTML = `${ICONS.gear} Zmień o 1 klik w stronę COARSE`;
+        show('btnDiagCoarsenKg79', curClicks > 0);
+      }
     }
   }
 
@@ -7394,8 +8410,8 @@ input[type="range"].rng::-moz-range-thumb {
   function buildPointInspectorHtml(selLog, idx, ctx) {
     if (!selLog) return '<p class="sub-xs ta-c c-mut">Dotknij punktu na wykresie, aby podejrzeć szczegóły parzenia</p>';
     const cf = ctx.coffeeMap.get(selLog.coffeeId);
-    const kgOn = Boolean(state.settings.kg79Enabled);
-    const grTxt = kgOn ? compactClicksText(selLog.grinderClicks || mapUmToKg79(selLog.grindUm, kgOff()).shortLabel) : `${selLog.grindUm} µm`;
+    const gMode = getGrinderMode();
+    const grTxt = gMode !== 'um' ? compactClicksText(resolveGrindState(null, selLog.grindUm, selLog.grinderClicks).label) : `${selLog.grindUm} µm`;
     const dateTxt = formatLogDate(selLog.date) || `#${idx + 1}`;
     const timeTxt = selLog.brewTimeSec > 0 ? ` · ${fmtMMSS(selLog.brewTimeSec)}` : '';
     const rateTxt = selLog.rating > 0 ? ` · ★ ${selLog.rating}` : '';
@@ -7445,7 +8461,7 @@ input[type="range"].rng::-moz-range-thumb {
       ].map((r) => `<button type="button" data-chart-range="${r.v}" class="chart-pill${state.histChartRange === r.v ? ' active' : ''}">${r.l}</button>`).join('')}</div>`;
 
       const metricCtrl = mode === 'dialin' ? `<div class="chart-pill-grp">${[
-        { id: 'grind', l: state.settings.kg79Enabled ? 'Kliki KG79' : 'Mielenie' },
+        { id: 'grind', l: GRINDER_META[getGrinderMode()].chartLbl },
         { id: 'temp', l: 'Temp.' },
         { id: 'ratio', l: 'Ratio' },
       ].map((m) => `<button type="button" data-chart-metric="${m.id}" class="chart-pill${state.histChartMetric === m.id ? ' active' : ''}">${m.l}</button>`).join('')}</div>` : '<span></span>';
@@ -7491,16 +8507,16 @@ input[type="range"].rng::-moz-range-thumb {
         }
       } else {
         const mk = state.histChartMetric;
-        const kgOn = Boolean(state.settings.kg79Enabled);
+        const gMode = getGrinderMode(), clickOn = gMode !== 'um';
         if (mk === 'grind') {
           rightColor = rightLabelColor = 'var(--fix)';
           rightDash = '';
-          if (kgOn) {
+          if (clickOn) {
             rightVals = pts.map((p) => resolveGrindState(null, p.grindUm, p.grinderClicks).clicks);
             rightFmt = (v) => `${Math.round(v)} kl.`;
             if (ctx.isSingleCoffee && ctx.onlyCoffee) {
-              const cMin = mapUmToKg79(ctx.onlyCoffee.grindMaxUm, kgOff()).clicks;
-              const cMax = mapUmToKg79(ctx.onlyCoffee.grindMinUm, kgOff()).clicks;
+              const cMin = mapUmToActiveMode(ctx.onlyCoffee.grindMaxUm, gMode).clicks;
+              const cMax = mapUmToActiveMode(ctx.onlyCoffee.grindMinUm, gMode).clicks;
               bandMin = Math.min(cMin, cMax); bandMax = Math.max(cMin, cMax);
             }
           } else {
@@ -7614,7 +8630,7 @@ input[type="range"].rng::-moz-range-thumb {
 
       const rightLegLabel = mode === 'extract'
         ? 'Czas parzenia'
-        : (state.histChartMetric === 'grind' ? (state.settings.kg79Enabled ? 'Kliki KG79' : 'Mielenie (µm)') : state.histChartMetric === 'temp' ? 'Temperatura (°C)' : 'Ratio (1:X)');
+        : (state.histChartMetric === 'grind' ? (isClickGrinderMode() ? GRINDER_META[getGrinderMode()].chartLbl : 'Mielenie (µm)') : state.histChartMetric === 'temp' ? 'Temperatura (°C)' : 'Ratio (1:X)');
 
       const legHtml = `<div class="hist-trend-leg mono">
         ${hasAnyStar ? '<span><span class="hist-trend-dot" style="background:var(--accent)"></span>Ocena (★)</span>' : ''}
@@ -7845,18 +8861,20 @@ input[type="range"].rng::-moz-range-thumb {
       show('btnDiagGoShelf', !c && state.coffees.length > 0);
       show('diagActiveControls', Boolean(c));
       setFoldOpen('diagManualOpenBar', Boolean(c && !state.diagSaveOpen));
-      $('diagModeBadge').innerHTML = state.settings.kg79Enabled ? `${ICONS.gear} KG79` : `${ICONS.ruler} µm`;
+      const gMode = getGrinderMode(), clickOn = gMode !== 'um';
+      $('diagModeBadge').innerHTML = clickOn ? `${ICONS.gear} ${GRINDER_META[gMode].short}` : `${ICONS.ruler} µm`;
       show('journalFabDock', false);
       syncToolbarLayout('hist');
       if (c) {
         if (!state.draft || state.draft.coffeeId !== c.id) syncDraftFromCoffee(c, state.capturedWater, state.capturedMilkMl);
-        const d = state.draft, kgOn = Boolean(state.settings.kg79Enabled);
+        const d = state.draft;
         $('diagSummary').textContent = `${c.name} · ${c.roaster}`;
         const setIfIdle = (id, val) => { const el = $(id); if (el && document.activeElement !== el) el.value = val; };
         setIfIdle('diagDoseInput', fmtDose(d.dose));
         setIfIdle('diagWaterInput', String(Math.round(d.water)));
         setIfIdle('diagTempInput', String(Math.round(d.temp ?? c.params.tempC)));
-        syncGrindFormFields('diag', kgOn, Number.isFinite(d.kg79Clicks) ? d.kg79Clicks : getActiveKg79Info(c).clicks, d.grindUm ?? c.params.grindUm);
+        const dClicks = clickOn ? (parseManualActiveClicks(d.grinderClicks, gMode) ?? mapUmToActiveMode(d.grindUm ?? c.params.grindUm, gMode).clicks) : null;
+        syncGrindFormFields('diag', gMode, dClicks, d.grindUm ?? c.params.grindUm);
         setIfIdle('diagProfileSelect', normProfile(d.pourProfile || c.params.profile));
         setIfIdle('diagMilkType', d.milkType || 'none');
         setIfIdle('diagMilkMl', String(Math.round(d.milkMl || 0)));
@@ -7968,9 +8986,9 @@ input[type="range"].rng::-moz-range-thumb {
       } else {
         const logA = shownLogs.find((l) => String(l.id) === String(cmpIds[0]));
         const logB = shownLogs.find((l) => String(l.id) === String(cmpIds[1]));
-        const kgOn = Boolean(state.settings.kg79Enabled);
-        const grVal = (l) => kgOn ? resolveGrindState(null, l.grindUm, l.grinderClicks).clicks : l.grindUm;
-        const grStr = (l) => kgOn ? `${resolveGrindState(null, l.grindUm, l.grinderClicks).clicks} kl.` : `${l.grindUm}µm`;
+        const gMode = getGrinderMode(), clickOn = gMode !== 'um';
+        const grVal = (l) => clickOn ? resolveGrindState(null, l.grindUm, l.grinderClicks).clicks : l.grindUm;
+        const grStr = (l) => clickOn ? `${resolveGrindState(null, l.grindUm, l.grinderClicks).clicks} kl.` : `${l.grindUm}µm`;
         const dFmt = (diff, unit, dec = 0) => {
           if (!Number.isFinite(diff) || Math.abs(diff) < (dec ? 0.05 : 1)) return '<span class="c-mut">=</span>';
           const v = dec ? Math.abs(diff).toFixed(dec) : String(Math.round(Math.abs(diff)));
@@ -7982,7 +9000,7 @@ input[type="range"].rng::-moz-range-thumb {
           ['Woda', `${logA.water} ml`, `${logB.water} ml`, dFmt(logB.water - logA.water, 'ml', 0)],
           ['Ratio', `1:${logA.ratio.toFixed(1)}`, `1:${logB.ratio.toFixed(1)}`, dFmt(logB.ratio - logA.ratio, '', 1)],
           ['Temp.', `${logA.temp}°C`, `${logB.temp}°C`, dFmt(logB.temp - logA.temp, '°C', 0)],
-          [kgOn ? 'KG79' : 'Miel.', grStr(logA), grStr(logB), dFmt(grVal(logB) - grVal(logA), kgOn ? ' kl.' : 'µm', 0)],
+          [clickOn ? GRINDER_META[gMode].short : 'Miel.', grStr(logA), grStr(logB), dFmt(grVal(logB) - grVal(logA), clickOn ? ' kl.' : 'µm', 0)],
           ['Czas', logA.brewTimeSec > 0 ? fmtMMSS(logA.brewTimeSec) : '—', logB.brewTimeSec > 0 ? fmtMMSS(logB.brewTimeSec) : '—', (logA.brewTimeSec > 0 && logB.brewTimeSec > 0) ? dFmt(logB.brewTimeSec - logA.brewTimeSec, 's', 0) : '<span class="c-mut">—</span>'],
           ['Profil', getProfileName(logA.pourProfile), getProfileName(logB.pourProfile), logA.pourProfile === logB.pourProfile ? '<span class="c-mut">=</span>' : '<span class="c-acc fw7">≠</span>'],
         ];
@@ -8011,7 +9029,7 @@ input[type="range"].rng::-moz-range-thumb {
       const chips = [];
       const dt = Math.round((e.temp || 0) - (dl.temp || 0));
       if (dt !== 0) chips.push(`${dt > 0 ? '+' : '−'}${Math.abs(dt)}°C`);
-      if (state.settings.kg79Enabled) {
+      if (isClickGrinderMode()) {
         const dc = resolveGrindState(null, e.grindUm, e.grinderClicks).clicks - resolveGrindState(null, dl.grindUm, dl.grinderClicks).clicks;
         if (dc !== 0) chips.push(`${dc > 0 ? '+' : '−'}${Math.abs(dc)} ${clickWord(Math.abs(dc))}`);
       } else {
@@ -8062,8 +9080,9 @@ input[type="range"].rng::-moz-range-thumb {
       }
 
       const overSec = (e.plannedTimeSec && e.brewTimeSec > 0) ? (e.brewTimeSec - e.plannedTimeSec) : 0;
-      const clogBanner = (state.settings.kg79Enabled && overSec >= 20 && coffee)
-        ? `<div class="row-item col-xs warn-banner gap4" style="padding:6px 8px"><span class="sub-xs c-warn fw7 lh12">${ICONS.alert} Czas (${fmtMMSS(e.brewTimeSec)}) dłuższy o +${overSec}s od planu (${fmtMMSS(e.plannedTimeSec)}) — możliwy pył.</span><button type="button" data-log-act="coarsen-kg79" class="btn btn-sec btn-sm w100 fs11" style="padding:4px 8px">${ICONS.gear} Zmień o 1 klik → COARSE</button></div>`
+      const gModeLog = getGrinderMode();
+      const clogBanner = (gModeLog !== 'um' && overSec >= 20 && coffee)
+        ? `<div class="row-item col-xs warn-banner gap4" style="padding:6px 8px"><span class="sub-xs c-warn fw7 lh12">${ICONS.alert} Czas (${fmtMMSS(e.brewTimeSec)}) dłuższy o +${overSec}s od planu (${fmtMMSS(e.plannedTimeSec)}) — ${gModeLog === 'c3s' ? 'zbyt drobny przemiał' : 'możliwy pył'}.</span><button type="button" data-log-act="coarsen-kg79" class="btn btn-sec btn-sm w100 fs11" style="padding:4px 8px">${ICONS.gear} ${gModeLog === 'c3s' ? 'Zmień o +1 klik (grubiej)' : 'Zmień o 1 klik → COARSE'}</button></div>`
         : '';
       const dateStr = formatLogDate(e.date);
       const roasterStr = coffee?.roaster || e.roaster || '';
@@ -8654,6 +9673,7 @@ input[type="range"].rng::-moz-range-thumb {
   function setTab(t, swipeDir = 0, animate = true) {
     state.tab = t;
     setPresetMenu(false);
+    if (t !== 'shelf') closeBagQuickBar();
     $('appShell').classList.toggle('brew-mode', t === 'brew');
     TAB_ORDER.forEach((k) => {
       const el = $(`tab-${k}`);
@@ -8762,11 +9782,12 @@ input[type="range"].rng::-moz-range-thumb {
 
   function populateModalLogForCoffee(coffee) {
     if (!coffee) return;
-    const p = coffee.params;
+    const p = coffee.params, gMode = getGrinderMode();
+    const gInfo = getActiveGrinderInfo(coffee, gMode);
     $('mLogDoseInput').value = fmtDose(p.dose);
     $('mLogWaterInput').value = String(getWater(coffee));
     $('mLogTempInput').value = String(Math.round(p.tempC));
-    syncGrindFormFields('mLog', Boolean(state.settings.kg79Enabled), getActiveKg79Info(coffee).clicks, p.grindUm);
+    syncGrindFormFields('mLog', gMode, gInfo ? gInfo.clicks : 0, p.grindUm);
     $('mLogProfileSelect').value = normProfile(p.profile);
     $('mLogMilkType').value = p.milkType || 'none';
     $('mLogMilkMl').value = String(p.milkType && p.milkType !== 'none' ? (p.milkMl || 60) : 0);
@@ -8816,7 +9837,7 @@ input[type="range"].rng::-moz-range-thumb {
     filter: { title: 'Przelanie filtra gorącą wodą', time: 'Przed startem', why: 'Wypłukuje papierowy posmak, uszczelnia filtr na ściankach i nagrzewa dripper z serwerem.', tip: 'Koniecznie wylej wodę z serwera przed wsypaniem kawy i wyzeruj wagę (TARE).' },
     bloom: { title: 'Blooming (wstępne zwilżenie)', time: '0:00 – 0:40', why: 'Świeża kawa zawiera CO₂, które odpycha wodę. 2–3× wagi kawy w wodzie uwalnia gaz przed główną ekstrakcją.', tip: 'Gdy kawa ma < 6 dni od palenia, wydłuż bloom do 45 s i delikatnie zamieszaj.' },
     pour: { title: 'Lanie spiralne od środka', time: '0:40 – 2:00', why: 'Równomiernie miesza złoże i rozpuszcza słodycz bez wypłukiwania goryczy z brzegów.', tip: 'Nie lej po samym papierze — tam woda ucieka bokiem bez smaku (bypass).' },
-    draw: { title: 'Stabilny poziom i spływ końcowy', time: '2:00 – 3:00', why: 'Płaska „poduszka” kawy po spłynięciu świadczy o równym przelaniu całego złoża.', tip: 'Przy pyłkowym młynku (np. KG79) ogranicz kręcenie dripperem, by pył nie zatkał filtra.' },
+    draw: { title: 'Stabilny poziom i spływ końcowy', time: '2:00 – 3:00', why: 'Płaska „poduszka” kawy po spłynięciu świadczy o równym przelaniu całego złoża.', tip: 'Na równym młynku (np. C3S MAX) lekki swirl wyrówna złoże; przy KG79 ogranicz kręcenie.' },
   };
   const GUIDE_POUR_METHODS = {
     two: { title: '2 zalania (Standard)', badge: 'Najwyższa powtarzalność', pulses: [28, 76, 76], m: [['Czystość', 85], ['Słodycz', 80], ['Body', 65]], desc: 'Blooming + dwa równe zalania. Złoty środek między słodyczą a przejrzystością smaku — świetny do codziennych ziaren.' },
@@ -9150,7 +10171,8 @@ input[type="range"].rng::-moz-range-thumb {
       $('mLogWaterInput').value = String(Math.round(editEntry.water));
       $('mLogTimeInput').value = editEntry.brewTimeSec > 0 ? fmtMMSS(editEntry.brewTimeSec) : '';
       $('mLogTempInput').value = String(Math.round(editEntry.temp));
-      syncGrindFormFields('mLog', Boolean(state.settings.kg79Enabled), resolveGrindState(null, editEntry.grindUm, editEntry.grinderClicks).clicks, editEntry.grindUm);
+      const gModeEdit = getGrinderMode();
+      syncGrindFormFields('mLog', gModeEdit, resolveGrindState(null, editEntry.grindUm, editEntry.grinderClicks).clicks, editEntry.grindUm);
       $('mLogProfileSelect').value = normProfile(editEntry.pourProfile);
       $('mLogMilkType').value = editEntry.milkType || 'none';
       $('mLogMilkMl').value = String(editEntry.milkType && editEntry.milkType !== 'none' ? (editEntry.milkMl || 0) : 0);
@@ -9204,23 +10226,29 @@ input[type="range"].rng::-moz-range-thumb {
     openModal('modalAddLog');
   }
 
-  function syncGrindFormFields(prefix, kgOn, clicks, grindUm) {
-    $(`${prefix}GrindLabel`).textContent = kgOn ? 'KG79' : 'Mielenie';
-    show(`${prefix}Kg79Select`, kgOn); show(`${prefix}GrindUmInput`, !kgOn);
-    const target = $(`${prefix}${kgOn ? 'Kg79Select' : 'GrindUmInput'}`);
-    if (document.activeElement !== target) target.value = String(kgOn ? clicks : Math.round(grindUm));
+  function syncGrindFormFields(prefix, modeOrKgOn, clicks, grindUm) {
+    const mode = typeof modeOrKgOn === 'string' ? modeOrKgOn : (modeOrKgOn ? 'kg79' : 'um');
+    const clickOn = mode === 'c3s' || mode === 'kg79';
+    $(`${prefix}GrindLabel`).textContent = clickOn ? GRINDER_META[mode].short : 'Mielenie';
+    if (clickOn) ensureGrindSelectOptions($(`${prefix}Kg79Select`), mode);
+    show(`${prefix}Kg79Select`, clickOn); show(`${prefix}GrindUmInput`, !clickOn);
+    const target = $(`${prefix}${clickOn ? 'Kg79Select' : 'GrindUmInput'}`);
+    if (document.activeElement !== target) target.value = String(clickOn ? clicks : Math.round(grindUm));
   }
 
   function readBrewFormValues(prefix, fallbacks, doseLimits = LIMITS.logDose, milkLimits = LIMITS.logMilk) {
-    const kgOn = Boolean(state.settings.kg79Enabled), off = kgOff();
+    const gMode = getGrinderMode(), clickOn = gMode === 'c3s' || gMode === 'kg79';
     const dose = clamp(+(parseFloat($(`${prefix}DoseInput`).value) || fallbacks.dose).toFixed(1), ...doseLimits);
     const water = clamp(Math.round(parseInt($(`${prefix}WaterInput`).value, 10) || fallbacks.water), ...LIMITS.water);
     const ratio = clamp(+(water / dose).toFixed(1), ...LIMITS.ratio);
     const temp = clamp(Math.round(parseInt($(`${prefix}TempInput`).value, 10) || fallbacks.temp), ...LIMITS.temp);
     let grindUm = fallbacks.grindUm, grinderClicks = '';
-    if (kgOn) {
-      const clicks = clamp(parseInt($(`${prefix}Kg79Select`).value, 10) || 0, ...LIMITS.kg79Clicks);
-      grinderClicks = formatKg79Short(clicks); grindUm = kg79ClicksToUm(clicks, off);
+    if (clickOn) {
+      const lim = gMode === 'c3s' ? LIMITS.c3sClicks : LIMITS.kg79Clicks;
+      const rawClk = parseInt($(`${prefix}Kg79Select`).value, 10);
+      const clicks = clamp(Number.isFinite(rawClk) ? rawClk : lim[0], ...lim);
+      grinderClicks = formatModeClicks(clicks, gMode);
+      grindUm = modeClicksToUm(clicks, gMode);
     } else {
       grindUm = clamp(Math.round((parseInt($(`${prefix}GrindUmInput`).value, 10) || fallbacks.grindUm) / 10) * 10, ...LIMITS.grindUm);
     }
@@ -9354,7 +10382,7 @@ input[type="range"].rng::-moz-range-thumb {
     markDirtyExcept(animateShelf ? 'shelf' : null);
     persistState();
     renderHeader();
-    if (animateShelf && $('shelfList')) animateListFlip($('shelfList'), '.coffee-card[data-id]', 'data-id', renderShelf, { pulseId: coffee.id });
+    if (animateShelf && $('shelfList')) animateListFlip($('shelfList'), state.settings.shelfView === 'bags' ? '.coffee-bag[data-id]' : '.coffee-card[data-id]', 'data-id', renderShelf, { pulseId: coffee.id });
     else renderActiveTab(false);
     toast(coffee.isArchived ? `Oznaczono „${coffee.name}” jako skończoną.` : `Przywrócono „${coffee.name}” na półkę.`, 'info');
   }
@@ -9593,8 +10621,9 @@ input[type="range"].rng::-moz-range-thumb {
         </div>
       </div>`).join('');
 
-    const curGrind = state.settings.kg79Enabled
-      ? esc(compactClicksText(getEffectiveGrinderDisplay(c) || mapUmToKg79(p.grindUm, kgOff()).shortLabel))
+    const gModeCard = getGrinderMode();
+    const curGrind = gModeCard !== 'um'
+      ? esc(compactClicksText(getEffectiveGrinderDisplay(c) || mapUmToActiveMode(p.grindUm, gModeCard).shortLabel))
       : `${p.grindUm} µm`;
     const curParamsHtml = `<div class="row-item p-compact col-xs gap2 ai-s">
       <span class="sub-xs">Bieżące ustawienia receptury</span>
@@ -9606,13 +10635,28 @@ input[type="range"].rng::-moz-range-thumb {
       <span class="sub-xs mono c-txt lh14">${esc(c.suggestedFix.summary)}</span>
     </div>` : '';
 
-    const statusBlock = (bagHtml || logsHtml || dialedHtml || peerDialedHtml || curParamsHtml || fixHtml) ? `
+    const activeBagColorId = c.bagColor && BAG_COLOR_MAP[c.bagColor] ? c.bagColor : 'auto';
+    const activeBagStyleId = BAG_LABEL_STYLE_MAP[c.bagLabelStyle] ? c.bagLabelStyle : 'classic';
+    const styleBoxHtml = `
+      <div class="cc-bag-style-box">
+        <div class="row"><span class="sub-xs fw7">Wygląd paczki na półce</span><span class="sub-xs fw7 c-acc">${esc(BAG_COLOR_MAP[activeBagColorId].name)}</span></div>
+        <div class="bag-color-row" role="radiogroup" aria-label="Kolor paczki">
+          ${BAG_COLORS.map((bc) => bc.id === 'auto'
+            ? `<button type="button" data-cc-act="bag-color" data-bag-color="auto" class="bag-color-chip is-auto${activeBagColorId === 'auto' ? ' active' : ''}" aria-pressed="${activeBagColorId === 'auto'}">Auto</button>`
+            : `<button type="button" data-cc-act="bag-color" data-bag-color="${bc.id}" class="bag-color-chip${activeBagColorId === bc.id ? ' active' : ''}" style="background:${bc.hex}" title="${bc.name}" aria-label="${bc.name}" aria-pressed="${activeBagColorId === bc.id}"></button>`).join('')}
+        </div>
+        <div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="group" aria-label="Styl etykiety">
+          ${BAG_LABEL_STYLES.map((st) => `<button type="button" data-cc-act="bag-style" data-bag-label-style="${st.id}" class="seg-btn fs11${activeBagStyleId === st.id ? ' active' : ''}">${st.name}</button>`).join('')}
+        </div>
+      </div>`;
+
+    const statusBlock = (bagHtml || styleBoxHtml || logsHtml || dialedHtml || peerDialedHtml || curParamsHtml || fixHtml) ? `
       <div class="cc-section">
         <span class="lbl">Stan paczki i parzenia</span>
-        ${bagHtml}${logsHtml}${dialedHtml}${peerDialedHtml}${curParamsHtml}${fixHtml}
+        ${bagHtml}${styleBoxHtml}${logsHtml}${dialedHtml}${peerDialedHtml}${curParamsHtml}${fixHtml}
       </div>` : '';
 
-    const recKg79 = state.settings.kg79Enabled ? compactClicksText(mapUmToKg79(c.grindRecommendedUm, kgOff()).shortLabel) : '';
+    const recKg79 = gModeCard !== 'um' ? compactClicksText(mapUmToActiveMode(c.grindRecommendedUm, gModeCard).shortLabel) : '';
     const windowsHtml = `
       <div class="cc-section">
         <span class="lbl c-acc">✦ Profil i strategia V60</span>
@@ -9745,7 +10789,7 @@ input[type="range"].rng::-moz-range-thumb {
     else state.dirty.shelf = true;
     setTab('shelf');
     requestAnimationFrame(() => {
-      const cardEl = $('shelfList')?.querySelector(`.coffee-card[data-id="${CSS.escape(target.id)}"]`);
+      const cardEl = $('shelfList')?.querySelector(`.coffee-card[data-id="${CSS.escape(target.id)}"], .coffee-bag[data-id="${CSS.escape(target.id)}"]`);
       if (cardEl) {
         cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         cardEl.classList.remove('card-pulse'); void cardEl.offsetWidth; cardEl.classList.add('card-pulse');
@@ -9773,6 +10817,8 @@ input[type="range"].rng::-moz-range-thumb {
     const c = res.coffee;
     state.parsedImportCoffee = c;
     if (!state.editingCoffeeId && c.bagGrams > 0 && !$('coffeeBagGrams').value) syncBagStockInputs(c.bagGrams, c.remainingGrams);
+    if (!state.editingCoffeeId && c.bagColor && c.bagColor !== 'auto' && state.editBagColor === 'auto') syncBagColorUI(c.bagColor);
+    if (!state.editingCoffeeId && c.bagLabelStyle && BAG_LABEL_STYLE_MAP[c.bagLabelStyle] && state.editBagLabelStyle === 'classic') syncBagLabelStyleUI(c.bagLabelStyle);
     setFoldOpen('jsonValErr', false);
 
     const vb = getVerBadgeInfo(c);
@@ -9883,7 +10929,7 @@ input[type="range"].rng::-moz-range-thumb {
       show('addModeSeg', false); show('updateApplySlidersRow', true);
       $('tglUpdateApplySliders').checked = false;
       $('btnSaveJsonCoffee').textContent = '✓ Zapisz aktualizację';
-      syncBagStockInputs(editCoffee.bagGrams, editCoffee.remainingGrams);
+      syncBagStockInputs(editCoffee.bagGrams, editCoffee.remainingGrams, editCoffee.bagColor || 'auto', editCoffee.bagLabelStyle || 'classic');
       const exportProfile = { schemaVersion: 1 };
       COFFEE_EXPORT_KEYS.forEach((k) => { exportProfile[k] = editCoffee[k]; });
       $('jsonPasteInput').value = JSON.stringify(exportProfile, null, 2);
@@ -9893,7 +10939,7 @@ input[type="range"].rng::-moz-range-thumb {
       $('mAddSub').textContent = 'Wklej profil kawy w formacie JSON lub uzupełnij ręcznie';
       show('addModeSeg', true); show('updateApplySlidersRow', false);
       $('btnSaveJsonCoffee').textContent = '✓ Zapisz na półce';
-      syncBagStockInputs(null, null);
+      syncBagStockInputs(null, null, 'auto', 'classic');
     }
     openModal('modalAdd');
   }
@@ -9913,6 +10959,8 @@ input[type="range"].rng::-moz-range-thumb {
     tastingNotes: ['string (3 do 5 krótkich nut smakowych po polsku)'],
     caffeineMgPerGram: 'number (szacowana ekstrahowana kofeina w mg na 1 g suchej kawy w dripie, dokładność 0.1)',
     caffeineMgPer15g: 'integer (szacowana kofeina w mg dla porcji 15 g kawy: Math.round(caffeineMgPerGram * 15))',
+    bagColor: 'auto | kraft | matte_black | cream | terracotta | sage | cobalt | plum | ochre | forest',
+    bagLabelStyle: 'classic | band | minimal',
     ratioMin: 'number (14.0–18.0, krok 0.1)',
     ratioMax: 'number (14.0–18.0, krok 0.1)',
     ratioRecommended: 'number (ratioMin <= ratioRecommended <= ratioMax)',
@@ -10057,8 +11105,9 @@ input[type="range"].rng::-moz-range-thumb {
 
   function formatDialedSummaryLine(dl) {
     if (!dl) return '';
-    const dlGrind = state.settings.kg79Enabled
-      ? esc(compactClicksText(dl.grinderClicks || mapUmToKg79(dl.grindUm, kgOff()).shortLabel))
+    const gMode = getGrinderMode();
+    const dlGrind = gMode !== 'um'
+      ? esc(compactClicksText(resolveGrindState(null, dl.grindUm, dl.grinderClicks).label))
       : `${dl.grindUm} µm`;
     const dlTime = dl.brewTimeSec > 0 ? ` · ${fmtMMSS(dl.brewTimeSec)}` : '';
     return `${fmtDose(dl.dose)}g/${dl.water}ml (1:${dl.ratio.toFixed(1)}) · ${dl.temp}°C · ${dlGrind} · ${esc(getProfileName(dl.pourProfile))}${hasMilk(dl) ? ` · +${dl.milkMl}ml ${ICONS.milk}` : ''}${dlTime}`;
@@ -10409,7 +11458,13 @@ input[type="range"].rng::-moz-range-thumb {
     if (wasEmpty) {
       if (rawObj.settings && typeof rawObj.settings === 'object') {
         BOOL_SETTINGS.forEach((k) => { if (typeof rawObj.settings[k] === 'boolean') state.settings[k] = rawObj.settings[k]; });
+        if (typeof rawObj.settings.grinderModel === 'string' && GRINDER_META[rawObj.settings.grinderModel]) {
+          setGrinderMode(rawObj.settings.grinderModel);
+        } else if (typeof rawObj.settings.kg79Enabled === 'boolean') {
+          setGrinderMode(rawObj.settings.kg79Enabled ? 'kg79' : 'um');
+        }
         if (Number.isFinite(rawObj.settings.kg79Offset)) state.settings.kg79Offset = clamp(Math.round(rawObj.settings.kg79Offset), ...LIMITS.kg79Offset);
+        if (Number.isFinite(rawObj.settings.c3sOffset)) state.settings.c3sOffset = clamp(Math.round(rawObj.settings.c3sOffset), ...LIMITS.c3sOffset);
         if (rawObj.settings.caffeineDailyLimit !== undefined) state.settings.caffeineDailyLimit = normCaffLimit(rawObj.settings.caffeineDailyLimit);
         if (typeof rawObj.settings.bedtime === 'string') state.settings.bedtime = normBedtime(rawObj.settings.bedtime);
       }
@@ -10430,7 +11485,14 @@ input[type="range"].rng::-moz-range-thumb {
   function stepGrindBy(dir, withHeader = true) {
     const c = getRecipeCoffee();
     if (!c) return;
-    if (state.settings.kg79Enabled) {
+    const mode = getGrinderMode();
+    if (mode === 'c3s') {
+      const cur = getActiveC3sInfo(c).clicks;
+      const next = clamp(cur - dir, ...LIMITS.c3sClicks);
+      if (next === cur) return;
+      c.params.grinder = formatC3sShort(next);
+      c.params.grindUm = c3sClicksToUm(next, c3sOff());
+    } else if (mode === 'kg79') {
       const cur = getActiveKg79Info(c).clicks;
       const next = clamp(cur + dir, 0, 15);
       if (next === cur) return;
@@ -10478,7 +11540,15 @@ input[type="range"].rng::-moz-range-thumb {
       if (deg < 0) deg += 360;
       const t = clamp((deg - DIAL_GEO.A_START) / (DIAL_GEO.A_END - DIAL_GEO.A_START), 0, 1);
 
-      if (state.settings.kg79Enabled) {
+      const mode = getGrinderMode();
+      if (mode === 'c3s') {
+        const clicks = clamp(Math.round(30 - t * 24), ...LIMITS.c3sClicks);
+        const nextLabel = formatC3sShort(clicks);
+        const nextUm = c3sClicksToUm(clicks, c3sOff());
+        if (c.params.grinder === nextLabel && c.params.grindUm === nextUm) return;
+        c.params.grinder = nextLabel; c.params.grindUm = nextUm;
+        haptic(6); dialClickSound();
+      } else if (mode === 'kg79') {
         const clicks = clamp(Math.round(t * 15), 0, 15);
         const nextLabel = formatKg79Short(clicks);
         const nextUm = kg79ClicksToUm(clicks, kgOff());
@@ -10823,20 +11893,117 @@ input[type="range"].rng::-moz-range-thumb {
     $('shelfSearch').addEventListener('input', (e) => { state.search = e.target.value; if (!state.search) renderShelf(); else debouncedShelf(); });
     $('shelfRoaster').addEventListener('change', (e) => { state.roasterFilter = e.target.value; renderShelf(); });
     $('shelfSort').addEventListener('change', (e) => { state.sort = e.target.value; renderShelf(); });
+    $('shelfViewSeg')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-shelf-view]'); if (!btn) return;
+      const v = btn.dataset.shelfView === 'bags' ? 'bags' : 'list';
+      if (state.settings.shelfView === v) return;
+      state.settings.shelfView = v;
+      if (v === 'list') state.shelfReorderMode = false;
+      persistState();
+      renderShelf();
+      $('shelfList')?.firstElementChild?.classList.add('shelf-swap-in');
+    });
+    $('shelfColsSeg')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-shelf-cols]'); if (!btn) return;
+      const n = clamp(Math.round(Number(btn.dataset.shelfCols) || 2), 1, 4);
+      if (state.settings.shelfCols === n) return;
+      animateListFlip($('shelfList'), '.coffee-bag[data-id]', 'data-id', () => {
+        state.settings.shelfCols = n;
+        persistState();
+        renderShelf();
+      }, { scale: true });
+    });
+    $('btnShelfHideFinished')?.addEventListener('click', () => {
+      animateListFlip($('shelfList'), '.coffee-bag[data-id]', 'data-id', () => {
+        state.settings.shelfHideFinished = !state.settings.shelfHideFinished;
+        persistState();
+        renderShelf();
+      }, { fadeRemoved: true });
+    });
+    $('btnShelfReorderMode')?.addEventListener('click', () => {
+      state.shelfReorderMode = !state.shelfReorderMode;
+      if (state.shelfReorderMode && state.sort !== 'custom') {
+        const cur = getFilteredShelf().map((c) => c.id);
+        const byId = new Map(state.coffees.map((c) => [c.id, c]));
+        cur.concat(state.coffees.filter((c) => !cur.includes(c.id)).map((c) => c.id)).forEach((id, i) => {
+          const item = byId.get(id);
+          if (item) item.shelfOrder = (i + 1) * 10;
+        });
+        state.sort = 'custom';
+      }
+      renderShelf();
+    });
     $('shelfFilterChips').addEventListener('click', (e) => { const ch = e.target.closest('[data-filter]'); if (ch) { state.filter = ch.dataset.filter; renderShelf(); } });
 
+    let suppressNextBagClick = false, bagHoldTimer = 0;
+    $('shelfList').addEventListener('pointerdown', (e) => {
+      const bagEl = e.target.closest('.coffee-bag[data-id]');
+      clearTimeout(bagHoldTimer);
+      if (!bagEl || e.target.closest('[data-act="fav"], .bag-reorder-bar')) return;
+      bagHoldTimer = setTimeout(() => {
+        suppressNextBagClick = true;
+        openBagQuickBar(bagEl.dataset.id);
+      }, 430);
+    });
+    ['pointerup', 'pointercancel', 'pointermove'].forEach((evName) => {
+      $('shelfList').addEventListener(evName, (e) => {
+        if (evName !== 'pointermove' || Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0) > 6) {
+          clearTimeout(bagHoldTimer);
+        }
+      }, { passive: true });
+    });
+    $('shelfList').addEventListener('contextmenu', (e) => {
+      const bagEl = e.target.closest('.coffee-bag[data-id]');
+      if (!bagEl) return;
+      e.preventDefault();
+      openBagQuickBar(bagEl.dataset.id);
+    });
+    $('shelfList').addEventListener('dragstart', (e) => {
+      const bagEl = e.target.closest('.coffee-bag[data-id]');
+      if (!bagEl) return;
+      state.bagDragId = bagEl.dataset.id;
+      bagEl.classList.add('is-dragging');
+      if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', bagEl.dataset.id); }
+    });
+    $('shelfList').addEventListener('dragover', (e) => {
+      const bagEl = e.target.closest('.coffee-bag[data-id]');
+      if (!bagEl || !state.bagDragId || bagEl.dataset.id === state.bagDragId) return;
+      e.preventDefault();
+      document.querySelectorAll('.coffee-bag.is-drag-over').forEach((el) => { if (el !== bagEl) el.classList.remove('is-drag-over'); });
+      bagEl.classList.add('is-drag-over');
+    });
+    $('shelfList').addEventListener('drop', (e) => {
+      const bagEl = e.target.closest('.coffee-bag[data-id]');
+      if (!bagEl || !state.bagDragId || bagEl.dataset.id === state.bagDragId) return;
+      e.preventDefault();
+      const fromId = state.bagDragId;
+      state.bagDragId = null;
+      moveCoffeeOrder(fromId, bagEl.dataset.id, true);
+    });
+    $('shelfList').addEventListener('dragend', () => {
+      state.bagDragId = null;
+      document.querySelectorAll('.coffee-bag.is-dragging, .coffee-bag.is-drag-over').forEach((el) => el.classList.remove('is-dragging', 'is-drag-over'));
+    });
+
     $('shelfList').addEventListener('click', (e) => {
+      if (suppressNextBagClick) { suppressNextBagClick = false; e.preventDefault(); return; }
       const actEl = e.target.closest('[data-act]'); if (!actEl) return;
       const act = actEl.dataset.act;
       if (act === 'open-add') { openAddCoffeeModal(null); return; }
       if (act === 'import-json') { $('importJsonInput').click(); return; }
       if (act === 'clear-filters') { resetFilters('shelf'); return; }
-      const coffee = state.coffees.find((x) => x.id === actEl.closest('.coffee-card')?.dataset.id);
+      const coffee = state.coffees.find((x) => x.id === actEl.closest('.coffee-card, .coffee-bag')?.dataset.id);
       if (!coffee) return;
 
-      if (act === 'fav') { coffee.isFavorite = !coffee.isFavorite; persistState(); animateListFlip($('shelfList'), '.coffee-card[data-id]', 'data-id', renderShelf, { pulseId: coffee.id }); return; }
+      if (act === 'move-left') { moveCoffeeOrder(coffee.id, -1); return; }
+      if (act === 'move-right') { moveCoffeeOrder(coffee.id, 1); return; }
+      if (act === 'fav') {
+        coffee.isFavorite = !coffee.isFavorite; persistState();
+        animateListFlip($('shelfList'), state.settings.shelfView === 'bags' ? '.coffee-bag[data-id]' : '.coffee-card[data-id]', 'data-id', renderShelf, { pulseId: coffee.id });
+        return;
+      }
       if (act === 'archive') { toggleArchiveCoffee(coffee, { animateShelf: true }); return; }
-      if (act === 'card') { openCoffeeCard(coffee.id, 'shelf'); return; }
+      if (act === 'card') { closeBagQuickBar(); openCoffeeCard(coffee.id, 'shelf'); return; }
       if (act === 'logs') { openCoffeeLogs(coffee); return; }
       if (act === 'recipe') { state.recipeCoffeeId = coffee.id; state.recipeShuffleReturnId = null; state.dirty.recipe = true; setTab('recipe'); return; }
       if (act === 'brew') {
@@ -10854,8 +12021,47 @@ input[type="range"].rng::-moz-range-thumb {
         else { selectCoffee(coffee.id, { resetBrew: true }); toast(`Aktywna kawa: ${coffee.name}`, 'ok', 2000); }
       }
     });
+    $('bagQuickBar')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-qact]'); if (!btn) return;
+      const act = btn.dataset.qact;
+      if (act === 'close') { closeBagQuickBar(); return; }
+      const coffee = state.coffees.find((x) => x.id === state.bagQuickCoffeeId);
+      if (!coffee) { closeBagQuickBar(); return; }
+      if (act === 'activate') { selectCoffee(coffee.id, { resetBrew: true }); closeBagQuickBar(); toast(`Otwarto kawę: ${coffee.name}`, 'ok', 1800); return; }
+      if (act === 'brew') {
+        closeBagQuickBar();
+        guardPendingBrewBeforeAction(() => {
+          if (coffee.id !== state.activeCoffeeId) selectCoffee(coffee.id, { resetBrew: true });
+          else if (state.swManualFinish) { resetBrewCaptureState(); swReset(false); }
+          setTab('brew');
+        });
+        return;
+      }
+      if (act === 'recipe') { closeBagQuickBar(); state.recipeCoffeeId = coffee.id; state.recipeShuffleReturnId = null; state.dirty.recipe = true; setTab('recipe'); return; }
+      if (act === 'card') { closeBagQuickBar(); openCoffeeCard(coffee.id, 'shelf'); return; }
+      if (act === 'move-left') { moveCoffeeOrder(coffee.id, -1); return; }
+      if (act === 'move-right') { moveCoffeeOrder(coffee.id, 1); }
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (!state.bagQuickCoffeeId) return;
+      if (!e.target.closest('#bagQuickBar, .coffee-bag')) closeBagQuickBar();
+    });
+    $('shelfList').addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('coffee-bag')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
 
     // Modal Dodaj / Edytuj kawę
+    $('bagColorRow')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-bag-color]'); if (!btn) return;
+      syncBagColorUI(btn.dataset.bagColor);
+    });
+    $('bagLabelStyleSeg')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-bag-label-style]'); if (!btn) return;
+      syncBagLabelStyleUI(btn.dataset.bagLabelStyle);
+    });
     $('bagPresetBtns').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-bag-preset]'); if (!btn) return;
       const g = Number(btn.dataset.bagPreset) || 0;
@@ -10961,8 +12167,9 @@ input[type="range"].rng::-moz-range-thumb {
     });
     $('aiSlidersHost').addEventListener('click', (e) => {
       const c = getRecipeCoffee(); if (!c) return;
-      if (e.target.closest('#btnModeKg79') || e.target.closest('#btnModeUm')) {
-        state.settings.kg79Enabled = Boolean(e.target.closest('#btnModeKg79'));
+      const modeBtn = e.target.closest('#btnModeC3s, #btnModeKg79, #btnModeUm');
+      if (modeBtn) {
+        setGrinderMode(modeBtn.id === 'btnModeC3s' ? 'c3s' : modeBtn.id === 'btnModeKg79' ? 'kg79' : 'um');
         persistState(); renderSettings(); renderRecipeParams(c); renderHeader(); markDirtyExcept('recipe'); return;
       }
       if (e.target.closest('#btnDialMinus') || e.target.closest('#btnDialPlus')) {
@@ -11304,9 +12511,13 @@ input[type="range"].rng::-moz-range-thumb {
       d.pourProfile = normProfile($('diagProfileSelect').value);
       d.milkType = normMilkType($('diagMilkType').value);
       d.milkMl = d.milkType === 'none' ? 0 : (parseInt($('diagMilkMl').value, 10) || 0);
-      if (state.settings.kg79Enabled) {
-        d.kg79Clicks = clamp(parseInt($('diagKg79Select').value, 10) || 0, 0, 15);
-        d.grinderClicks = formatKg79Short(d.kg79Clicks); d.grindUm = kg79ClicksToUm(d.kg79Clicks, kgOff());
+      const gMode = getGrinderMode();
+      if (gMode === 'c3s' || gMode === 'kg79') {
+        const lim = gMode === 'c3s' ? LIMITS.c3sClicks : LIMITS.kg79Clicks;
+        const rawClk = parseInt($('diagKg79Select').value, 10);
+        const clicks = clamp(Number.isFinite(rawClk) ? rawClk : lim[0], ...lim);
+        d.kg79Clicks = clicks;
+        d.grinderClicks = formatModeClicks(clicks, gMode); d.grindUm = modeClicksToUm(clicks, gMode);
       } else {
         d.grindUm = clamp(parseInt($('diagGrindUmInput').value, 10) || c.params.grindUm, ...LIMITS.grindUm); d.grinderClicks = '';
       }
@@ -11314,8 +12525,12 @@ input[type="range"].rng::-moz-range-thumb {
     });
     $('btnDiagCoarsenKg79').addEventListener('click', () => {
       const c = getActive(); if (!c || !state.draft) return;
-      const nextC = clamp((state.draft.kg79Clicks ?? getActiveKg79Info(c).clicks) - 1, 0, 15);
-      Object.assign(state.draft, { kg79Clicks: nextC, grinderClicks: formatKg79Short(nextC), grindUm: kg79ClicksToUm(nextC, kgOff()) });
+      const gMode = getGrinderMode();
+      if (gMode === 'um') return;
+      const lim = gMode === 'c3s' ? LIMITS.c3sClicks : LIMITS.kg79Clicks;
+      const curC = parseManualActiveClicks(state.draft.grinderClicks, gMode) ?? mapUmToActiveMode(state.draft.grindUm ?? c.params.grindUm, gMode).clicks;
+      const nextC = clamp(curC + (gMode === 'c3s' ? 1 : -1), ...lim);
+      Object.assign(state.draft, { kg79Clicks: nextC, grinderClicks: formatModeClicks(nextC, gMode), grindUm: modeClicksToUm(nextC, gMode) });
       $('diagKg79Select').value = String(nextC);
       c.params.grinder = state.draft.grinderClicks; c.params.grindUm = state.draft.grindUm;
       persistState(); refreshUI(); toast(`Zmieniono na ${state.draft.grinderClicks} na następne parzenie!`, 'ok');
@@ -11769,10 +12984,19 @@ input[type="range"].rng::-moz-range-thumb {
       ['tglKeepAwake', 'keepAwakeGlobal', () => { renderSettings(); syncWakeLock(); }],
       ['tglToasts', 'toasts', (on) => { if (on) toast('Dymki powiadomień włączone.', 'info', 2000, true); }],
       ['tglSound', 'sound', () => renderSettings()],
-      ['tglKg79', 'kg79Enabled', () => refreshUI(true)],
       ['tglCaffeineEnabled', 'caffeineEnabled', () => refreshUI(true)],
     ].forEach(([id, key, after]) => $(id).addEventListener('change', (e) => { state.settings[key] = e.target.checked; persistState(); after(e.target.checked); }));
-    bindStepper('btnKg79CalMinus', 'btnKg79CalPlus', 1, (d) => { state.settings.kg79Offset = clamp(kgOff() + d, ...LIMITS.kg79Offset); persistState(); refreshUI(true); });
+    $('grinderModelSeg').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-grinder-model]');
+      if (!btn) return;
+      setGrinderMode(btn.dataset.grinderModel);
+      persistState(); refreshUI(true);
+    });
+    bindStepper('btnKg79CalMinus', 'btnKg79CalPlus', 1, (d) => {
+      if (isC3sMode()) state.settings.c3sOffset = clamp(c3sOff() + d, ...LIMITS.c3sOffset);
+      else state.settings.kg79Offset = clamp(kgOff() + d, ...LIMITS.kg79Offset);
+      persistState(); refreshUI(true);
+    });
     bindStepper('btnCaffLimitMinus', 'btnCaffLimitPlus', 50, (d) => {
       const cur = normCaffLimit(state.settings.caffeineDailyLimit);
       let next = cur + d;
@@ -11946,6 +13170,20 @@ input[type="range"].rng::-moz-range-thumb {
         return;
       }
       if (act === 'bag-save') { saveCoffeeCardBagStock(c); return; }
+      if (act === 'bag-color') {
+        const nextCol = actEl.dataset.bagColor;
+        if (!BAG_COLOR_MAP[nextCol]) return;
+        c.bagColor = nextCol; c.metaUpdatedAt = Date.now();
+        persistState(true); markDirtyExcept(null); renderActiveTab(false); renderCoffeeCard();
+        return;
+      }
+      if (act === 'bag-style') {
+        const nextSt = actEl.dataset.bagLabelStyle;
+        if (!BAG_LABEL_STYLE_MAP[nextSt]) return;
+        c.bagLabelStyle = nextSt; c.metaUpdatedAt = Date.now();
+        persistState(true); markDirtyExcept(null); renderActiveTab(false); renderCoffeeCard();
+        return;
+      }
       if (act === 'del-ask' || act === 'del-no') {
         state.coffeeCardDelAsk = act === 'del-ask';
         renderCoffeeCardFooter(c);
