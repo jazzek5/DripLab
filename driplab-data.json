@@ -942,6 +942,34 @@
       "activeCoffeeId": "c-1795442370251",
       "logs": [
         {
+          "id": "1797103172204",
+          "createdAt": 1797102390909,
+          "coffeeId": "c-1795442370251",
+          "coffeeName": "Meksyk Swiss Water",
+          "roaster": "Coffee & Sons",
+          "date": "12.12, 20:06",
+          "dose": 14,
+          "water": 250,
+          "ratio": 17.9,
+          "temp": 87,
+          "grindUm": 940,
+          "grinderClicks": "22 kl. C3S",
+          "pourProfile": "single_pour",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 250,
+          "brewTimeSec": 143,
+          "plannedTimeSec": 130,
+          "caffeineMg": 4,
+          "sharePct": 100,
+          "rating": 5,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie ciągłe: 0:56 (plan 0:55) · Przelanie: 0:52 (plan 0:40) · Dolej mleko: 0:29 (plan 0:15)"
+        },
+        {
           "id": "1796558567527",
           "createdAt": 1796558507519,
           "coffeeId": "c-1796557920586",
@@ -1028,7 +1056,7 @@
       ],
       "caffeineExtras": [],
       "lastBrew": {
-        "id": "1797102390910",
+        "id": "1797103172204",
         "finishedAt": 1797102390909,
         "coffeeId": "c-1795442370251",
         "coffeeName": "Meksyk Swiss Water",
@@ -1043,14 +1071,14 @@
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 250,
-        "kg79Clicks": null,
+        "kg79Clicks": 15,
         "brewTimeSec": 143,
         "plannedTimeSec": 130,
         "caffeineMg": 4,
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie ciągłe: 0:56 (plan 0:55) · Przelanie: 0:52 (plan 0:40) · Dolej mleko: 0:29 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1797103172204"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1255,7 +1283,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1797102392993
+      "updatedAt": 1797103172228
     }
   ],
   "sharedCoffees": [
@@ -1953,5 +1981,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797102392993
+  "updatedAt": 1797103172228
 }
