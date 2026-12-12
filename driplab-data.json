@@ -27,6 +27,34 @@
       "activeCoffeeId": "c-1797013469238",
       "logs": [
         {
+          "id": "1797063077434",
+          "createdAt": 1797014427679,
+          "coffeeId": "c-1797013469238",
+          "coffeeName": "Dark Moon",
+          "roaster": "Podkawa",
+          "date": "11.12, 19:40",
+          "dose": 19,
+          "water": 300,
+          "ratio": 15.8,
+          "temp": 85,
+          "grindUm": 920,
+          "grinderClicks": "2 kliki od COARSE",
+          "pourProfile": "single_pour",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 300,
+          "brewTimeSec": 204,
+          "plannedTimeSec": 130,
+          "caffeineMg": 289,
+          "sharePct": 100,
+          "rating": 4,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie ciągłe: 0:56 (plan 0:55) · Przelanie: 1:52 (plan 0:40) · Dolej mleko: 0:21 (plan 0:15)"
+        },
+        {
           "id": "1796929393241",
           "createdAt": 1796926379217,
           "coffeeId": "c-1795442811163",
@@ -610,7 +638,7 @@
         }
       ],
       "lastBrew": {
-        "id": "1797014427684",
+        "id": "1797063077434",
         "finishedAt": 1797014427679,
         "coffeeId": "c-1797013469238",
         "coffeeName": "Dark Moon",
@@ -632,7 +660,7 @@
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie ciągłe: 0:56 (plan 0:55) · Przelanie: 1:52 (plan 0:40) · Dolej mleko: 0:21 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1797063077434"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -851,7 +879,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797014436430
+      "updatedAt": 1797063077437
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1157,12 +1185,12 @@
       "id": "c-1797013469238",
       "scope": "shared",
       "metaUpdatedAt": 1797013845236,
-      "bagUpdatedAt": 1797013845236,
+      "bagUpdatedAt": 1797063077436,
       "isFavorite": false,
       "isArchived": false,
       "roastDate": "2026-11-26",
       "bagGrams": 250,
-      "remainingGrams": 250,
+      "remainingGrams": 231,
       "createdAt": 1797013469238,
       "name": "Dark Moon",
       "roaster": "Podkawa",
@@ -1819,5 +1847,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797014436430
+  "updatedAt": 1797063077437
 }
