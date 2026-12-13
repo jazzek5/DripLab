@@ -825,9 +825,9 @@
             "ratio": 15.8,
             "exactWater": null,
             "tempC": 88,
-            "grindUm": 860,
+            "grindUm": 900,
             "profile": "two_pours",
-            "grinder": "20 kl. C3S",
+            "grinder": "21 kl. C3S",
             "milkType": "cow",
             "milkMl": 100
           },
@@ -849,7 +849,7 @@
           },
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1797103458793
+          "updatedAt": 1797178324082
         },
         "c-1795442370251": {
           "params": {
@@ -983,7 +983,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797178210125
+      "updatedAt": 1797178323899
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2080,5 +2080,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797178210125
+  "updatedAt": 1797178323899
 }
