@@ -1013,6 +1013,34 @@
       "activeCoffeeId": "c-1796407985956",
       "logs": [
         {
+          "id": "1797178092337",
+          "createdAt": 1797178050405,
+          "coffeeId": "c-1796407985956",
+          "coffeeName": "DECAF Meksyk Swiss Water",
+          "roaster": "Podkawa",
+          "date": "13.12, 17:07",
+          "dose": 14,
+          "water": 250,
+          "ratio": 17.9,
+          "temp": 88,
+          "grindUm": 820,
+          "grinderClicks": "19 kl. C3S",
+          "pourProfile": "two_pours",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 250,
+          "brewTimeSec": 278,
+          "plannedTimeSec": 150,
+          "caffeineMg": 3,
+          "sharePct": 100,
+          "rating": 4,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:39 (plan 0:35) · Przelanie: 2:41 (plan 0:40) · Dolej mleko: 0:15 (plan 0:15)"
+        },
+        {
           "id": "1797103172204",
           "createdAt": 1797102390909,
           "coffeeId": "c-1795442370251",
@@ -1127,7 +1155,7 @@
       ],
       "caffeineExtras": [],
       "lastBrew": {
-        "id": "1797178050406",
+        "id": "1797178092337",
         "finishedAt": 1797178050405,
         "coffeeId": "c-1796407985956",
         "coffeeName": "DECAF Meksyk Swiss Water",
@@ -1136,20 +1164,20 @@
         "water": 250,
         "ratio": 17.9,
         "temp": 88,
-        "grindUm": 810,
+        "grindUm": 820,
         "grinderClicks": "19 kl. C3S",
         "pourProfile": "two_pours",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 250,
-        "kg79Clicks": null,
+        "kg79Clicks": 15,
         "brewTimeSec": 278,
         "plannedTimeSec": 150,
         "caffeineMg": 3,
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:39 (plan 0:35) · Przelanie: 2:41 (plan 0:40) · Dolej mleko: 0:15 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1797178092337"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1354,7 +1382,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1797178063483
+      "updatedAt": 1797178092338
     }
   ],
   "sharedCoffees": [
@@ -1738,12 +1766,12 @@
       "id": "c-1796407985956",
       "scope": "shared",
       "metaUpdatedAt": 1796419729605,
-      "bagUpdatedAt": 1796408907426,
+      "bagUpdatedAt": 1797178092338,
       "isFavorite": false,
       "isArchived": false,
       "roastDate": "2026-12-01",
       "bagGrams": 250,
-      "remainingGrams": 236,
+      "remainingGrams": 222,
       "bagColor": "auto",
       "bagLabelStyle": "classic",
       "shelfOrder": null,
@@ -2052,5 +2080,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797178063483
+  "updatedAt": 1797178092338
 }
