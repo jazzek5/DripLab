@@ -946,10 +946,25 @@
             "milkType": "cow",
             "milkMl": 100
           },
-          "dialedIn": null,
+          "dialedIn": {
+            "logId": "1797177475018",
+            "dose": 20,
+            "water": 300,
+            "ratio": 15,
+            "temp": 85,
+            "grindUm": 940,
+            "grinderClicks": "22 kl. C3S",
+            "pourProfile": "single_pour",
+            "milkType": "cow",
+            "milkMl": 100,
+            "brewTimeSec": 181,
+            "rating": 5,
+            "sharedFrom": null,
+            "updatedAt": 1797177492916
+          },
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1797151448815
+          "updatedAt": 1797177492916
         }
       },
       "deletedLogIds": {
@@ -968,7 +983,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797177475028
+      "updatedAt": 1797177492916
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2037,5 +2052,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797177475028
+  "updatedAt": 1797177492916
 }
