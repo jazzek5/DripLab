@@ -727,7 +727,7 @@
         }
       ],
       "lastBrew": {
-        "id": "1797177475018",
+        "id": "1797151777359",
         "finishedAt": 1797151777358,
         "coffeeId": "c-1797013469238",
         "coffeeName": "Dark Moon",
@@ -736,20 +736,20 @@
         "water": 300,
         "ratio": 15,
         "temp": 85,
-        "grindUm": 940,
+        "grindUm": 920,
         "grinderClicks": "22 kl. C3S",
         "pourProfile": "single_pour",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": 15,
+        "kg79Clicks": null,
         "brewTimeSec": 181,
         "plannedTimeSec": 130,
         "caffeineMg": 304,
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:40 (plan 0:35) · Zalanie ciągłe: 0:56 (plan 0:55) · Przelanie: 1:26 (plan 0:40) · Dolej mleko: 0:22 (plan 0:15)",
-        "savedLogId": "1797177475018"
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1127,29 +1127,29 @@
       ],
       "caffeineExtras": [],
       "lastBrew": {
-        "id": "1797103172204",
-        "finishedAt": 1797102390909,
-        "coffeeId": "c-1795442370251",
-        "coffeeName": "Meksyk Swiss Water",
-        "roaster": "Coffee & Sons",
+        "id": "1797178050406",
+        "finishedAt": 1797178050405,
+        "coffeeId": "c-1796407985956",
+        "coffeeName": "DECAF Meksyk Swiss Water",
+        "roaster": "Podkawa",
         "dose": 14,
         "water": 250,
         "ratio": 17.9,
-        "temp": 87,
-        "grindUm": 940,
-        "grinderClicks": "22 kl. C3S",
-        "pourProfile": "single_pour",
+        "temp": 88,
+        "grindUm": 810,
+        "grinderClicks": "19 kl. C3S",
+        "pourProfile": "two_pours",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 250,
-        "kg79Clicks": 15,
-        "brewTimeSec": 143,
-        "plannedTimeSec": 130,
-        "caffeineMg": 4,
+        "kg79Clicks": null,
+        "brewTimeSec": 278,
+        "plannedTimeSec": 150,
+        "caffeineMg": 3,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie ciągłe: 0:56 (plan 0:55) · Przelanie: 0:52 (plan 0:40) · Dolej mleko: 0:29 (plan 0:15)",
-        "savedLogId": "1797103172204"
+        "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:39 (plan 0:35) · Przelanie: 2:41 (plan 0:40) · Dolej mleko: 0:15 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1354,326 +1354,10 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1797177445230
+      "updatedAt": 1797178050406
     }
   ],
   "sharedCoffees": [
-    {
-      "schemaVersion": 1,
-      "id": "c-1797013469238",
-      "scope": "shared",
-      "metaUpdatedAt": 1797013845236,
-      "bagUpdatedAt": 1797177475026,
-      "isFavorite": false,
-      "isArchived": false,
-      "roastDate": "2026-11-26",
-      "bagGrams": 250,
-      "remainingGrams": 191,
-      "bagColor": "auto",
-      "bagLabelStyle": "classic",
-      "shelfOrder": null,
-      "createdAt": 1797013469238,
-      "name": "Dark Moon",
-      "roaster": "Podkawa",
-      "origin": "Rwanda / Brazylia / Uganda",
-      "process": "Niepodana",
-      "variety": null,
-      "altitude": null,
-      "scaScore": null,
-      "roastLevel": "dark",
-      "roastLabel": "Ciemne (Italian Roast / pod espresso)",
-      "tastingNotes": [
-        "rodzynki",
-        "bakalie",
-        "przyprawy orientalne",
-        "przyprawy piernikowe"
-      ],
-      "caffeineMgPerGram": 15.2,
-      "caffeineMgPer15g": 228,
-      "strategySummary": "Bardzo ciemne palenie Italian Roast z 40% robusty ma wysoką porowatość, szybko uwalnia gorycz i generuje dużo pyłu. Niska temperatura, grube mielenie, krótkie ratio oraz jedno spokojne zalanie wyciągną słodycz bakalii i przypraw bez popiołowego finiszu.",
-      "verificationStatus": "web_verified",
-      "verificationNote": "Zweryfikowano na oficjalnej karcie produktu palarni Podkawa (kategoria Espresso) oraz w sklepach internetowych (MyTable, Allegro). Potwierdzono skład 60% Arabica (Afryka/Rwanda, Brazylia) / 40% Robusta (Uganda), ciemne palenie Italian Roast oraz profil smakowy; obróbka nie jest podawana. Data 2026-11-26 odczytana z tylnej etykiety jako data pakowania/numer partii.",
-      "sources": [
-        {
-          "title": "Podkawa - Dark Moon",
-          "url": "https://podkawa.pl/produkt/dark-moon/"
-        },
-        {
-          "title": "MyTable.shop - Kawa ziarnista PODKAWA Dark Moon",
-          "url": "https://mytable.shop/produkt/kawa-podkawa-dark-moon-100g/"
-        },
-        {
-          "title": "Allegro - Dark Moon 250g Podkawa Stajnia Kawy",
-          "url": "https://allegro.pl/produkt/kawa-ziarnista-podkawa-dark-moon-mieszanka-nieokreslona-250-g-1b312269-91d9-45cc-b23b-3832df489061"
-        }
-      ],
-      "ratioMin": 14,
-      "ratioMax": 15,
-      "ratioRecommended": 14.5,
-      "tempMin": 84,
-      "tempMax": 87,
-      "tempRecommended": 85,
-      "grindMinUm": 860,
-      "grindMaxUm": 1000,
-      "grindRecommendedUm": 920,
-      "pourProfile": "single_pour",
-      "checklistExtras": [
-        "Unikaj kręcenia dripperem (swirl) i mieszania — kruche, ciemno palone ziarna z 40% robusty produkują dużo pyłu i łatwo zatykają filtr.",
-        "Wykonaj krótki, łagodny blooming (ok. 30 s w 85 °C), a następnie pojedyncze, wolne zalanie środkiem stożka, by ograniczyć nadekstrakcję.",
-        "Jeśli napar wyjdzie zbyt ciężki lub gorzki, obniż temperaturę do 84 °C albo zastosuj delikatny bypass (15–20 ml czystej wody po zaparzeniu)."
-      ],
-      "dialedIn": null,
-      "suggestedFix": null,
-      "params": {
-        "dose": 18,
-        "ratio": 14.5,
-        "exactWater": null,
-        "tempC": 85,
-        "grindUm": 920,
-        "profile": "single_pour",
-        "grinder": "",
-        "milkType": "none",
-        "milkMl": 0
-      }
-    },
-    {
-      "schemaVersion": 1,
-      "id": "c-1796557920586",
-      "scope": "shared",
-      "metaUpdatedAt": 1796557920586,
-      "bagUpdatedAt": 1796580791996,
-      "isFavorite": false,
-      "isArchived": true,
-      "roastDate": null,
-      "bagGrams": null,
-      "remainingGrams": null,
-      "bagColor": "auto",
-      "bagLabelStyle": "classic",
-      "shelfOrder": null,
-      "createdAt": 1796557920586,
-      "name": "Przelewowa Bezkofeinowa",
-      "roaster": "Coffee & Sons",
-      "origin": "Gwatemala, Meksyk",
-      "process": "Swiss Water (Natural)",
-      "variety": null,
-      "altitude": null,
-      "scaScore": null,
-      "roastLevel": "light",
-      "roastLabel": "Jasne (pod przelew)",
-      "tastingNotes": [
-        "czekolada",
-        "orzechy",
-        "słodkie owoce",
-        "delikatne cytrusy"
-      ],
-      "caffeineMgPerGram": 0.3,
-      "caffeineMgPer15g": 5,
-      "strategySummary": "Dekofeinizacja Swiss Water w połączeniu z obróbką naturalną czyni ziarno kruchym, bardzo rozpuszczalnym i podatnym na pylenie. Niższa temperatura, grubsze mielenie oraz dwa spokojne zalania wydobędą czekoladowo-orzechową słodycz bez zatykania filtra.",
-      "verificationStatus": "web_verified",
-      "verificationNote": "Zweryfikowano w katalogach i bazach ofertowych (ŚwieżoWypalana na podstawie opisu coffeeandsons.pl, MyCoffeeHub, Kawoskop, TrustMate) oraz skonfrontowano z etykietą: mieszanka 100% Arabiki z Gwatemali i Meksyku, obróbka naturalna, dekofeinizacja Swiss Water, palenie pod przelew.",
-      "sources": [
-        {
-          "title": "Coffee & Sons Przelewowa Bezkofeinowa – profil i pochodzenie (ŚwieżoWypa",
-          "url": "https://swiezowypalana.pl/kawa-podobna-do/coffee-sons-przelewowa-bezkofeinowa"
-        },
-        {
-          "title": "Coffee & Sons – katalog kaw (MyCoffeeHub)",
-          "url": "https://mycoffeehub.eu/palarnie/coffee-sons"
-        },
-        {
-          "title": "Coffee & Sons – oferta i przeznaczenie kaw (Kawoskop)",
-          "url": "https://kawoskop.pl/palarnie/coffee-sons"
-        },
-        {
-          "title": "Kawa ziarnista Przelewowa Bezkofeinowa 250 g – opinie (TrustMate)",
-          "url": "https://trustmate.io/p/coffeeandsons-pl/product/306/kawa-ziarnista-przelewowa-bezkofeinowa-waga-250-g-rodzaj-zmielenia-ziarna-niezmielona"
-        }
-      ],
-      "ratioMin": 15,
-      "ratioMax": 16.2,
-      "ratioRecommended": 15.6,
-      "tempMin": 88,
-      "tempMax": 91,
-      "tempRecommended": 89,
-      "grindMinUm": 700,
-      "grindMaxUm": 860,
-      "grindRecommendedUm": 780,
-      "pourProfile": "two_pours",
-      "checklistExtras": [
-        "Ziarna bezkofeinowe Swiss Water produkują znacznie więcej pyłu — unikaj kręcenia dripperem (swirl) po bloomingu, aby nie wydłużyć spływu.",
-        "Trzymaj temperaturę wody w okolicy 89 °C (poniżej 91 °C) i zmiel grubiej niż dla standardowych jasnych przelewów, by uniknąć pustej goryczy.",
-        "Lej spokojnym, niskim strumieniem, celując w łączny czas parzenia ok. 2:15–2:45."
-      ],
-      "dialedIn": null,
-      "suggestedFix": null,
-      "params": {
-        "dose": 18,
-        "ratio": 15.6,
-        "exactWater": null,
-        "tempC": 89,
-        "grindUm": 780,
-        "profile": "two_pours",
-        "grinder": "",
-        "milkType": "none",
-        "milkMl": 0
-      }
-    },
-    {
-      "schemaVersion": 1,
-      "id": "c-1796490194808",
-      "scope": "shared",
-      "metaUpdatedAt": 1796490194808,
-      "bagUpdatedAt": 1796580780670,
-      "isFavorite": false,
-      "isArchived": true,
-      "roastDate": null,
-      "bagGrams": null,
-      "remainingGrams": null,
-      "bagColor": "auto",
-      "bagLabelStyle": "classic",
-      "shelfOrder": null,
-      "createdAt": 1796490194808,
-      "name": "For a Good Ride Espresso (Edycja 2026)",
-      "roaster": "Coffee & Sons",
-      "origin": "Brazylia",
-      "process": "Natural",
-      "variety": null,
-      "altitude": null,
-      "scaScore": null,
-      "roastLevel": "medium",
-      "roastLabel": "Średnie (pod espresso)",
-      "tastingNotes": [
-        "krówka",
-        "karmel",
-        "prażone orzechy",
-        "wanilia"
-      ],
-      "caffeineMgPerGram": 10.5,
-      "caffeineMgPer15g": 158,
-      "strategySummary": "Średnio palony natural z Brazylii pod espresso ma wysoką rozpuszczalność i produkuje więcej pyłu. Obniżona temperatura (88 °C), grubsze mielenie, krótsze ratio i dwa spokojne zalania wydobędą słodycz krówki, karmelu i wanilii bez goryczy.",
-      "verificationStatus": "web_verified",
-      "verificationNote": "Potwierdzono w oficjalnym komunikacie prasowym Coffee & Sons (7. edycja 2026) na aboutmarketing.pl oraz w zapowiedzi na mycoffeehub.pl (Brazylia, obróbka naturalna, profil pod espresso o nutach krówki, karmelu, prażonych orzechów i wanilii).",
-      "sources": [
-        {
-          "title": "aboutmarketing.pl - Coffee & Sons wraca z projektem For a Good Ride (202",
-          "url": "https://aboutmarketing.pl/coffee-sons-wraca-z-projektem-for-a-good-ride/"
-        },
-        {
-          "title": "MyCoffeeHub.pl - Coffee & Sons: For a Good Ride 7. edycja",
-          "url": "https://mycoffeehub.pl/nowosci"
-        },
-        {
-          "title": "TrustMate - Kawa ziarnista For A Good Ride Espresso (Coffee & Sons)",
-          "url": "https://trustmate.io/p/coffeeandsons-pl/product/391/kawa-ziarnista-for-a-good-ride-espresso-waga-1-kg"
-        }
-      ],
-      "ratioMin": 14.8,
-      "ratioMax": 15.8,
-      "ratioRecommended": 15.2,
-      "tempMin": 86,
-      "tempMax": 90,
-      "tempRecommended": 88,
-      "grindMinUm": 760,
-      "grindMaxUm": 920,
-      "grindRecommendedUm": 840,
-      "pourProfile": "two_pours",
-      "checklistExtras": [
-        "Po bloomingu unikaj mocnego mieszania i kręcenia dripperem, aby drobny pył ze średniego palenia nie zatkał filtra.",
-        "Nie przekraczaj 90 °C i zakończ parzenie przy krótszym ratio (ok. 1:15,2), by w końcówce nie wyciągnąć palonej goryczki.",
-        "Celuj w całkowity czas parzenia ok. 2:15–2:35; jeśli napar wyjdzie zbyt ciężki, zwiększ grubość mielenia."
-      ],
-      "dialedIn": null,
-      "suggestedFix": null,
-      "params": {
-        "dose": 18,
-        "ratio": 15.2,
-        "exactWater": null,
-        "tempC": 88,
-        "grindUm": 840,
-        "profile": "two_pours",
-        "grinder": "",
-        "milkType": "none",
-        "milkMl": 0
-      }
-    },
-    {
-      "schemaVersion": 1,
-      "id": "c-1796407985956",
-      "scope": "shared",
-      "metaUpdatedAt": 1796419729605,
-      "bagUpdatedAt": 1796408907426,
-      "isFavorite": false,
-      "isArchived": false,
-      "roastDate": "2026-12-01",
-      "bagGrams": 250,
-      "remainingGrams": 236,
-      "bagColor": "auto",
-      "bagLabelStyle": "classic",
-      "shelfOrder": null,
-      "createdAt": 1796407985956,
-      "name": "DECAF Meksyk Swiss Water",
-      "roaster": "Podkawa",
-      "origin": "Meksyk",
-      "process": "Swiss Water (Decaf)",
-      "variety": null,
-      "altitude": null,
-      "scaScore": null,
-      "roastLevel": "medium",
-      "roastLabel": "Średnie (omni-roast)",
-      "tastingNotes": [
-        "orzechy",
-        "cytrynowa herbata",
-        "czarna herbata",
-        "gruszka"
-      ],
-      "caffeineMgPerGram": 0.2,
-      "caffeineMgPer15g": 3,
-      "strategySummary": "Ziarna bezkofeinowe Swiss Water w średnim wypale omni-roast są bardzo porowate, kruche i produkują dużo pyłu. Niska temperatura (86 °C), grube mielenie oraz pojedyncze, spokojne zalanie bez mieszania pozwolą uzyskać czysty, herbaciano-orzechowy napar bez goryczy i zatykania filtra.",
-      "verificationStatus": "web_verified",
-      "verificationNote": "Zweryfikowano na oficjalnej karcie produktu palarni Podkawa (średnie palenie omni-roast pod ekspres i przelew, metoda Swiss Water) oraz w serwisach Kawoskop i Allegro. Na etykiecie widnieje data pakowania/numer partii 01.12.26 (przyjęta jako data palenia). W recenzjach użytkowników odnotowywano ciemniejszy wygląd i podatność na gorycz, co uwzględniono obniżając temperaturę i pogrubiając mielenie.",
-      "sources": [
-        {
-          "title": "Podkawa - DECAF Meksyk Swiss Water",
-          "url": "https://podkawa.pl/produkt/decaf-meksyk/"
-        },
-        {
-          "title": "Kawoskop - DECAF Meksyk Swiss Water (Podkawa)",
-          "url": "https://kawoskop.pl/kawy/podkawa-pl-decaf-meksyk-swiss-water"
-        },
-        {
-          "title": "Allegro - Decaf Meksyk Podkawa (opis i opinie)",
-          "url": "https://allegro.pl/oferta/decaf-meksyk-1000g-podkawa-15784060852"
-        }
-      ],
-      "ratioMin": 14.8,
-      "ratioMax": 15.8,
-      "ratioRecommended": 15.3,
-      "tempMin": 84,
-      "tempMax": 88,
-      "tempRecommended": 86,
-      "grindMinUm": 820,
-      "grindMaxUm": 980,
-      "grindRecommendedUm": 900,
-      "pourProfile": "single_pour",
-      "checklistExtras": [
-        "Nalewaj wodę bardzo spokojnym, niskim strumieniem i zrezygnuj z kręcenia dripperem (swirl), ponieważ ziarno po procesie Swiss Water łatwo zatyka filtr drobnym pyłem.",
-        "Kawa jest bardzo świeża (data pakowania 01.12.2026) — zastosuj dłuższy blooming (45 s) i rozważ dodatkowe kilka dni odgazowania dla gładszego smaku.",
-        "Nie podnoś temperatury powyżej 88 °C; ciemniejszy kolor ziarna jest naturalny dla dekofeinizacji wodnej, ale zbyt gorąca woda szybko uwydatni popiołową gorycz."
-      ],
-      "dialedIn": null,
-      "suggestedFix": null,
-      "params": {
-        "dose": 18,
-        "ratio": 15.3,
-        "exactWater": null,
-        "tempC": 86,
-        "grindUm": 900,
-        "profile": "single_pour",
-        "grinder": "",
-        "milkType": "none",
-        "milkMl": 0
-      }
-    },
     {
       "schemaVersion": 1,
       "id": "c-1795894731959",
@@ -2048,9 +1732,325 @@
         "milkType": "none",
         "milkMl": 0
       }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "c-1796407985956",
+      "scope": "shared",
+      "metaUpdatedAt": 1796419729605,
+      "bagUpdatedAt": 1796408907426,
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": "2026-12-01",
+      "bagGrams": 250,
+      "remainingGrams": 236,
+      "bagColor": "auto",
+      "bagLabelStyle": "classic",
+      "shelfOrder": null,
+      "createdAt": 1796407985956,
+      "name": "DECAF Meksyk Swiss Water",
+      "roaster": "Podkawa",
+      "origin": "Meksyk",
+      "process": "Swiss Water (Decaf)",
+      "variety": null,
+      "altitude": null,
+      "scaScore": null,
+      "roastLevel": "medium",
+      "roastLabel": "Średnie (omni-roast)",
+      "tastingNotes": [
+        "orzechy",
+        "cytrynowa herbata",
+        "czarna herbata",
+        "gruszka"
+      ],
+      "caffeineMgPerGram": 0.2,
+      "caffeineMgPer15g": 3,
+      "strategySummary": "Ziarna bezkofeinowe Swiss Water w średnim wypale omni-roast są bardzo porowate, kruche i produkują dużo pyłu. Niska temperatura (86 °C), grube mielenie oraz pojedyncze, spokojne zalanie bez mieszania pozwolą uzyskać czysty, herbaciano-orzechowy napar bez goryczy i zatykania filtra.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Zweryfikowano na oficjalnej karcie produktu palarni Podkawa (średnie palenie omni-roast pod ekspres i przelew, metoda Swiss Water) oraz w serwisach Kawoskop i Allegro. Na etykiecie widnieje data pakowania/numer partii 01.12.26 (przyjęta jako data palenia). W recenzjach użytkowników odnotowywano ciemniejszy wygląd i podatność na gorycz, co uwzględniono obniżając temperaturę i pogrubiając mielenie.",
+      "sources": [
+        {
+          "title": "Podkawa - DECAF Meksyk Swiss Water",
+          "url": "https://podkawa.pl/produkt/decaf-meksyk/"
+        },
+        {
+          "title": "Kawoskop - DECAF Meksyk Swiss Water (Podkawa)",
+          "url": "https://kawoskop.pl/kawy/podkawa-pl-decaf-meksyk-swiss-water"
+        },
+        {
+          "title": "Allegro - Decaf Meksyk Podkawa (opis i opinie)",
+          "url": "https://allegro.pl/oferta/decaf-meksyk-1000g-podkawa-15784060852"
+        }
+      ],
+      "ratioMin": 14.8,
+      "ratioMax": 15.8,
+      "ratioRecommended": 15.3,
+      "tempMin": 84,
+      "tempMax": 88,
+      "tempRecommended": 86,
+      "grindMinUm": 820,
+      "grindMaxUm": 980,
+      "grindRecommendedUm": 900,
+      "pourProfile": "single_pour",
+      "checklistExtras": [
+        "Nalewaj wodę bardzo spokojnym, niskim strumieniem i zrezygnuj z kręcenia dripperem (swirl), ponieważ ziarno po procesie Swiss Water łatwo zatyka filtr drobnym pyłem.",
+        "Kawa jest bardzo świeża (data pakowania 01.12.2026) — zastosuj dłuższy blooming (45 s) i rozważ dodatkowe kilka dni odgazowania dla gładszego smaku.",
+        "Nie podnoś temperatury powyżej 88 °C; ciemniejszy kolor ziarna jest naturalny dla dekofeinizacji wodnej, ale zbyt gorąca woda szybko uwydatni popiołową gorycz."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 15.3,
+        "exactWater": null,
+        "tempC": 86,
+        "grindUm": 900,
+        "profile": "single_pour",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "c-1797013469238",
+      "scope": "shared",
+      "metaUpdatedAt": 1797013845236,
+      "bagUpdatedAt": 1797177475026,
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": "2026-11-26",
+      "bagGrams": 250,
+      "remainingGrams": 191,
+      "bagColor": "auto",
+      "bagLabelStyle": "classic",
+      "shelfOrder": null,
+      "createdAt": 1797013469238,
+      "name": "Dark Moon",
+      "roaster": "Podkawa",
+      "origin": "Rwanda / Brazylia / Uganda",
+      "process": "Niepodana",
+      "variety": null,
+      "altitude": null,
+      "scaScore": null,
+      "roastLevel": "dark",
+      "roastLabel": "Ciemne (Italian Roast / pod espresso)",
+      "tastingNotes": [
+        "rodzynki",
+        "bakalie",
+        "przyprawy orientalne",
+        "przyprawy piernikowe"
+      ],
+      "caffeineMgPerGram": 15.2,
+      "caffeineMgPer15g": 228,
+      "strategySummary": "Bardzo ciemne palenie Italian Roast z 40% robusty ma wysoką porowatość, szybko uwalnia gorycz i generuje dużo pyłu. Niska temperatura, grube mielenie, krótkie ratio oraz jedno spokojne zalanie wyciągną słodycz bakalii i przypraw bez popiołowego finiszu.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Zweryfikowano na oficjalnej karcie produktu palarni Podkawa (kategoria Espresso) oraz w sklepach internetowych (MyTable, Allegro). Potwierdzono skład 60% Arabica (Afryka/Rwanda, Brazylia) / 40% Robusta (Uganda), ciemne palenie Italian Roast oraz profil smakowy; obróbka nie jest podawana. Data 2026-11-26 odczytana z tylnej etykiety jako data pakowania/numer partii.",
+      "sources": [
+        {
+          "title": "Podkawa - Dark Moon",
+          "url": "https://podkawa.pl/produkt/dark-moon/"
+        },
+        {
+          "title": "MyTable.shop - Kawa ziarnista PODKAWA Dark Moon",
+          "url": "https://mytable.shop/produkt/kawa-podkawa-dark-moon-100g/"
+        },
+        {
+          "title": "Allegro - Dark Moon 250g Podkawa Stajnia Kawy",
+          "url": "https://allegro.pl/produkt/kawa-ziarnista-podkawa-dark-moon-mieszanka-nieokreslona-250-g-1b312269-91d9-45cc-b23b-3832df489061"
+        }
+      ],
+      "ratioMin": 14,
+      "ratioMax": 15,
+      "ratioRecommended": 14.5,
+      "tempMin": 84,
+      "tempMax": 87,
+      "tempRecommended": 85,
+      "grindMinUm": 860,
+      "grindMaxUm": 1000,
+      "grindRecommendedUm": 920,
+      "pourProfile": "single_pour",
+      "checklistExtras": [
+        "Unikaj kręcenia dripperem (swirl) i mieszania — kruche, ciemno palone ziarna z 40% robusty produkują dużo pyłu i łatwo zatykają filtr.",
+        "Wykonaj krótki, łagodny blooming (ok. 30 s w 85 °C), a następnie pojedyncze, wolne zalanie środkiem stożka, by ograniczyć nadekstrakcję.",
+        "Jeśli napar wyjdzie zbyt ciężki lub gorzki, obniż temperaturę do 84 °C albo zastosuj delikatny bypass (15–20 ml czystej wody po zaparzeniu)."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 14.5,
+        "exactWater": null,
+        "tempC": 85,
+        "grindUm": 920,
+        "profile": "single_pour",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "c-1796557920586",
+      "scope": "shared",
+      "metaUpdatedAt": 1796557920586,
+      "bagUpdatedAt": 1796580791996,
+      "isFavorite": false,
+      "isArchived": true,
+      "roastDate": null,
+      "bagGrams": null,
+      "remainingGrams": null,
+      "bagColor": "auto",
+      "bagLabelStyle": "classic",
+      "shelfOrder": null,
+      "createdAt": 1796557920586,
+      "name": "Przelewowa Bezkofeinowa",
+      "roaster": "Coffee & Sons",
+      "origin": "Gwatemala, Meksyk",
+      "process": "Swiss Water (Natural)",
+      "variety": null,
+      "altitude": null,
+      "scaScore": null,
+      "roastLevel": "light",
+      "roastLabel": "Jasne (pod przelew)",
+      "tastingNotes": [
+        "czekolada",
+        "orzechy",
+        "słodkie owoce",
+        "delikatne cytrusy"
+      ],
+      "caffeineMgPerGram": 0.3,
+      "caffeineMgPer15g": 5,
+      "strategySummary": "Dekofeinizacja Swiss Water w połączeniu z obróbką naturalną czyni ziarno kruchym, bardzo rozpuszczalnym i podatnym na pylenie. Niższa temperatura, grubsze mielenie oraz dwa spokojne zalania wydobędą czekoladowo-orzechową słodycz bez zatykania filtra.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Zweryfikowano w katalogach i bazach ofertowych (ŚwieżoWypalana na podstawie opisu coffeeandsons.pl, MyCoffeeHub, Kawoskop, TrustMate) oraz skonfrontowano z etykietą: mieszanka 100% Arabiki z Gwatemali i Meksyku, obróbka naturalna, dekofeinizacja Swiss Water, palenie pod przelew.",
+      "sources": [
+        {
+          "title": "Coffee & Sons Przelewowa Bezkofeinowa – profil i pochodzenie (ŚwieżoWypa",
+          "url": "https://swiezowypalana.pl/kawa-podobna-do/coffee-sons-przelewowa-bezkofeinowa"
+        },
+        {
+          "title": "Coffee & Sons – katalog kaw (MyCoffeeHub)",
+          "url": "https://mycoffeehub.eu/palarnie/coffee-sons"
+        },
+        {
+          "title": "Coffee & Sons – oferta i przeznaczenie kaw (Kawoskop)",
+          "url": "https://kawoskop.pl/palarnie/coffee-sons"
+        },
+        {
+          "title": "Kawa ziarnista Przelewowa Bezkofeinowa 250 g – opinie (TrustMate)",
+          "url": "https://trustmate.io/p/coffeeandsons-pl/product/306/kawa-ziarnista-przelewowa-bezkofeinowa-waga-250-g-rodzaj-zmielenia-ziarna-niezmielona"
+        }
+      ],
+      "ratioMin": 15,
+      "ratioMax": 16.2,
+      "ratioRecommended": 15.6,
+      "tempMin": 88,
+      "tempMax": 91,
+      "tempRecommended": 89,
+      "grindMinUm": 700,
+      "grindMaxUm": 860,
+      "grindRecommendedUm": 780,
+      "pourProfile": "two_pours",
+      "checklistExtras": [
+        "Ziarna bezkofeinowe Swiss Water produkują znacznie więcej pyłu — unikaj kręcenia dripperem (swirl) po bloomingu, aby nie wydłużyć spływu.",
+        "Trzymaj temperaturę wody w okolicy 89 °C (poniżej 91 °C) i zmiel grubiej niż dla standardowych jasnych przelewów, by uniknąć pustej goryczy.",
+        "Lej spokojnym, niskim strumieniem, celując w łączny czas parzenia ok. 2:15–2:45."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 15.6,
+        "exactWater": null,
+        "tempC": 89,
+        "grindUm": 780,
+        "profile": "two_pours",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "c-1796490194808",
+      "scope": "shared",
+      "metaUpdatedAt": 1796490194808,
+      "bagUpdatedAt": 1796580780670,
+      "isFavorite": false,
+      "isArchived": true,
+      "roastDate": null,
+      "bagGrams": null,
+      "remainingGrams": null,
+      "bagColor": "auto",
+      "bagLabelStyle": "classic",
+      "shelfOrder": null,
+      "createdAt": 1796490194808,
+      "name": "For a Good Ride Espresso (Edycja 2026)",
+      "roaster": "Coffee & Sons",
+      "origin": "Brazylia",
+      "process": "Natural",
+      "variety": null,
+      "altitude": null,
+      "scaScore": null,
+      "roastLevel": "medium",
+      "roastLabel": "Średnie (pod espresso)",
+      "tastingNotes": [
+        "krówka",
+        "karmel",
+        "prażone orzechy",
+        "wanilia"
+      ],
+      "caffeineMgPerGram": 10.5,
+      "caffeineMgPer15g": 158,
+      "strategySummary": "Średnio palony natural z Brazylii pod espresso ma wysoką rozpuszczalność i produkuje więcej pyłu. Obniżona temperatura (88 °C), grubsze mielenie, krótsze ratio i dwa spokojne zalania wydobędą słodycz krówki, karmelu i wanilii bez goryczy.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Potwierdzono w oficjalnym komunikacie prasowym Coffee & Sons (7. edycja 2026) na aboutmarketing.pl oraz w zapowiedzi na mycoffeehub.pl (Brazylia, obróbka naturalna, profil pod espresso o nutach krówki, karmelu, prażonych orzechów i wanilii).",
+      "sources": [
+        {
+          "title": "aboutmarketing.pl - Coffee & Sons wraca z projektem For a Good Ride (202",
+          "url": "https://aboutmarketing.pl/coffee-sons-wraca-z-projektem-for-a-good-ride/"
+        },
+        {
+          "title": "MyCoffeeHub.pl - Coffee & Sons: For a Good Ride 7. edycja",
+          "url": "https://mycoffeehub.pl/nowosci"
+        },
+        {
+          "title": "TrustMate - Kawa ziarnista For A Good Ride Espresso (Coffee & Sons)",
+          "url": "https://trustmate.io/p/coffeeandsons-pl/product/391/kawa-ziarnista-for-a-good-ride-espresso-waga-1-kg"
+        }
+      ],
+      "ratioMin": 14.8,
+      "ratioMax": 15.8,
+      "ratioRecommended": 15.2,
+      "tempMin": 86,
+      "tempMax": 90,
+      "tempRecommended": 88,
+      "grindMinUm": 760,
+      "grindMaxUm": 920,
+      "grindRecommendedUm": 840,
+      "pourProfile": "two_pours",
+      "checklistExtras": [
+        "Po bloomingu unikaj mocnego mieszania i kręcenia dripperem, aby drobny pył ze średniego palenia nie zatkał filtra.",
+        "Nie przekraczaj 90 °C i zakończ parzenie przy krótszym ratio (ok. 1:15,2), by w końcówce nie wyciągnąć palonej goryczki.",
+        "Celuj w całkowity czas parzenia ok. 2:15–2:35; jeśli napar wyjdzie zbyt ciężki, zwiększ grubość mielenia."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 15.2,
+        "exactWater": null,
+        "tempC": 88,
+        "grindUm": 840,
+        "profile": "two_pours",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
     }
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797177492916
+  "updatedAt": 1797178050406
 }
