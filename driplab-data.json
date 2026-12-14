@@ -32,6 +32,34 @@
       "activeCoffeeId": "c-1797013469238",
       "logs": [
         {
+          "id": "1797278493703",
+          "createdAt": 1797273008415,
+          "coffeeId": "c-1797013469238",
+          "coffeeName": "Dark Moon",
+          "roaster": "Podkawa",
+          "date": "14.12, 19:30",
+          "dose": 20,
+          "water": 300,
+          "ratio": 15,
+          "temp": 85,
+          "grindUm": 940,
+          "grinderClicks": "22 kl. C3S",
+          "pourProfile": "single_pour",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 300,
+          "brewTimeSec": 173,
+          "plannedTimeSec": 130,
+          "caffeineMg": 304,
+          "sharePct": 100,
+          "rating": 5,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:48 (plan 0:35) · Zalanie ciągłe: 0:57 (plan 0:55) · Przelanie: 1:08 (plan 0:40) · Dolej mleko: 0:14 (plan 0:15)"
+        },
+        {
           "id": "1797272379566",
           "createdAt": 1797178643263,
           "coffeeId": "c-1795442811163",
@@ -755,7 +783,7 @@
         }
       ],
       "lastBrew": {
-        "id": "1797273008416",
+        "id": "1797278493703",
         "finishedAt": 1797273008415,
         "coffeeId": "c-1797013469238",
         "coffeeName": "Dark Moon",
@@ -764,20 +792,20 @@
         "water": 300,
         "ratio": 15,
         "temp": 85,
-        "grindUm": 920,
+        "grindUm": 940,
         "grinderClicks": "22 kl. C3S",
         "pourProfile": "single_pour",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": null,
+        "kg79Clicks": 15,
         "brewTimeSec": 173,
         "plannedTimeSec": 130,
         "caffeineMg": 304,
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:48 (plan 0:35) · Zalanie ciągłe: 0:57 (plan 0:55) · Przelanie: 1:08 (plan 0:40) · Dolej mleko: 0:14 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1797278493703"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1011,7 +1039,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797278481773
+      "updatedAt": 1797278493712
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1419,12 +1447,12 @@
       "id": "c-1797013469238",
       "scope": "shared",
       "metaUpdatedAt": 1797013845236,
-      "bagUpdatedAt": 1797177475026,
+      "bagUpdatedAt": 1797278493711,
       "isFavorite": false,
       "isArchived": false,
       "roastDate": "2026-11-26",
       "bagGrams": 250,
-      "remainingGrams": 191,
+      "remainingGrams": 171,
       "bagColor": "auto",
       "bagLabelStyle": "classic",
       "shelfOrder": null,
@@ -2108,5 +2136,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797278481773
+  "updatedAt": 1797278493712
 }
