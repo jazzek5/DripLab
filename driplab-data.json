@@ -995,7 +995,7 @@
             "dose": 20,
             "ratio": 15,
             "exactWater": null,
-            "tempC": 85,
+            "tempC": 87,
             "grindUm": 920,
             "profile": "single_pour",
             "grinder": "",
@@ -1020,7 +1020,7 @@
           },
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1797272785912
+          "updatedAt": 1797360569326
         }
       },
       "deletedLogIds": {
@@ -1039,7 +1039,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797278493712
+      "updatedAt": 1797360570765
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2136,5 +2136,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797278493712
+  "updatedAt": 1797360570765
 }
