@@ -1112,7 +1112,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797445854054
+      "updatedAt": 1797446167472
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1519,13 +1519,13 @@
       "schemaVersion": 1,
       "id": "c-1797445803094",
       "scope": "shared",
-      "metaUpdatedAt": 1797445803094,
-      "bagUpdatedAt": 1797445803094,
+      "metaUpdatedAt": 1797446167468,
+      "bagUpdatedAt": 1797446167468,
       "isFavorite": false,
       "isArchived": false,
       "roastDate": null,
-      "bagGrams": null,
-      "remainingGrams": null,
+      "bagGrams": 400,
+      "remainingGrams": 400,
       "bagColor": "auto",
       "bagLabelStyle": "classic",
       "shelfOrder": null,
@@ -2291,5 +2291,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797445854054
+  "updatedAt": 1797446167472
 }
