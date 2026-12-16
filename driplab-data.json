@@ -839,29 +839,29 @@
         }
       ],
       "lastBrew": {
-        "id": "1797432024339",
-        "finishedAt": 1797431707711,
-        "coffeeId": "c-1797013469238",
-        "coffeeName": "Dark Moon",
-        "roaster": "Podkawa",
-        "dose": 20,
+        "id": "1797446486679",
+        "finishedAt": 1797446486671,
+        "coffeeId": "c-1797445803094",
+        "coffeeName": "Caffè Crema Kolumbia i Brazylia",
+        "roaster": "Bellarom (Lidl)",
+        "dose": 19.5,
         "water": 300,
-        "ratio": 15,
-        "temp": 87,
-        "grindUm": 940,
-        "grinderClicks": "22 kl. C3S",
-        "pourProfile": "single_pour",
+        "ratio": 15.4,
+        "temp": 90,
+        "grindUm": 830,
+        "grinderClicks": "19 kl. C3S",
+        "pourProfile": "two_pours",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": 15,
-        "brewTimeSec": 209,
-        "plannedTimeSec": 130,
-        "caffeineMg": 304,
+        "kg79Clicks": null,
+        "brewTimeSec": 176,
+        "plannedTimeSec": 150,
+        "caffeineMg": 199,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie ciągłe: 1:01 (plan 0:55) · Przelanie: 1:52 (plan 0:40) · Dolej mleko: 0:18 (plan 0:15)",
-        "savedLogId": "1797432024339"
+        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:41 (plan 0:40) · Zalanie 2: 0:58 (plan 0:35) · Przelanie: 0:41 (plan 0:40) · Dolej mleko: 0:17 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1112,7 +1112,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797446254294
+      "updatedAt": 1797446486679
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2291,5 +2291,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797446254294
+  "updatedAt": 1797446486679
 }
