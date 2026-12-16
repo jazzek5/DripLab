@@ -29,7 +29,7 @@
         "caffeineDailyLimit": 400,
         "bedtime": "23:00"
       },
-      "activeCoffeeId": "c-1797013469238",
+      "activeCoffeeId": "c-1797445803094",
       "logs": [
         {
           "id": "1797432024339",
@@ -1077,6 +1077,23 @@
           "suggestedFix": null,
           "isFavorite": false,
           "updatedAt": 1797360569326
+        },
+        "c-1797445803094": {
+          "params": {
+            "dose": 18,
+            "ratio": 15.3,
+            "exactWater": null,
+            "tempC": 88,
+            "grindUm": 830,
+            "profile": "two_pours",
+            "grinder": "",
+            "milkType": "none",
+            "milkMl": 0
+          },
+          "dialedIn": null,
+          "suggestedFix": null,
+          "isFavorite": false,
+          "updatedAt": 1797445803095
         }
       },
       "deletedLogIds": {
@@ -1095,7 +1112,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797432024348
+      "updatedAt": 1797445803095
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1498,6 +1515,88 @@
     }
   ],
   "sharedCoffees": [
+    {
+      "schemaVersion": 1,
+      "id": "c-1797445803094",
+      "scope": "shared",
+      "metaUpdatedAt": 1797445803094,
+      "bagUpdatedAt": 1797445803094,
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": null,
+      "bagGrams": null,
+      "remainingGrams": null,
+      "bagColor": "auto",
+      "bagLabelStyle": "classic",
+      "shelfOrder": null,
+      "createdAt": 1797445803094,
+      "name": "Caffè Crema Kolumbia i Brazylia",
+      "roaster": "Bellarom (Lidl)",
+      "origin": "Kolumbia, Brazylia",
+      "process": "Niepodana",
+      "variety": null,
+      "altitude": null,
+      "scaScore": null,
+      "roastLevel": "medium",
+      "roastLabel": "Średnie (pod ekspres automatyczny / Caffè Crema)",
+      "tastingNotes": [
+        "mleczna czekolada",
+        "orzechy laskowe",
+        "karmel",
+        "delikatne cytrusy"
+      ],
+      "caffeineMgPerGram": 10.2,
+      "caffeineMgPer15g": 153,
+      "strategySummary": "Ziarna wypalone średnio pod ekspres automatyczny są bardziej kruche i rozpuszczalne niż kawa specialty pod przelew. Niższa temperatura (88 °C), grubsze mielenie i dwa spokojne zalania ograniczą migrację pyłu i wydobędą czekoladowo-orzechową słodycz bez goryczy.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Potwierdzono na stronach Lidl, w karcie produktu sklepu CafeOptum oraz w teście kaw dyskontowych Craftbe. Mimo łagodnego oznaczenia intensywności 2/5 na paczce jest to średnie palenie przemysłowe pod ekspres automatyczny; producent nie podaje obróbki, odmiany, wysokości upraw ani daty palenia.",
+      "sources": [
+        {
+          "title": "Lidl.pl — Bellarom (informacje o marce i palarni Bon Presso)",
+          "url": "https://www.lidl.pl/c/bellarom/s10011832"
+        },
+        {
+          "title": "CafeOptum — Bellarom Caffè Crema Colombia & Brazil 400 g",
+          "url": "https://cafeoptum.com.ua/ua/p2829270678-original-kofe-zernah.html"
+        },
+        {
+          "title": "Craftbe — Kawa z Lidla i Biedronki do ekspresu (test palenia Bellarom)",
+          "url": "https://craftbe.pl/wiedza/kawa-z-lidla-i-biedronki-do-ekspresu/"
+        },
+        {
+          "title": "Lidl.pl — Wykaz produktów (nr 139598 Bellarom Caffè Crema Kolumbia i Bra",
+          "url": "https://www.lidl.pl/static/assets/Lista-1000-produktow-TANIEJ-925044.pdf"
+        }
+      ],
+      "ratioMin": 14.8,
+      "ratioMax": 15.8,
+      "ratioRecommended": 15.3,
+      "tempMin": 86,
+      "tempMax": 90,
+      "tempRecommended": 88,
+      "grindMinUm": 760,
+      "grindMaxUm": 900,
+      "grindRecommendedUm": 830,
+      "pourProfile": "two_pours",
+      "checklistExtras": [
+        "Zrezygnuj z energicznego kręcenia dripperem (swirl), aby drobny pył ze średnio palonych ziaren nie zatkał filtra.",
+        "Celuj w krótki całkowity czas parzenia (ok. 2:15–2:40) — przeciąganie końcówki łatwo wprowadza cierpkość.",
+        "Jeśli w naparze pojawi się wytrawna gorycz, w kolejnym parzeniu zejdź z temperaturą do 86 °C lub zmiel o 40–50 µm grubiej."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 15.3,
+        "exactWater": null,
+        "tempC": 88,
+        "grindUm": 830,
+        "profile": "two_pours",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
     {
       "schemaVersion": 1,
       "id": "c-1797013469238",
@@ -2192,5 +2291,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797432024348
+  "updatedAt": 1797445803095
 }
