@@ -867,29 +867,29 @@
         }
       ],
       "lastBrew": {
-        "id": "1797535356454",
-        "finishedAt": 1797446486671,
+        "id": "1797536120605",
+        "finishedAt": 1797536120604,
         "coffeeId": "c-1797445803094",
         "coffeeName": "Caffè Crema Kolumbia i Brazylia",
         "roaster": "Bellarom (Lidl)",
         "dose": 19.5,
         "water": 300,
         "ratio": 15.4,
-        "temp": 90,
+        "temp": 89,
         "grindUm": 820,
         "grinderClicks": "19 kl. C3S",
         "pourProfile": "two_pours",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": 15,
-        "brewTimeSec": 176,
+        "kg79Clicks": null,
+        "brewTimeSec": 171,
         "plannedTimeSec": 150,
         "caffeineMg": 199,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:41 (plan 0:40) · Zalanie 2: 0:58 (plan 0:35) · Przelanie: 0:41 (plan 0:40) · Dolej mleko: 0:17 (plan 0:15)",
-        "savedLogId": "1797535356454"
+        "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie 1: 0:47 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 0:50 (plan 0:40) · Dolej mleko: 0:16 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1140,7 +1140,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1797535827692
+      "updatedAt": 1797536120606
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2319,5 +2319,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797535827692
+  "updatedAt": 1797536120606
 }
