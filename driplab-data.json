@@ -1567,7 +1567,7 @@
           },
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1797178114886
+          "updatedAt": 1797782686083
         },
         "c-1796557920586": {
           "params": {
@@ -1619,11 +1619,28 @@
           "suggestedFix": null,
           "isFavorite": false,
           "updatedAt": 1797101879282
+        },
+        "c-1797445803094": {
+          "params": {
+            "dose": 18,
+            "ratio": 15.3,
+            "exactWater": null,
+            "tempC": 88,
+            "grindUm": 830,
+            "profile": "two_pours",
+            "grinder": "",
+            "milkType": "none",
+            "milkMl": 0
+          },
+          "dialedIn": null,
+          "suggestedFix": null,
+          "isFavorite": false,
+          "updatedAt": 1797782588852
         }
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1797178114706
+      "updatedAt": 1797782685742
     }
   ],
   "sharedCoffees": [
@@ -2403,5 +2420,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797782585553
+  "updatedAt": 1797782685742
 }
