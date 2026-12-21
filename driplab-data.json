@@ -1254,6 +1254,34 @@
       "activeCoffeeId": "c-1796407985956",
       "logs": [
         {
+          "id": "1797875464232",
+          "createdAt": 1797783136336,
+          "coffeeId": "c-1796407985956",
+          "coffeeName": "DECAF Meksyk Swiss Water",
+          "roaster": "Podkawa",
+          "date": "20.12, 17:12",
+          "dose": 14,
+          "water": 250,
+          "ratio": 17.9,
+          "temp": 88,
+          "grindUm": 940,
+          "grinderClicks": "22 kl. C3S",
+          "pourProfile": "two_pours",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 250,
+          "brewTimeSec": 252,
+          "plannedTimeSec": 150,
+          "caffeineMg": 3,
+          "sharePct": 100,
+          "rating": 5,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:38 (plan 0:35) · Przelanie: 2:17 (plan 0:40) · Dolej mleko: 0:29 (plan 0:15)"
+        },
+        {
           "id": "1797178092337",
           "createdAt": 1797178050405,
           "coffeeId": "c-1796407985956",
@@ -1396,7 +1424,7 @@
       ],
       "caffeineExtras": [],
       "lastBrew": {
-        "id": "1797783136337",
+        "id": "1797875464232",
         "finishedAt": 1797783136336,
         "coffeeId": "c-1796407985956",
         "coffeeName": "DECAF Meksyk Swiss Water",
@@ -1411,14 +1439,14 @@
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 250,
-        "kg79Clicks": null,
+        "kg79Clicks": 15,
         "brewTimeSec": 252,
         "plannedTimeSec": 150,
         "caffeineMg": 3,
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:38 (plan 0:35) · Przelanie: 2:17 (plan 0:40) · Dolej mleko: 0:29 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1797875464232"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1640,7 +1668,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1797783156560
+      "updatedAt": 1797875464241
     }
   ],
   "sharedCoffees": [
@@ -1969,12 +1997,12 @@
       "id": "c-1796407985956",
       "scope": "shared",
       "metaUpdatedAt": 1796419729605,
-      "bagUpdatedAt": 1797178092338,
+      "bagUpdatedAt": 1797875464240,
       "isFavorite": false,
       "isArchived": false,
       "roastDate": "2026-12-01",
       "bagGrams": 250,
-      "remainingGrams": 222,
+      "remainingGrams": 208,
       "bagColor": "auto",
       "bagLabelStyle": "classic",
       "shelfOrder": null,
@@ -2420,5 +2448,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1797783156560
+  "updatedAt": 1797875464241
 }
