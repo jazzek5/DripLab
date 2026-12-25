@@ -29,7 +29,7 @@
         "caffeineDailyLimit": 400,
         "bedtime": "23:00"
       },
-      "activeCoffeeId": "c-1797445803094",
+      "activeCoffeeId": "c-1798198927243",
       "logs": [
         {
           "id": "1798198909110",
@@ -1290,6 +1290,23 @@
           "suggestedFix": null,
           "isFavorite": false,
           "updatedAt": 1797619381357
+        },
+        "c-1798198927243": {
+          "params": {
+            "dose": 18,
+            "ratio": 15.3,
+            "exactWater": null,
+            "tempC": 89,
+            "grindUm": 830,
+            "profile": "two_pours",
+            "grinder": "",
+            "milkType": "none",
+            "milkMl": 0
+          },
+          "dialedIn": null,
+          "suggestedFix": null,
+          "isFavorite": false,
+          "updatedAt": 1798198927246
         }
       },
       "deletedLogIds": {
@@ -1308,7 +1325,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798198909111
+      "updatedAt": 1798198927246
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1756,6 +1773,79 @@
     }
   ],
   "sharedCoffees": [
+    {
+      "schemaVersion": 1,
+      "id": "c-1798198927243",
+      "scope": "shared",
+      "metaUpdatedAt": 1798198927243,
+      "bagUpdatedAt": 1798198927243,
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": null,
+      "bagGrams": null,
+      "remainingGrams": null,
+      "bagColor": "auto",
+      "bagLabelStyle": "classic",
+      "shelfOrder": null,
+      "createdAt": 1798198927243,
+      "name": "Szykowny Borsuk",
+      "roaster": "CRAFTBE",
+      "origin": "Brazylia, São Rafael",
+      "process": "Natural",
+      "variety": "Bourbon",
+      "altitude": "1100-1500 m n.p.m.",
+      "scaScore": 83,
+      "roastLevel": "medium",
+      "roastLabel": "Średnie (pod espresso / uniwersalne)",
+      "tastingNotes": [
+        "mleczna czekolada",
+        "wiśnia",
+        "orzech laskowy"
+      ],
+      "caffeineMgPerGram": 10.5,
+      "caffeineMgPer15g": 158,
+      "strategySummary": "Średnio palony brazylijski Natural (profilowany głównie pod ekspresy) jest porowaty i szybko oddaje gorycz. Niższa temperatura (89 °C), grubsze mielenie i dwa spokojne zalania podbiją czekoladowo-orzechową słodycz oraz delikatną nutę wiśni.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Potwierdzono na oficjalnych kartach produktu palarni CRAFTBE (250 g i 1 kg) oraz w zweryfikowanych opiniach klientów (TrustMate/Allegro). Kawa to brazylijski single origin (83 pkt SCA) wypalony średnio (medium) głównie pod ekspresy automatyczne i ciśnieniowe, z pozytywnymi opiniami także przy delikatnym parzeniu w dripie.",
+      "sources": [
+        {
+          "title": "CRAFTBE – Szykowny Borsuk (karta produktu 250 g)",
+          "url": "https://craftbe.pl/kawa/szykowny-borsuk/ziarnista-250g/"
+        },
+        {
+          "title": "CRAFTBE – Szykowny Borsuk (pełna specyfikacja i opinie)",
+          "url": "https://craftbe.pl/kawa/szykowny-borsuk/"
+        }
+      ],
+      "ratioMin": 14.8,
+      "ratioMax": 15.8,
+      "ratioRecommended": 15.3,
+      "tempMin": 87,
+      "tempMax": 90,
+      "tempRecommended": 89,
+      "grindMinUm": 760,
+      "grindMaxUm": 900,
+      "grindRecommendedUm": 830,
+      "pourProfile": "two_pours",
+      "checklistExtras": [
+        "Zmiel wyraźnie grubiej niż do jasnych ziaren pod przelew i ogranicz kręcenie dripperem, aby pył z obróbki Natural nie zatkał filtra.",
+        "Nie przekraczaj 90 °C — wyższa temperatura szybko stłumi wiśniowy akcent i wyciągnie cierpkość ze średniego wypału.",
+        "Sprawdź datę palenia na odwrocie lub dnie opakowania; świeże ziarno pod espresso warto odgazować min. 5–7 dni przed parzeniem w V60."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 15.3,
+        "exactWater": null,
+        "tempC": 89,
+        "grindUm": 830,
+        "profile": "two_pours",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
     {
       "schemaVersion": 1,
       "id": "c-1797445803094",
@@ -2532,5 +2622,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798198909111
+  "updatedAt": 1798198927246
 }
