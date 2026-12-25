@@ -1063,29 +1063,29 @@
         }
       ],
       "lastBrew": {
-        "id": "1798220092457",
-        "finishedAt": 1798206241403,
+        "id": "1798220535042",
+        "finishedAt": 1798220535041,
         "coffeeId": "c-1798198927243",
         "coffeeName": "Szykowny Borsuk",
         "roaster": "CRAFTBE",
-        "dose": 19,
-        "water": 300,
-        "ratio": 15.8,
+        "dose": 18,
+        "water": 280,
+        "ratio": 15.6,
         "temp": 89,
         "grindUm": 860,
         "grinderClicks": "20 kl. C3S",
         "pourProfile": "two_pours",
         "milkType": "cow",
         "milkMl": 100,
-        "plannedWater": 300,
-        "kg79Clicks": 15,
-        "brewTimeSec": 184,
+        "plannedWater": 280,
+        "kg79Clicks": null,
+        "brewTimeSec": 164,
         "plannedTimeSec": 150,
-        "caffeineMg": 200,
+        "caffeineMg": 189,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:48 (plan 0:40) · Zalanie 2: 0:38 (plan 0:35) · Przelanie: 1:02 (plan 0:40) · Dolej mleko: 0:31 (plan 0:15)",
-        "savedLogId": "1798220092457"
+        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:41 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 0:51 (plan 0:40) · Dolej mleko: 0:18 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1353,7 +1353,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798220107724
+      "updatedAt": 1798220535043
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2650,5 +2650,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798220107724
+  "updatedAt": 1798220535043
 }
