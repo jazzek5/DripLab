@@ -32,6 +32,34 @@
       "activeCoffeeId": "c-1797445803094",
       "logs": [
         {
+          "id": "1798198909110",
+          "createdAt": 1798036949655,
+          "coffeeId": "c-1797445803094",
+          "coffeeName": "Caffè Crema Kolumbia i Brazylia",
+          "roaster": "Bellarom (Lidl)",
+          "date": "23.12, 15:42",
+          "dose": 19.5,
+          "water": 300,
+          "ratio": 15.4,
+          "temp": 89,
+          "grindUm": 860,
+          "grinderClicks": "20 kl. C3S",
+          "pourProfile": "two_pours",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 300,
+          "brewTimeSec": 162,
+          "plannedTimeSec": 150,
+          "caffeineMg": 199,
+          "sharePct": 100,
+          "rating": 4,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:53 (plan 0:40) · Zalanie 2: 0:53 (plan 0:35) · Przelanie: 0:21 (plan 0:40) · Dolej mleko: 0:17 (plan 0:15)"
+        },
+        {
           "id": "1798036690130",
           "createdAt": 1797962166505,
           "coffeeId": "c-1797445803094",
@@ -1007,7 +1035,7 @@
         }
       ],
       "lastBrew": {
-        "id": "1798036949674",
+        "id": "1798198909110",
         "finishedAt": 1798036949655,
         "coffeeId": "c-1797445803094",
         "coffeeName": "Caffè Crema Kolumbia i Brazylia",
@@ -1022,14 +1050,14 @@
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": null,
+        "kg79Clicks": 15,
         "brewTimeSec": 162,
         "plannedTimeSec": 150,
         "caffeineMg": 199,
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:53 (plan 0:40) · Zalanie 2: 0:53 (plan 0:35) · Przelanie: 0:21 (plan 0:40) · Dolej mleko: 0:17 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1798198909110"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1280,7 +1308,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798037013100
+      "updatedAt": 1798198909111
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1733,12 +1761,12 @@
       "id": "c-1797445803094",
       "scope": "shared",
       "metaUpdatedAt": 1797446167468,
-      "bagUpdatedAt": 1798036690132,
+      "bagUpdatedAt": 1798198909111,
       "isFavorite": false,
       "isArchived": false,
       "roastDate": null,
       "bagGrams": 400,
-      "remainingGrams": 283,
+      "remainingGrams": 263.5,
       "bagColor": "auto",
       "bagLabelStyle": "classic",
       "shelfOrder": null,
@@ -2504,5 +2532,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798037013100
+  "updatedAt": 1798198909111
 }
