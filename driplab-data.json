@@ -29,7 +29,7 @@
         "caffeineDailyLimit": 400,
         "bedtime": "23:00"
       },
-      "activeCoffeeId": "c-1798198927243",
+      "activeCoffeeId": "c-1798289688346",
       "logs": [
         {
           "id": "1798289673181",
@@ -1363,6 +1363,23 @@
           "suggestedFix": null,
           "isFavorite": false,
           "updatedAt": 1798220661442
+        },
+        "c-1798289688346": {
+          "params": {
+            "dose": 18,
+            "ratio": 14.5,
+            "exactWater": null,
+            "tempC": 86,
+            "grindUm": 920,
+            "profile": "single_pour",
+            "grinder": "",
+            "milkType": "none",
+            "milkMl": 0
+          },
+          "dialedIn": null,
+          "suggestedFix": null,
+          "isFavorite": false,
+          "updatedAt": 1798289688347
         }
       },
       "deletedLogIds": {
@@ -1381,7 +1398,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798289673184
+      "updatedAt": 1798289688347
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1829,6 +1846,88 @@
     }
   ],
   "sharedCoffees": [
+    {
+      "schemaVersion": 1,
+      "id": "c-1798289688346",
+      "scope": "shared",
+      "metaUpdatedAt": 1798289688346,
+      "bagUpdatedAt": 1798289688346,
+      "isFavorite": false,
+      "isArchived": false,
+      "roastDate": "2026-11-23",
+      "bagGrams": null,
+      "remainingGrams": null,
+      "bagColor": "auto",
+      "bagLabelStyle": "classic",
+      "shelfOrder": null,
+      "createdAt": 1798289688346,
+      "name": "Mieszanka Świąteczna",
+      "roaster": "Coffee & Sons",
+      "origin": "Brazylia",
+      "process": "Natural",
+      "variety": null,
+      "altitude": "800 m n.p.m.",
+      "scaScore": 84,
+      "roastLevel": "dark",
+      "roastLabel": "Ciemne (pod espresso)",
+      "tastingNotes": [
+        "czekolada",
+        "karmel",
+        "kakao",
+        "prażone orzechy"
+      ],
+      "caffeineMgPerGram": 10.2,
+      "caffeineMgPer15g": 153,
+      "strategySummary": "Ciemne palenie pod espresso w połączeniu z obróbką naturalną z niskich upraw w Brazylii daje bardzo wysoką rozpuszczalność i dużo pyłu. Niska temperatura, grube mielenie, krótkie ratio i jedno spokojne zalanie podkreślą czekoladowo-karmelową słodycz bez popiołowej goryczy.",
+      "verificationStatus": "web_verified",
+      "verificationNote": "Potwierdzono w bazach kawowych (Kapuczyna, ŚwieżoWypalana.pl), opiniach TrustMate i publikacji Label Magazine: 100% Arabika z Brazylii (800 m n.p.m., obróbka naturalna, SCA 84, odmiana niepodana). Na etykiecie widnieje profil palenia Espresso, co potwierdza klasyfikacja ciemnego palenia w bazie Kapuczyna.",
+      "sources": [
+        {
+          "title": "Kapuczyna - Kawa ziarnista Mieszanka Świąteczna (Coffee & Sons)",
+          "url": "https://kapuczyna.pl/kawy/coffee_and_sons/kawa-ziarnista-mieszanka-wi-teczna"
+        },
+        {
+          "title": "ŚwieżoWypalana.pl - Coffee and Sons Mieszanka Świąteczna",
+          "url": "https://swiezowypalana.pl/kawa-podobna-do/coffee-and-sons-mieszanka-swiateczna"
+        },
+        {
+          "title": "TrustMate - Coffee & Sons Kawa ziarnista Mieszanka Świąteczna 250 g",
+          "url": "https://trustmate.io/p/coffeeandsons-pl/product/329/kawa-ziarnista-mieszanka-swiateczna-waga-250-g-rodzaj-zmielenia-ziarna-niezmielona"
+        },
+        {
+          "title": "Label Magazine - Święta w filiżance (Coffee & Sons)",
+          "url": "https://label-magazine.com/lifestyle/artykuly/swieta-w-filizance-kawowe-prezenty-z-rodzinnej-palarni-z-bilgoraja"
+        }
+      ],
+      "ratioMin": 14,
+      "ratioMax": 15,
+      "ratioRecommended": 14.5,
+      "tempMin": 84,
+      "tempMax": 87,
+      "tempRecommended": 86,
+      "grindMinUm": 850,
+      "grindMaxUm": 1000,
+      "grindRecommendedUm": 920,
+      "pourProfile": "single_pour",
+      "checklistExtras": [
+        "Zmiel wyraźnie grubiej niż pod jasne przelewy i unikaj mocnego kręcenia dripperem oraz mieszania, aby pył z ciemno palonych ziaren nie zatkał filtra.",
+        "Celuj w krótszy całkowity czas parzenia (ok. 2:00–2:20), ponieważ końcówka ekstrakcji przy paleniu espresso szybko wnosi gorycz.",
+        "Utrzymuj niską temperaturę wody (85–86 °C) i wylewaj strumień blisko lustra wody, żeby nie podbijać agitacji."
+      ],
+      "dialedIn": null,
+      "suggestedFix": null,
+      "params": {
+        "dose": 18,
+        "ratio": 14.5,
+        "exactWater": null,
+        "tempC": 86,
+        "grindUm": 920,
+        "profile": "single_pour",
+        "grinder": "",
+        "milkType": "none",
+        "milkMl": 0
+      }
+    },
     {
       "schemaVersion": 1,
       "id": "c-1798198927243",
@@ -2678,5 +2777,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798289673184
+  "updatedAt": 1798289688347
 }
