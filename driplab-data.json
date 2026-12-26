@@ -1118,7 +1118,31 @@
           "createdAt": 1796039350383
         }
       ],
-      "lastBrew": null,
+      "lastBrew": {
+        "id": "1798303520965",
+        "finishedAt": 1798303520964,
+        "coffeeId": "c-1798289688346",
+        "coffeeName": "Mieszanka Świąteczna",
+        "roaster": "Coffee & Sons",
+        "dose": 13,
+        "water": 400,
+        "ratio": 25,
+        "temp": 87,
+        "grindUm": 920,
+        "grinderClicks": "22 kl. C3S",
+        "pourProfile": "two_pours",
+        "milkType": "cow",
+        "milkMl": 100,
+        "plannedWater": 400,
+        "kg79Clicks": null,
+        "brewTimeSec": 215,
+        "plannedTimeSec": 150,
+        "caffeineMg": 133,
+        "sharePct": 100,
+        "manualMode": true,
+        "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie 1: 0:41 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 1:40 (plan 0:40) · Dolej mleko: 0:31 (plan 0:15)",
+        "savedLogId": null
+      },
       "ownCoffees": [],
       "coffeePrefs": {
         "c-1795894731959": {
@@ -1402,7 +1426,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798303241055
+      "updatedAt": 1798303520965
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2781,5 +2805,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798303241055
+  "updatedAt": 1798303520965
 }
