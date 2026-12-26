@@ -1147,29 +1147,29 @@
         }
       ],
       "lastBrew": {
-        "id": "1798304055147",
-        "finishedAt": 1798303973589,
-        "coffeeId": "c-1798289688346",
-        "coffeeName": "Mieszanka Świąteczna",
+        "id": "1798305052354",
+        "finishedAt": 1798305052352,
+        "coffeeId": "c-1796557920586",
+        "coffeeName": "Przelewowa Bezkofeinowa",
         "roaster": "Coffee & Sons",
-        "dose": 20,
+        "dose": 14,
         "water": 300,
-        "ratio": 15,
-        "temp": 87,
-        "grindUm": 940,
-        "grinderClicks": "22 kl. C3S",
+        "ratio": 21.4,
+        "temp": 89,
+        "grindUm": 860,
+        "grinderClicks": "20 kl. C3S",
         "pourProfile": "two_pours",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": 15,
-        "brewTimeSec": 186,
-        "plannedTimeSec": 150,
-        "caffeineMg": 204,
+        "kg79Clicks": null,
+        "brewTimeSec": 233,
+        "plannedTimeSec": 160,
+        "caffeineMg": 4,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:38 (plan 0:35) · Zalanie 1: 0:46 (plan 0:40) · Zalanie 2: 0:36 (plan 0:35) · Przelanie: 1:06 (plan 0:40) · Dolej mleko: 0:18 (plan 0:15)",
-        "savedLogId": "1798304055147"
+        "manualSplitsSummary": "Blooming: 0:47 (plan 0:45) · Zalanie 1: 0:45 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 1:44 (plan 0:40) · Dolej mleko: 0:15 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1454,7 +1454,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798304381445
+      "updatedAt": 1798305052354
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2867,5 +2867,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798304381445
+  "updatedAt": 1798305052354
 }
