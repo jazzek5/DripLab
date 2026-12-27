@@ -32,6 +32,34 @@
       "activeCoffeeId": "c-1798289688346",
       "logs": [
         {
+          "id": "1798375602636",
+          "createdAt": 1798375119010,
+          "coffeeId": "c-1798289688346",
+          "coffeeName": "Mieszanka Świąteczna",
+          "roaster": "Coffee & Sons",
+          "date": "27.12, 13:38",
+          "dose": 20,
+          "water": 300,
+          "ratio": 15,
+          "temp": 87,
+          "grindUm": 940,
+          "grinderClicks": "22 kl. C3S",
+          "pourProfile": "single_pour",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 300,
+          "brewTimeSec": 174,
+          "plannedTimeSec": 130,
+          "caffeineMg": 204,
+          "sharePct": 100,
+          "rating": 4,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:46 (plan 0:35) · Zalanie ciągłe: 0:58 (plan 0:55) · Przelanie: 1:10 (plan 0:40) · Dolej mleko: 0:27 (plan 0:15)"
+        },
+        {
           "id": "1798304055147",
           "createdAt": 1798303973589,
           "coffeeId": "c-1798289688346",
@@ -1147,7 +1175,7 @@
         }
       ],
       "lastBrew": {
-        "id": "1798375119010",
+        "id": "1798375602636",
         "finishedAt": 1798375119010,
         "coffeeId": "c-1798289688346",
         "coffeeName": "Mieszanka Świąteczna",
@@ -1156,20 +1184,20 @@
         "water": 300,
         "ratio": 15,
         "temp": 87,
-        "grindUm": 920,
+        "grindUm": 940,
         "grinderClicks": "22 kl. C3S",
         "pourProfile": "single_pour",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": null,
+        "kg79Clicks": 15,
         "brewTimeSec": 174,
         "plannedTimeSec": 130,
         "caffeineMg": 204,
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:46 (plan 0:35) · Zalanie ciągłe: 0:58 (plan 0:55) · Przelanie: 1:10 (plan 0:40) · Dolej mleko: 0:27 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1798375602636"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1455,7 +1483,7 @@
         "1798374855168": 1798374880913
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798375599747
+      "updatedAt": 1798375602638
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2896,5 +2924,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798375599747
+  "updatedAt": 1798375602638
 }
