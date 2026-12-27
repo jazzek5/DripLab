@@ -32,6 +32,34 @@
       "activeCoffeeId": "c-1796557920586",
       "logs": [
         {
+          "id": "1798374855168",
+          "createdAt": 1798305052352,
+          "coffeeId": "c-1796557920586",
+          "coffeeName": "Przelewowa Bezkofeinowa",
+          "roaster": "Coffee & Sons",
+          "date": "26.12, 18:10",
+          "dose": 14,
+          "water": 300,
+          "ratio": 21.4,
+          "temp": 89,
+          "grindUm": 860,
+          "grinderClicks": "20 kl. C3S",
+          "pourProfile": "two_pours",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 300,
+          "brewTimeSec": 233,
+          "plannedTimeSec": 160,
+          "caffeineMg": 4,
+          "sharePct": 100,
+          "rating": 5,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:47 (plan 0:45) · Zalanie 1: 0:45 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 1:44 (plan 0:40) · Dolej mleko: 0:15 (plan 0:15)"
+        },
+        {
           "id": "1798304055147",
           "createdAt": 1798303973589,
           "coffeeId": "c-1798289688346",
@@ -1147,7 +1175,7 @@
         }
       ],
       "lastBrew": {
-        "id": "1798305052354",
+        "id": "1798374855168",
         "finishedAt": 1798305052352,
         "coffeeId": "c-1796557920586",
         "coffeeName": "Przelewowa Bezkofeinowa",
@@ -1162,14 +1190,14 @@
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": null,
+        "kg79Clicks": 15,
         "brewTimeSec": 233,
         "plannedTimeSec": 160,
         "caffeineMg": 4,
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:47 (plan 0:45) · Zalanie 1: 0:45 (plan 0:40) · Zalanie 2: 0:37 (plan 0:35) · Przelanie: 1:44 (plan 0:40) · Dolej mleko: 0:15 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1798374855168"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1454,7 +1482,7 @@
         "1796558567527": 1796558578686
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798305052354
+      "updatedAt": 1798374855170
     },
     {
       "id": "p-1795976872885-a6c",
@@ -1932,7 +1960,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1798304019584
+      "updatedAt": 1798305052354
     }
   ],
   "sharedCoffees": [
@@ -2867,5 +2895,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798305052354
+  "updatedAt": 1798374855170
 }
