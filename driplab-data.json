@@ -1711,29 +1711,29 @@
       ],
       "caffeineExtras": [],
       "lastBrew": {
-        "id": "1797875464232",
-        "finishedAt": 1797783136336,
-        "coffeeId": "c-1796407985956",
-        "coffeeName": "DECAF Meksyk Swiss Water",
-        "roaster": "Podkawa",
+        "id": "1798376056287",
+        "finishedAt": 1798376056286,
+        "coffeeId": "c-1795442370251",
+        "coffeeName": "Meksyk Swiss Water",
+        "roaster": "Coffee & Sons",
         "dose": 14,
-        "water": 250,
-        "ratio": 17.9,
-        "temp": 88,
+        "water": 280,
+        "ratio": 20,
+        "temp": 87,
         "grindUm": 940,
         "grinderClicks": "22 kl. C3S",
         "pourProfile": "two_pours",
         "milkType": "cow",
         "milkMl": 100,
-        "plannedWater": 250,
-        "kg79Clicks": 15,
-        "brewTimeSec": 252,
+        "plannedWater": 280,
+        "kg79Clicks": null,
+        "brewTimeSec": 212,
         "plannedTimeSec": 150,
-        "caffeineMg": 3,
+        "caffeineMg": 4,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:42 (plan 0:40) · Zalanie 2: 0:38 (plan 0:35) · Przelanie: 2:17 (plan 0:40) · Dolej mleko: 0:29 (plan 0:15)",
-        "savedLogId": "1797875464232"
+        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie 1: 0:41 (plan 0:40) · Zalanie 2: 0:36 (plan 0:35) · Przelanie: 1:40 (plan 0:40) · Dolej mleko: 0:39 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1989,7 +1989,7 @@
       },
       "deletedLogIds": {},
       "createdAt": 1795976872885,
-      "updatedAt": 1798375745669
+      "updatedAt": 1798376056288
     }
   ],
   "sharedCoffees": [
@@ -2924,5 +2924,5 @@
   ],
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798375745669
+  "updatedAt": 1798376056288
 }
