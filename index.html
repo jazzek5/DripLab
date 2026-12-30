@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- GENERATED FILE — edytuj pliki w src/ i uruchom "node scripts/build.mjs" -->
 <html lang="pl" data-theme="espresso">
 <head>
   <meta charset="UTF-8" />
@@ -14,9 +15,7 @@
   <link id="pwaManifestLink" rel="manifest" />
 
   <!-- Natychmiastowe przywrócenie motywu + pojedyncze źródło logo dla ikony PWA i UI -->
-  <!-- Pasek szybkich akcji Baristy dla paczki na półce -->
-<div id="bagQuickBar" class="bag-quickbar hidden" role="menu" aria-label="Szybkie akcje paczki"></div>
-<script>
+  <script>
     (function () {
       var rib = 'M430 247.5 A8.5 8.5 0 0 1 430 264.5 Q372 296 295 304 A4.2 4.2 0 0 1 301 298.5 Q372 282 430 247.5 Z';
       var ribs = '';
@@ -138,7 +137,6 @@
   --track: #2a384a; --thumb: #edf2f7;
   --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.72);
 }
-
 /* 2. BAZA, RESET, KLASY UŻYTKOWE I WSPÓLNY SYSTEM UI */
 *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -358,7 +356,6 @@ textarea.input { min-height: 0; resize: vertical; }
   text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%;
 }
 .empty-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--accent-bg); border: 1px solid var(--accent-bd); color: var(--accent); display: grid; place-items: center; }
-
 /* 3. GÓRNY PASEK I DOLNA NAWIGACJA */
 .topbar {
   position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; z-index: 40;
@@ -555,7 +552,6 @@ textarea.input { min-height: 0; resize: vertical; }
 }
 .today-bean-chip.active { border-color: var(--accent-bd); background: var(--accent-bg); color: var(--accent); }
 .today-bean-chip:active { transform: scale(0.95); }
-
 /* 4. PÓŁKA I RECEPTURA V60 */
 .coffee-card {
   position: relative; border-width: 1.5px; padding: 10px 11px; display: flex; flex-direction: column; gap: 6px;
@@ -720,7 +716,6 @@ input[type="range"].rng::-moz-range-thumb {
 .val-box.warn { background: var(--warn-bg); border: 1px solid rgba(245, 158, 11, 0.48); color: var(--text); }
 .val-box.ok { background: var(--ai-bg); border: 1px solid var(--ai-bd); color: var(--text); }
 .val-list { margin: 2px 0 0 16px; padding: 0; list-style: disc; display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; }
-
 /* 5. PARZENIE V60 (STRICT ZERO-SCROLL) */
 .brew-locked-dark {
   --bg: #161210; --surface: #201a17; --surface-2: #2a221d; --border: #362c26; --border-2: #4c3e35;
@@ -776,6 +771,9 @@ input[type="range"].rng::-moz-range-thumb {
 .chk-row input[type="checkbox"]:checked { background: var(--ai); border-color: var(--ai); }
 .chk-row input[type="checkbox"]:checked::after { opacity: 1; transform: rotate(42deg) scale(1); }
 .chk-row.done .chk-txt { text-decoration: line-through; color: var(--muted); opacity: 0.78; }
+.chk-grinder-cue { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.3; }
+.chk-grinder-cue.is-match { color: var(--ai); font-weight: 700; }
+.chk-grinder-cue.is-diff { color: var(--accent-2); }
 .prof-dot { display: inline-block; width: 6.5px; height: 6.5px; border-radius: 50%; flex-shrink: 0; }
 .prof-dot.ai { background: var(--ai); }
 .prof-dot.dialed { background: var(--dialed); }
@@ -1113,7 +1111,6 @@ input[type="range"].rng::-moz-range-thumb {
 }
 [data-theme="cappuccino"] .shell:not(.brew-dark-active) .v60-visual { background: #dfd1bf; border-color: #c5b198; }
 [data-theme="cappuccino"] .shell:not(.brew-dark-active) .brew-tip-2l { color: var(--muted); }
-
 /* 6. DZIENNIK, DIAGNOSTYKA, PASKI NARZĘDZI I MODALE */
 .log-params-box {
   padding: 6px 8px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border);
@@ -1358,7 +1355,6 @@ input[type="range"].rng::-moz-range-thumb {
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 .toast-in { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-2); border-radius: 12px; padding: 9px 12px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
-
 /* 7. ANIMACJE I SYSTEM ZWIJANIA */
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 @keyframes viewFade { from { opacity: 0; } to { opacity: 1; } }
@@ -1487,7 +1483,6 @@ input[type="range"].rng::-moz-range-thumb {
 .brew-fab-dock:not(.hidden) .brew-fab-clear:nth-child(2) { animation-delay: 0.04s; }
 #shelfFabDock:not(.hidden), #journalFabDock:not(.hidden), .recipe-fab-dock:not(.hidden) { animation: fabDockIn var(--dur-med) var(--ease-spring) both; }
 .journal-bottom-dock:not(.hidden), .brew-bottom-dock:not(.hidden) { animation: dockSlideUp var(--t-med) both; }
-
 /* 8. POKRĘTŁO MIELENIA, FILIŻANKA SVG I PRESETY FAB */
 .grind-dial-card { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 214px; padding: 0; overflow: visible; }
 .grind-dial-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; z-index: 2; }
@@ -1505,6 +1500,22 @@ input[type="range"].rng::-moz-range-thumb {
 .grind-readout[data-tone="fix"] { border-color: var(--fix-bd); background: color-mix(in srgb, var(--fix) 8%, var(--bg)); }
 .grind-readout[data-tone="warn"] { border-color: color-mix(in srgb, var(--warn) 50%, var(--border)); background: color-mix(in srgb, var(--warn) 6%, var(--bg)); }
 .grind-readout[data-tone="bad"] { border-color: color-mix(in srgb, var(--danger) 50%, var(--border)); background: color-mix(in srgb, var(--danger) 6%, var(--bg)); }
+.grind-mem-box {
+  margin-top: 6px; padding: 8px 10px; border-radius: 11px;
+  border: 1px solid var(--border); background: var(--bg); gap: 4px;
+  transition: border-color var(--t-med), background-color var(--t-med);
+}
+.grind-mem-box.is-match {
+  border-color: var(--ai-bd);
+  background: color-mix(in srgb, var(--ai) 7%, var(--bg));
+}
+.grind-mem-box.is-match #grindMemHeadline { color: var(--ai); }
+.grind-mem-box.is-diff {
+  border-color: var(--accent-bd);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+.grind-mem-edit-btn { padding: 4px 8px; font-size: 11px; min-height: 26px; }
+#grindMemEditor { max-height: 160px; }
 .grind-dial-dock {
   position: relative; width: 142px; flex: 0 0 142px; margin: -4px -25px -4px 0; z-index: 3;
   display: flex; align-items: center; justify-content: flex-end;
@@ -2116,8 +2127,6 @@ input[type="range"].rng::-moz-range-thumb {
     <symbol id="appLogoArt" viewBox="0 0 512 512"><rect width="512" height="512" fill="#18120e"/></symbol>
   </defs>
 </svg>
-<!-- Pasek szybkich akcji Baristy dla paczki na półce -->
-<div id="bagQuickBar" class="bag-quickbar hidden" role="menu" aria-label="Szybkie akcje paczki"></div>
 <script>(function(){var s=document.getElementById('appLogoArt');if(s&&window.__DRIPLAB_LOGO)s.insertAdjacentHTML('beforeend',window.__DRIPLAB_LOGO);})();</script>
 
 <!-- Powiadomienia Toast -->
@@ -3742,7 +3751,6 @@ input[type="range"].rng::-moz-range-thumb {
     }
     return s;
   }
-
   /* 2. STAN APLIKACJI I SZYBKIE HELPERY (Z CACHE DOM) */
   const state = {
     tab: 'today', brewSub: 'chk', journalSub: 'diag', histFilter: 'all',
@@ -3770,6 +3778,8 @@ input[type="range"].rng::-moz-range-thumb {
     swManualFinish: false, swFinishGreeting: '', swExtractionSec: null,
     capturedSec: null, capturedWater: null, capturedMilkMl: null, capturedManualMode: false, capturedManualSplitsSummary: null, capturedBrewedAt: null,
     lastBrew: null,
+    grinderMemory: { c3s: null, kg79: null, um: null },
+    grinderMemEditOpen: false,
     draft: null, addTab: 'json', editingCoffeeId: null, editingLogId: null, parsedImportCoffee: null, duplicateCoffeeId: null,
   };
 
@@ -3936,7 +3946,6 @@ input[type="range"].rng::-moz-range-thumb {
     if (um < 920) return 'Średnio-gruba';
     return 'Gruba sól';
   }
-
   /* 2B. DIAGNOSTYKA KOREKT SMAKOWYCH */
   function isSuggestedFixApplied(c, d = null) {
     const fix = c?.suggestedFix;
@@ -4123,7 +4132,6 @@ input[type="range"].rng::-moz-range-thumb {
       },
     },
   ];
-
   /* 2C. WARSTWA TŁUMACZĄCA MŁYNKÓW (TIMEMORE C3S MAX + DE'LONGHI KG79) + POKRĘTŁO SVG */
   const GRINDER_META = {
     c3s: {
@@ -4326,6 +4334,229 @@ input[type="range"].rng::-moz-range-thumb {
     };
   }
 
+  // Pamięć fizycznej pozycji kliknięć młynka (współdzielona między profilami ze wspólną półką)
+  function isSharedGrinderScope() {
+    return Boolean(getActiveProfile()?.useSharedShelf !== false);
+  }
+
+  function extractGrindFromBrew(brew, mode = getGrinderMode()) {
+    const baseUm = clamp(Math.round((Number(brew?.grindUm) || 700) / 10) * 10, ...LIMITS.grindUm);
+    if (mode === 'c3s') {
+      const m = parseManualC3sClicks(brew?.grinderClicks);
+      const clicks = clamp(m !== null ? m : mapUmToC3s(baseUm, c3sOff()).clicks, ...LIMITS.c3sClicks);
+      return { clicks, grindUm: c3sClicksToUm(clicks, c3sOff()), label: formatC3sShort(clicks) };
+    }
+    if (mode === 'kg79') {
+      const rawKg = brew?.kg79Clicks != null && Number.isFinite(Number(brew.kg79Clicks))
+        ? clamp(Math.round(Number(brew.kg79Clicks)), ...LIMITS.kg79Clicks)
+        : parseManualKg79Clicks(brew?.grinderClicks);
+      const clicks = clamp(rawKg !== null ? rawKg : mapUmToKg79(baseUm, kgOff()).clicks, ...LIMITS.kg79Clicks);
+      return { clicks, grindUm: kg79ClicksToUm(clicks, kgOff()), label: formatKg79Short(clicks) };
+    }
+    return { clicks: null, grindUm: baseUm, label: `${baseUm} µm` };
+  }
+
+  function recordGrinderMemoryFromBrew(brew, { source = 'brew', mode = getGrinderMode(), force = false, profileId = null, profileName = null } = {}) {
+    if (!brew || !['c3s', 'kg79', 'um'].includes(mode)) return null;
+    if (!state.grinderMemory || typeof state.grinderMemory !== 'object') {
+      state.grinderMemory = { c3s: null, kg79: null, um: null };
+    }
+    const ts = Number(brew.finishedAt ?? brew.createdAt) || Date.now();
+    const prev = state.grinderMemory[mode];
+    if (!force && prev && (Number(prev.updatedAt) || 0) > ts) return prev;
+    const ap = getActiveProfile();
+    const { clicks, grindUm, label } = extractGrindFromBrew(brew, mode);
+    const entry = normGrinderMemEntry({
+      mode,
+      clicks,
+      grindUm,
+      label,
+      updatedAt: ts,
+      source,
+      coffeeId: brew.coffeeId || null,
+      coffeeName: brew.coffeeName || null,
+      profileId: profileId ?? ap?.id ?? null,
+      profileName: profileName ?? ap?.name ?? null,
+    }, mode);
+    state.grinderMemory[mode] = entry;
+    return entry;
+  }
+
+  function setManualGrinderMemory(val, mode = getGrinderMode()) {
+    if (!['c3s', 'kg79', 'um'].includes(mode)) return null;
+    if (!state.grinderMemory || typeof state.grinderMemory !== 'object') {
+      state.grinderMemory = { c3s: null, kg79: null, um: null };
+    }
+    let clicks = null, grindUm = 700, label = '700 µm';
+    if (mode === 'c3s') {
+      clicks = clamp(Math.round(Number(val) || LIMITS.c3sClicks[0]), ...LIMITS.c3sClicks);
+      grindUm = c3sClicksToUm(clicks, c3sOff());
+      label = formatC3sShort(clicks);
+    } else if (mode === 'kg79') {
+      clicks = clamp(Math.round(Number(val) || 0), ...LIMITS.kg79Clicks);
+      grindUm = kg79ClicksToUm(clicks, kgOff());
+      label = formatKg79Short(clicks);
+    } else {
+      grindUm = clamp(Math.round((Number(val) || 700) / 10) * 10, ...LIMITS.grindUm);
+      label = `${grindUm} µm`;
+    }
+    const ap = getActiveProfile();
+    const entry = normGrinderMemEntry({
+      mode,
+      clicks,
+      grindUm,
+      label,
+      updatedAt: Date.now(),
+      source: 'manual',
+      coffeeId: null,
+      coffeeName: null,
+      profileId: ap?.id || null,
+      profileName: ap?.name || null,
+    }, mode);
+    state.grinderMemory[mode] = entry;
+    state.dirty.today = true;
+    state.dirty.brew = true;
+    return entry;
+  }
+
+  function findLatestBrewAcrossScope() {
+    let best = null;
+    const consider = (brew, rawTs, profileId, profileName, source) => {
+      if (!brew) return;
+      const ts = Number(rawTs) || 0;
+      if (ts <= 0) return;
+      if (!best || ts > best.ts) best = { brew, ts, profileId: profileId || null, profileName: profileName || null, source };
+    };
+    const ap = getActiveProfile();
+    consider(state.lastBrew, state.lastBrew?.finishedAt, ap?.id, ap?.name, 'brew');
+    if (Array.isArray(state.logs) && state.logs.length) {
+      let topLog = state.logs[0];
+      for (let i = 1; i < state.logs.length; i++) {
+        if ((Number(state.logs[i].createdAt) || 0) > (Number(topLog.createdAt) || 0)) topLog = state.logs[i];
+      }
+      consider(topLog, topLog?.createdAt, ap?.id, ap?.name, 'log');
+    }
+    if (isSharedGrinderScope() && Array.isArray(state.profiles)) {
+      state.profiles.forEach((p) => {
+        if (!p || p.id === state.activeProfileId || p.useSharedShelf === false) return;
+        consider(p.lastBrew, p.lastBrew?.finishedAt, p.id, p.name, 'brew');
+        if (Array.isArray(p.logs) && p.logs.length) {
+          let topLog = p.logs[0];
+          for (let i = 1; i < p.logs.length; i++) {
+            if ((Number(p.logs[i].createdAt) || 0) > (Number(topLog.createdAt) || 0)) topLog = p.logs[i];
+          }
+          consider(topLog, topLog?.createdAt, p.id, p.name, 'log');
+        }
+      });
+    }
+    return best;
+  }
+
+  function buildGrinderMemFromCandidate(cand, mode = getGrinderMode()) {
+    if (!cand?.brew) return null;
+    const { clicks, grindUm, label } = extractGrindFromBrew(cand.brew, mode);
+    return normGrinderMemEntry({
+      mode,
+      clicks,
+      grindUm,
+      label,
+      updatedAt: cand.ts,
+      source: cand.source,
+      coffeeId: cand.brew.coffeeId || null,
+      coffeeName: cand.brew.coffeeName || null,
+      profileId: cand.profileId,
+      profileName: cand.profileName,
+    }, mode);
+  }
+
+  function resetGrinderMemoryToLastBrew(mode = getGrinderMode()) {
+    if (!['c3s', 'kg79', 'um'].includes(mode)) return null;
+    if (!state.grinderMemory || typeof state.grinderMemory !== 'object') {
+      state.grinderMemory = { c3s: null, kg79: null, um: null };
+    }
+    const latest = findLatestBrewAcrossScope();
+    if (!latest) {
+      state.grinderMemory[mode] = null;
+      return null;
+    }
+    const entry = buildGrinderMemFromCandidate(latest, mode);
+    state.grinderMemory[mode] = entry;
+    state.dirty.today = true;
+    state.dirty.brew = true;
+    return entry;
+  }
+
+  function resolveCurrentGrinderPosition(mode = getGrinderMode()) {
+    if (!['c3s', 'kg79', 'um'].includes(mode)) return null;
+    const stored = state.grinderMemory?.[mode] ? normGrinderMemEntry(state.grinderMemory[mode], mode) : null;
+    const latest = findLatestBrewAcrossScope();
+    if (stored) {
+      if (stored.source === 'manual' && (!latest || stored.updatedAt >= latest.ts)) return stored;
+      if (latest && latest.ts > stored.updatedAt) return buildGrinderMemFromCandidate(latest, mode);
+      return stored;
+    }
+    if (latest) return buildGrinderMemFromCandidate(latest, mode);
+    return null;
+  }
+
+  function getGrinderDelta(coffee, mode = getGrinderMode()) {
+    if (!coffee || !['c3s', 'kg79', 'um'].includes(mode)) return null;
+    const current = resolveCurrentGrinderPosition(mode);
+    if (!current) return null;
+
+    let targetClicks = null, targetUm = Math.round(coffee.params.grindUm), diff = 0;
+    let direction = 'same', actionText = '', shortBadge = '✓ Ustawiony', isMatch = false;
+
+    if (mode === 'c3s') {
+      targetClicks = getActiveC3sInfo(coffee).clicks;
+      diff = targetClicks - current.clicks;
+      isMatch = diff === 0;
+      const abs = Math.abs(diff);
+      direction = diff > 0 ? 'coarser' : diff < 0 ? 'finer' : 'same';
+      actionText = isMatch
+        ? `Młynek już ustawiony (${formatC3sShort(targetClicks)})`
+        : diff > 0
+          ? `+${abs} ${clickWord(abs)} grubiej (odkręć)`
+          : `−${abs} ${clickWord(abs)} drobniej (dokręć)`;
+      shortBadge = isMatch ? '✓ Ustawiony' : diff > 0 ? `+${abs} grubiej` : `−${abs} drobniej`;
+    } else if (mode === 'kg79') {
+      targetClicks = getActiveKg79Info(coffee).clicks;
+      diff = targetClicks - current.clicks;
+      isMatch = diff === 0;
+      const abs = Math.abs(diff);
+      direction = diff > 0 ? 'finer' : diff < 0 ? 'coarser' : 'same';
+      actionText = isMatch
+        ? `Młynek już ustawiony (${compactClicksText(formatKg79Short(targetClicks))})`
+        : diff > 0
+          ? `+${abs} ${clickWord(abs)} drobniej (FINE)`
+          : `−${abs} ${clickWord(abs)} grubiej (COARSE)`;
+      shortBadge = isMatch ? '✓ Ustawiony' : diff > 0 ? `+${abs} FINE` : `−${abs} COARSE`;
+    } else {
+      const cUm = Math.round(current.grindUm);
+      diff = targetUm - cUm;
+      isMatch = diff === 0;
+      const abs = Math.abs(diff);
+      direction = diff > 0 ? 'coarser' : diff < 0 ? 'finer' : 'same';
+      actionText = isMatch
+        ? `Młynek już ustawiony (${targetUm} µm)`
+        : diff > 0
+          ? `+${abs} µm grubiej`
+          : `−${abs} µm drobniej`;
+      shortBadge = isMatch ? '✓ Ustawiony' : diff > 0 ? `+${abs} µm grubiej` : `−${abs} µm drobniej`;
+    }
+
+    const otherProf = Boolean(state.profiles?.length >= 2 && current.profileId && current.profileId !== state.activeProfileId);
+    const whenTxt = formatRelativeBrewTime(current.updatedAt);
+    const contextText = current.source === 'manual'
+      ? ['Skorygowano ręcznie', otherProf ? current.profileName : null, whenTxt].filter(Boolean).join(' · ')
+      : [current.coffeeName ? `Ostatnio: ${current.coffeeName}` : 'Ostatnie parzenie', otherProf ? current.profileName : null, whenTxt].filter(Boolean).join(' · ');
+
+    return {
+      mode, current, targetClicks, targetUm, delta: diff,
+      isMatch, direction, actionText, shortBadge, contextText,
+    };
+  }
+
   function dialArcPath(degA, degB, r) {
     const p1 = dialPolar(degA, r), p2 = dialPolar(degB, r);
     return `M ${p1.x} ${p1.y} A ${r} ${r} 0 0 ${degB < degA ? 0 : 1} ${p2.x} ${p2.y}`;
@@ -4383,6 +4614,7 @@ input[type="range"].rng::-moz-range-thumb {
         <g id="dialAiPin"><line stroke="var(--ai)" stroke-width="2.4" stroke-linecap="round"/><circle r="2.2" fill="var(--ai)"/></g>
         <g id="dialDlPin" display="none"><line stroke="var(--dialed)" stroke-width="2.4" stroke-linecap="round"/><circle r="2.3" fill="var(--dialed)"/></g>
         <g id="dialFxPin" display="none"><line stroke="var(--fix)" stroke-width="2.4" stroke-linecap="round"/><circle r="2.3" fill="var(--fix)"/></g>
+        <g id="dialMemPin" display="none"><line stroke="var(--text)" stroke-width="2" stroke-linecap="round" opacity="0.72"/><circle r="2.2" fill="var(--bg)" stroke="var(--text)" stroke-width="1.4" opacity="0.85"/></g>
 
         <g id="dialRotor" class="dial-rotor">
           <circle cx="${DIAL_GEO.CX}" cy="${DIAL_GEO.CY}" r="${DIAL_GEO.R - 1}" fill="var(--surface-2)"/>
@@ -4412,7 +4644,7 @@ input[type="range"].rng::-moz-range-thumb {
       svg: host.firstElementChild,
       lblTop: $('dialLblTop'), lblMid: $('dialLblMid'), lblBot: $('dialLblBot'),
       rotor: $('dialRotor'), activeArc: $('dialActiveArc'), band: $('dialBandArc'),
-      aiPin: $('dialAiPin'), dlPin: $('dialDlPin'), fxPin: $('dialFxPin'),
+      aiPin: $('dialAiPin'), dlPin: $('dialDlPin'), fxPin: $('dialFxPin'), memPin: $('dialMemPin'),
       ticks: $('dialTicks'), tickNums: $('dialTickNums'),
       pointer: $('dialPointer'), knob: $('dialKnob'),
       topVal: $('dialTopVal'), subVal: $('dialSubVal'),
@@ -4445,11 +4677,12 @@ input[type="range"].rng::-moz-range-thumb {
     const mode = getGrinderMode();
     const off = mode === 'c3s' ? c3sOff() : kgOff();
     const dialColor = TONE_COLOR[tone] || 'var(--accent)';
-    const sig = `${c.id}|${mode}|${off}|${tone}|${p.grindUm}|${p.grinder}|${c.grindMinUm}|${c.grindMaxUm}|${c.grindRecommendedUm}|${dl?.grindUm ?? ''}|${dl?.grinderClicks ?? ''}|${fix?.grindUm ?? ''}|${fix?.grinder ?? ''}`;
+    const memPos = resolveCurrentGrinderPosition(mode);
+    const sig = `${c.id}|${mode}|${off}|${tone}|${p.grindUm}|${p.grinder}|${c.grindMinUm}|${c.grindMaxUm}|${c.grindRecommendedUm}|${dl?.grindUm ?? ''}|${dl?.grinderClicks ?? ''}|${fix?.grindUm ?? ''}|${fix?.grinder ?? ''}|${memPos?.clicks ?? memPos?.grindUm ?? ''}`;
     if (ui.lastSig === sig) return;
     ui.lastSig = sig;
 
-    let curNorm, bandStartNorm, bandEndNorm, aiNorm, dlNorm = null, fixNorm = null, activeTick = -1, ariaVal = Math.round(p.grindUm);
+    let curNorm, bandStartNorm, bandEndNorm, aiNorm, dlNorm = null, fixNorm = null, memNorm = null, activeTick = -1, ariaVal = Math.round(p.grindUm);
     if (mode === 'c3s') {
       const c3s = getActiveC3sInfo(c);
       const toNorm = (cl) => clamp((30 - cl) / 24, 0, 1);
@@ -4467,6 +4700,7 @@ input[type="range"].rng::-moz-range-thumb {
       if (fix && (fix.grindUm !== null || fix.grinder)) {
         fixNorm = toNorm(resolveGrindState(c, fix.grindUm, fix.grinder).clicks);
       }
+      if (memPos && memPos.clicks !== c3s.clicks) memNorm = toNorm(memPos.clicks);
       ui.topVal.textContent = String(c3s.clicks);
       ui.subVal.textContent = 'C3S KL.';
     } else if (mode === 'kg79') {
@@ -4485,6 +4719,7 @@ input[type="range"].rng::-moz-range-thumb {
       if (fix && (fix.grindUm !== null || fix.grinder)) {
         fixNorm = clamp(resolveGrindState(c, fix.grindUm, fix.grinder).clicks / 15, 0, 1);
       }
+      if (memPos && memPos.clicks !== kg.clicks) memNorm = clamp(memPos.clicks / 15, 0, 1);
       ui.topVal.textContent = String(kg.clicks);
       ui.subVal.textContent = clickWord(kg.clicks).toUpperCase();
     } else {
@@ -4494,6 +4729,7 @@ input[type="range"].rng::-moz-range-thumb {
       aiNorm = clamp((1050 - c.grindRecommendedUm) / 600, 0, 1);
       if (dl) dlNorm = clamp((1050 - dl.grindUm) / 600, 0, 1);
       if (fix && fix.grindUm !== null) fixNorm = clamp((1050 - fix.grindUm) / 600, 0, 1);
+      if (memPos && Math.round(memPos.grindUm) !== Math.round(p.grindUm)) memNorm = clamp((1050 - memPos.grindUm) / 600, 0, 1);
       ui.topVal.textContent = String(Math.round(p.grindUm));
       ui.subVal.textContent = 'µm';
     }
@@ -4555,6 +4791,7 @@ input[type="range"].rng::-moz-range-thumb {
     setDialMarker(ui.aiPin, aiNorm);
     setDialMarker(ui.dlPin, dlNorm);
     setDialMarker(ui.fxPin, fixNorm);
+    setDialMarker(ui.memPin, memNorm);
 
     // Pozycja strefy dotykowej zsynchronizowana z wklęsłym uchwytem palca (r = 61)
     const pKnob = dialPolar(aCur, 61);
@@ -4570,7 +4807,6 @@ input[type="range"].rng::-moz-range-thumb {
       dock.setAttribute('aria-valuenow', String(ariaVal));
     }
   }
-
   /* 2D. NORMALIZACJA DANYCH */
   function normRoast(raw) {
     const s = String(raw || '').toLowerCase();
@@ -4806,6 +5042,51 @@ input[type="range"].rng::-moz-range-thumb {
       fixResult: (raw.fixResult === 'helped' || raw.fixResult === 'not_helped') ? raw.fixResult : null,
       manualMode: Boolean(raw.manualMode),
       manualSplitsSummary: normNullableStr(raw.manualSplitsSummary),
+    };
+  }
+
+  function normGrinderMemEntry(raw, expectedMode = null) {
+    if (!raw || typeof raw !== 'object') return null;
+    const mode = ['c3s', 'kg79', 'um'].includes(raw.mode)
+      ? raw.mode
+      : (['c3s', 'kg79', 'um'].includes(expectedMode) ? expectedMode : null);
+    if (!mode) return null;
+    const updatedAt = Number(raw.updatedAt) || 0;
+    if (updatedAt <= 0) return null;
+    const grindUm = clamp(Math.round((Number(raw.grindUm) || 700) / 10) * 10, ...LIMITS.grindUm);
+    let clicks = null;
+    if (mode === 'c3s' || mode === 'kg79') {
+      const lim = mode === 'c3s' ? LIMITS.c3sClicks : LIMITS.kg79Clicks;
+      if (raw.clicks != null && Number.isFinite(Number(raw.clicks))) {
+        clicks = clamp(Math.round(Number(raw.clicks)), ...lim);
+      } else {
+        const parsed = parseManualActiveClicks(raw.label, mode);
+        clicks = parsed !== null ? parsed : mapUmToActiveMode(grindUm, mode).clicks;
+      }
+    }
+    const rawLabel = String(raw.label || '').trim();
+    const label = rawLabel || (clicks !== null ? formatModeClicks(clicks, mode) : `${grindUm} µm`);
+    const source = ['brew', 'log', 'manual'].includes(raw.source) ? raw.source : 'brew';
+    return {
+      mode,
+      clicks,
+      grindUm,
+      label,
+      updatedAt,
+      source,
+      coffeeId: normNullableStr(raw.coffeeId),
+      coffeeName: normNullableStr(raw.coffeeName),
+      profileId: normNullableStr(raw.profileId),
+      profileName: normNullableStr(raw.profileName),
+    };
+  }
+
+  function normGrinderMemory(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    return {
+      c3s: normGrinderMemEntry(src.c3s, 'c3s'),
+      kg79: normGrinderMemEntry(src.kg79, 'kg79'),
+      um: normGrinderMemEntry(src.um, 'um'),
     };
   }
 
@@ -5113,8 +5394,11 @@ input[type="range"].rng::-moz-range-thumb {
       manualSplitsSummary: splitsSum || null,
       savedLogId: overrides.savedLogId ?? null,
     });
+    recordGrinderMemoryFromBrew(state.lastBrew, { source: 'brew', mode: gMode });
     state.dirty.journal = true;
     state.dirty.today = true;
+    state.dirty.recipe = true;
+    state.dirty.brew = true;
     syncPendingBrewBadges();
     persistState();
     return state.lastBrew;
@@ -5306,7 +5590,6 @@ input[type="range"].rng::-moz-range-thumb {
       milkType, milkMl: milkType !== 'none' ? clamp(src.milkMl || 60, ...LIMITS.milk) : 0,
     });
   }
-
   /* 2E. WSPÓLNA LOGIKA ZWĘŻANYCH PASKÓW NARZĘDZI */
   const TOOLBAR_CONFIGS = {
     shelf: {
@@ -5414,7 +5697,6 @@ input[type="range"].rng::-moz-range-thumb {
     if (lockMs > 0) toolbarLocks[key] = Date.now() + lockMs;
     syncToolbarLayout(key);
   }
-
   /* 3. MOTYWY, TOASTY, DŹWIĘK WEB AUDIO I WAKE LOCK */
   function applyTheme(themeId, save = true) {
     const t = THEME_MAP[themeId] || THEME_MAP.espresso;
@@ -5590,7 +5872,6 @@ input[type="range"].rng::-moz-range-thumb {
       wakeLockPending = false;
     }
   }
-
   /* 4. SYNCHRONIZACJA Z GITHUB I LOCALSTORAGE */
   let ghCfg = { repo: '', path: 'driplab-data.json', token: '', branch: '' };
   let ghFileSha = null, ghBusy = false, ghSyncTimer = null;
@@ -5900,6 +6181,7 @@ input[type="range"].rng::-moz-range-thumb {
         method: 'V60',
         profiles,
         sharedCoffees,
+        grinderMemory: normGrinderMemory(d.grinderMemory),
         deletedSharedCoffeeIds,
         deletedProfileIds,
         updatedAt: Number(d.updatedAt) || Math.max(...profiles.map((p) => p.updatedAt || 0), now),
@@ -5940,6 +6222,7 @@ input[type="range"].rng::-moz-range-thumb {
       method: 'V60',
       profiles: [prof],
       sharedCoffees,
+      grinderMemory: normGrinderMemory(d?.grinderMemory),
       deletedSharedCoffeeIds: {},
       deletedProfileIds: {},
       updatedAt: ts,
@@ -6092,12 +6375,21 @@ input[type="range"].rng::-moz-range-thumb {
       }));
     });
 
+    const grinderMemory = { c3s: null, kg79: null, um: null };
+    ['c3s', 'kg79', 'um'].forEach((k) => {
+      const a = loc.grinderMemory?.[k] || null;
+      const b = rem.grinderMemory?.[k] || null;
+      if (a && b) grinderMemory[k] = deepClone((b.updatedAt || 0) >= (a.updatedAt || 0) ? b : a);
+      else grinderMemory[k] = deepClone(a || b || null);
+    });
+
     if (!mergedProfiles.length) mergedProfiles.push(createDefaultProfile());
     return {
       schemaVersion: 2,
       method: 'V60',
       profiles: mergedProfiles,
       sharedCoffees,
+      grinderMemory,
       deletedSharedCoffeeIds: pruneTombstones(delShared, 90),
       deletedProfileIds: pruneTombstones(delProfs, 90),
       updatedAt: Math.max(loc.updatedAt || 0, rem.updatedAt || 0, Date.now()),
@@ -6111,6 +6403,7 @@ input[type="range"].rng::-moz-range-thumb {
       method: 'V60',
       profiles: state.profiles,
       sharedCoffees: state.sharedCoffees,
+      grinderMemory: normGrinderMemory(state.grinderMemory),
       deletedSharedCoffeeIds: pruneTombstones(state.deletedSharedCoffeeIds, 90),
       deletedProfileIds: pruneTombstones(state.deletedProfileIds, 90),
       updatedAt: state.updatedAt,
@@ -6122,6 +6415,7 @@ input[type="range"].rng::-moz-range-thumb {
     const store = normalizeStorePayload(d);
     state.profiles = store.profiles;
     state.sharedCoffees = store.sharedCoffees;
+    state.grinderMemory = normGrinderMemory(store.grinderMemory);
     state.deletedSharedCoffeeIds = store.deletedSharedCoffeeIds;
     state.deletedProfileIds = store.deletedProfileIds;
 
@@ -6169,7 +6463,6 @@ input[type="range"].rng::-moz-range-thumb {
     if (isGhConfigured()) { await ghPullNow(false); return; }
     setCloudBadge('local');
   }
-
   /* 5. SMART PASTE PARSER I WALIDATOR PROFILU JSON */
   function extractCoffeeJson(raw) {
     const text = String(raw || '').trim();
@@ -6261,7 +6554,6 @@ input[type="range"].rng::-moz-range-thumb {
     });
     return errors.length ? { ok: false, errors } : { ok: true, coffee: normCoffee(obj) };
   }
-
   /* 6. BUDOWA STATYCZNYCH KONTROLEK */
   let profileGridItems = [];
   function buildStaticControls() {
@@ -6383,6 +6675,32 @@ input[type="range"].rng::-moz-range-thumb {
           <div id="grindDialSvgHost"></div>
           <div id="grindDialTouch" class="grind-dial-touchzone"></div>
         </div>
+      </div>
+      <div id="grindMemBox" class="grind-mem-box col-xs hidden">
+        <div class="row gap6 ai-c">
+          <div class="min0 f1 col-xs gap1">
+            <div class="wrap gap5 ai-c">
+              <span id="grindMemHeadline" class="fs11 fw8 lh12"></span>
+            </div>
+            <span id="grindMemMeta" class="sub-xs trunc"></span>
+          </div>
+          <button id="btnGrindMemEdit" type="button" class="btn btn-ghost btn-sm f0 grind-mem-edit-btn" aria-expanded="false" aria-controls="grindMemEditor" title="Skoryguj aktualną pozycję młynka">Zmień</button>
+        </div>
+        <div id="grindMemEditor" class="fold-box is-collapsed col-xs gap6" aria-hidden="true">
+          <div class="hr"></div>
+          <div class="row gap6 ai-c">
+            <span class="sub-xs fw7 nw">Faktycznie na młynku:</span>
+            <div class="wrap gap5 ai-c f0">
+              <button id="btnGrindMemMinus" type="button" class="btn-icon btn-icon-sm br9" aria-label="Grubiej (młynek)">−</button>
+              <strong id="grindMemVal" class="mono fs12 fw8 ta-c" style="min-width:68px"></strong>
+              <button id="btnGrindMemPlus" type="button" class="btn-icon btn-icon-sm br9" aria-label="Drobniej (młynek)">+</button>
+            </div>
+          </div>
+          <div class="wrap gap6">
+            <button id="btnGrindMemMatchTarget" type="button" class="btn btn-sec btn-sm f1">✓ Ustawiłem jak receptura</button>
+            <button id="btnGrindMemReset" type="button" class="btn btn-ghost btn-sm f0" title="Przywróć z ostatniego parzenia">↺ Z ostatniego</button>
+          </div>
+        </div>
       </div>` : `
       ${i > 0 ? '<div class="hr"></div>' : ''}
       <div class="col-xs">
@@ -6436,7 +6754,6 @@ input[type="range"].rng::-moz-range-thumb {
       r.cls ? `<div class="${r.cls}">${r.fields.map(renderManualField).join('')}</div>` : renderManualField(r.fields[0])
     ).join('');
   }
-
   /* 7. HARMONOGRAM V60 (Z MEMOIZACJĄ) + STOPER ZERO-SCROLL */
   let stagesCacheKey = '', stagesCacheVal = null;
   function getV60Stages(c) {
@@ -6832,7 +7149,6 @@ input[type="range"].rng::-moz-range-thumb {
     }
     renderStopwatch(true);
   }
-
   /* 8. RENDERERY ZAKŁADEK (LAZY + BEZ O(N*M)) */
   function getVerBadgeInfo(c) {
     if (c.verificationStatus === 'web_verified') {
@@ -7396,7 +7712,6 @@ input[type="range"].rng::-moz-range-thumb {
     if (state.histFilter === nextFilter) return;
     animateListFlip($('historyList'), '.log-card[data-log-id]', 'data-log-id', () => { state.histFilter = nextFilter; renderJournal(); }, { fadeRemoved: true });
   }
-
   function renderRecipeBagStock(c) {
     const box = $('recBagBox');
     if (!box || !c) return;
@@ -7861,6 +8176,31 @@ input[type="range"].rng::-moz-range-thumb {
 
         $('btnDialMinus').disabled = c3sOn ? gInfo.clicks >= LIMITS.c3sClicks[1] : kgOn ? gInfo.clicks <= 0 : val >= 1050;
         $('btnDialPlus').disabled = c3sOn ? gInfo.clicks <= LIMITS.c3sClicks[0] : kgOn ? gInfo.clicks >= 15 : val <= 450;
+
+        const memBox = $('grindMemBox');
+        const memDelta = getGrinderDelta(c, gMode);
+        show(memBox, Boolean(memDelta));
+        if (memBox && memDelta) {
+          memBox.classList.toggle('is-match', memDelta.isMatch);
+          memBox.classList.toggle('is-diff', !memDelta.isMatch);
+          const curLbl = compactClicksText(memDelta.current.label);
+          $('grindMemHeadline').innerHTML = memDelta.isMatch
+            ? `${ICONS.gear} ✓ Młynek już ustawiony (<span class="mono">${esc(curLbl)}</span>)`
+            : `${ICONS.gear} Na młynku: <span class="mono">${esc(curLbl)}</span> → <span class="c-acc2 mono">${esc(memDelta.actionText)}</span>`;
+          $('grindMemMeta').textContent = memDelta.contextText;
+          $('grindMemVal').textContent = curLbl;
+          const editBtn = $('btnGrindMemEdit');
+          if (editBtn) {
+            editBtn.textContent = state.grinderMemEditOpen ? 'Gotowe' : 'Zmień';
+            editBtn.setAttribute('aria-expanded', String(Boolean(state.grinderMemEditOpen)));
+          }
+          setFoldOpen('grindMemEditor', Boolean(state.grinderMemEditOpen));
+          show('btnGrindMemMatchTarget', !memDelta.isMatch);
+          show('btnGrindMemReset', memDelta.current.source === 'manual' && Boolean(findLatestBrewAcrossScope()));
+          $('btnGrindMemMinus').disabled = c3sOn ? memDelta.current.clicks >= LIMITS.c3sClicks[1] : kgOn ? memDelta.current.clicks <= 0 : memDelta.current.grindUm >= LIMITS.grindUm[1];
+          $('btnGrindMemPlus').disabled = c3sOn ? memDelta.current.clicks <= LIMITS.c3sClicks[0] : kgOn ? memDelta.current.clicks >= LIMITS.kg79Clicks[1] : memDelta.current.grindUm <= LIMITS.grindUm[0];
+        }
+
         renderGrindDialSvg(c, gTone);
         return;
       }
@@ -7963,6 +8303,12 @@ input[type="range"].rng::-moz-range-thumb {
     const gInfo = getActiveGrinderInfo(c, gMode);
     const effGrinder = getEffectiveGrinderDisplay(c);
     const clk = effGrinder ? ` · <strong class="mono c-acc2">${esc(c3sOn && gInfo ? gInfo.headline : effGrinder)}</strong>` : '';
+    const memDelta = getGrinderDelta(c, gMode);
+    const memHint = memDelta
+      ? (memDelta.isMatch
+        ? `<span class="chk-grinder-cue is-match">✓ Młynek już ustawiony (${esc(compactClicksText(memDelta.current.label))})</span>`
+        : `<span class="chk-grinder-cue is-diff">↻ Przekręć <strong class="mono">${esc(memDelta.actionText)}</strong> <span class="c-mut">(było: ${esc(compactClicksText(memDelta.current.label))}${memDelta.current.coffeeName ? ` · ${esc(memDelta.current.coffeeName)}` : ''})</span></span>`)
+      : '';
     const kgSafety = kgOn
       ? ` <span class="sub-xs db mt2">${ICONS.shield} Reguluj pokrętło przy wyłączonym silniku i pustych żarnach.</span>`
       : c3sOn
@@ -7989,7 +8335,7 @@ input[type="range"].rng::-moz-range-thumb {
     const items = [
       { id: 'w', html: `Podgrzej miękką wodę (min. ${water + 100} ml) do <strong class="mono c-acc2">${p.tempC}°C</strong>.` },
       { id: 'd', html: `Odważ <strong class="mono">${fmtDose(p.dose)} g</strong> ziaren pod <strong class="mono">${water} ml</strong> wody (1:${p.ratio.toFixed(1)}).` },
-      { id: 'g', html: `Zmiel na <strong class="mono">${p.grindUm} µm</strong> (${grindLabel(p.grindUm)})${clk}.${kgSafety}` },
+      { id: 'g', html: `Zmiel na <strong class="mono">${p.grindUm} µm</strong> (${grindLabel(p.grindUm)})${clk}.${memHint}${kgSafety}` },
       { id: 'f', html: `Przelej filtr <strong>V60</strong> gorącą wodą, wylej ją z serwera, wsyp kawę i wyzeruj (<strong class="mono c-acc2">TARE</strong>).` },
       ...(milkOn ? [{ id: 'm', milk: true, html: `Przygotuj ok. <strong class="mono milk-step-accent">${p.milkMl} ml</strong> mleka — podgrzej lub spień w trakcie przelania, aby dolać je po zdjęciu V60.` }] : []),
     ];
@@ -8107,7 +8453,6 @@ input[type="range"].rng::-moz-range-thumb {
     if (manualSyncBtn) manualSyncBtn.innerHTML = `${svgIco(ghActive ? 'icoReset' : 'icoCheck', 13)} ${ghActive ? 'Synchronizuj' : 'Zapisz lokalnie'}`;
     show('btnPullGhNow', ghActive); show('btnClearGhSync', ghActive);
   }
-
   function getPlannedExtractionSec(c) {
     if (!c) return 0;
     const stages = getV60Stages(c);
@@ -9130,7 +9475,6 @@ input[type="range"].rng::-moz-range-thumb {
     <circle cx="90" cy="90" r="11" stroke-width="0.8" opacity="0.45"/>
     ${Array.from({ length: 12 }, (_, i) => `<path d="M90 16 Q124 40 102 79" stroke-width="1.35" transform="rotate(${i * 30} 90 90)"/>`).join('')}
   </svg>`;
-
   function buildTodayRitualSvg(coffee) {
     const milky = Boolean(coffee && hasMilk(coffee.params));
     const rl = coffee?.roastLevel || 'medium';
@@ -9275,7 +9619,13 @@ input[type="range"].rng::-moz-range-thumb {
         const caff = state.settings.caffeineEnabled ? estimateBrewCaffeine(c, p.dose, 100) : null;
         const caffPart = caff ? ` · ${ICONS.bolt} ${caff.estimated ? '≈' : '~'}${caff.mg}mg` : '';
         const line1 = `${fmtDose(p.dose)}g / ${water}ml (1:${p.ratio.toFixed(1)}) · ${p.tempC}°C${caffPart}`;
-        const line2 = `${gr ? `${ICONS.gear} ${esc(compactClicksText(gr))} (${p.grindUm}µm)` : `${p.grindUm} µm`} · ${esc(getProfileName(p.profile))}${hasMilk(p) ? ` · +${p.milkMl}ml ${ICONS.milk}` : ''}`;
+        const memDelta = getGrinderDelta(c);
+        const memPart = memDelta
+          ? (memDelta.isMatch
+            ? ' <span class="c-ai" title="Młynek już ustawiony z ostatniego parzenia">✓</span>'
+            : ` <span class="c-acc2">(${esc(memDelta.shortBadge)})</span>`)
+          : '';
+        const line2 = `${gr ? `${ICONS.gear} ${esc(compactClicksText(gr))} (${p.grindUm}µm)` : `${p.grindUm} µm`}${memPart} · ${esc(getProfileName(p.profile))}${hasMilk(p) ? ` · +${p.milkMl}ml ${ICONS.milk}` : ''}`;
         const bagDaysLeft = bag ? estimateBagDaysLeft(bag) : null;
         const bagDaysTxt = bagDaysLeft ? ` · ~${bagDaysLeft} ${bagDaysLeft === 1 ? 'dzień' : 'dni'}` : '';
         const bagHtml = bag ? `
@@ -9609,7 +9959,6 @@ input[type="range"].rng::-moz-range-thumb {
       }
     });
   }
-
   /* 9. NAWIGACJA, WYBÓR KAWY I KOPIA ZAPASOWA */
   const TAB_ORDER = ['today', 'shelf', 'brew', 'recipe', 'journal'];
   const hasPendingBrew = () => Boolean(state.lastBrew && !state.lastBrew.savedLogId);
@@ -10315,6 +10664,7 @@ input[type="range"].rng::-moz-range-thumb {
       state.logs.unshift(entry);
       state.logs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     }
+    recordGrinderMemoryFromBrew(entry, { source: 'log' });
 
     if (coffee) {
       if (state.modalLogDialed) coffee.dialedIn = buildDialedFromLog(entry);
@@ -10761,7 +11111,6 @@ input[type="range"].rng::-moz-range-thumb {
 
     foot.innerHTML = `<div class="cc-foot-main">${mainBtns.join('')}</div>${utilHtml}`;
   }
-
   /* 9B. MODAL + DODAJ / AKTUALIZUJ KAWĘ */
   const setAddTab = (mode) => { state.addTab = mode; toggleDualView(mode === 'json', 'addPanelJson', 'addPanelManual', 'addTabJson', 'addTabManual', true); };
 
@@ -11473,6 +11822,14 @@ input[type="range"].rng::-moz-range-thumb {
     if (rawObj.lastBrew && (!state.lastBrew || (Number(rawObj.lastBrew.finishedAt) || 0) > (state.lastBrew.finishedAt || 0))) {
       state.lastBrew = normLastBrew(rawObj.lastBrew);
     }
+    if (rawObj.grinderMemory && typeof rawObj.grinderMemory === 'object') {
+      const impMem = normGrinderMemory(rawObj.grinderMemory);
+      state.grinderMemory = normGrinderMemory(state.grinderMemory);
+      ['c3s', 'kg79', 'um'].forEach((k) => {
+        const cur = state.grinderMemory[k], nxt = impMem[k];
+        if (nxt && (!cur || nxt.updatedAt > cur.updatedAt)) state.grinderMemory[k] = nxt;
+      });
+    }
     if (!state.activeCoffeeId && state.coffees.length) state.activeCoffeeId = state.recipeCoffeeId = state.coffees[0].id;
     syncDraftFromCoffee(getActive());
     persistState(true);
@@ -11480,7 +11837,6 @@ input[type="range"].rng::-moz-range-thumb {
     toast(`Zaimportowano: +${addedCoffees} kaw, +${addedLogs} wpisów${skippedDups ? ` (pominięto ${skippedDups} duplikatów)` : ''}.`, 'ok', 3600);
     return true;
   }
-
   /* 10. ZDARZENIA I INICJALIZACJA */
   function stepGrindBy(dir, withHeader = true) {
     const c = getRecipeCoffee();
@@ -11703,7 +12059,7 @@ input[type="range"].rng::-moz-range-thumb {
     toast(helped ? 'Oznaczono korektę jako skuteczną — zapisz wpis, aby zatwierdzić.' : 'Oznaczono wynik korekty — zapisz wpis lub wybierz inną diagnozę.', helped ? 'ok' : 'info');
   }
 
-  function bindEvents() {
+  function bindCoreEvents() {
     // Wspólna delegacja dla modali, nawigacji i przycisków "+ Dodaj / Półka"
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -12110,6 +12466,8 @@ input[type="range"].rng::-moz-range-thumb {
       activateNewCoffee(normCoffee({ ...payload, id: `c-${now}`, createdAt: now, metaUpdatedAt: now, bagUpdatedAt: now }));
     });
 
+  }
+  function bindTabAndSettingsEvents() {
     // Receptura: dawka, woda, mleko, suwaki i pokrętło
     const updateDose = (nextDose, coalesce = false) => {
       const c = getRecipeCoffee(); if (!c) return;
@@ -12174,6 +12532,45 @@ input[type="range"].rng::-moz-range-thumb {
       }
       if (e.target.closest('#btnDialMinus') || e.target.closest('#btnDialPlus')) {
         stepGrindBy(e.target.closest('#btnDialPlus') ? 1 : -1, false); return;
+      }
+      if (e.target.closest('#btnGrindMemEdit')) {
+        state.grinderMemEditOpen = !state.grinderMemEditOpen;
+        renderRecipeParams(c); return;
+      }
+      if (e.target.closest('#btnGrindMemMinus') || e.target.closest('#btnGrindMemPlus')) {
+        const mode = getGrinderMode();
+        const cur = resolveCurrentGrinderPosition(mode);
+        if (!cur) return;
+        const dir = e.target.closest('#btnGrindMemPlus') ? 1 : -1;
+        if (mode === 'c3s') {
+          const next = clamp(cur.clicks - dir, ...LIMITS.c3sClicks);
+          if (next === cur.clicks) return;
+          setManualGrinderMemory(next, mode);
+        } else if (mode === 'kg79') {
+          const next = clamp(cur.clicks + dir, ...LIMITS.kg79Clicks);
+          if (next === cur.clicks) return;
+          setManualGrinderMemory(next, mode);
+        } else {
+          const nextUm = clamp(Math.round(cur.grindUm - dir * 10), ...LIMITS.grindUm);
+          if (nextUm === cur.grindUm) return;
+          setManualGrinderMemory(nextUm, mode);
+        }
+        haptic(6); dialClickSound();
+        persistState(); markDirtyExcept('recipe'); renderRecipeParams(c); return;
+      }
+      if (e.target.closest('#btnGrindMemMatchTarget')) {
+        const mode = getGrinderMode();
+        const val = mode === 'um' ? c.params.grindUm : getActiveGrinderInfo(c, mode).clicks;
+        setManualGrinderMemory(val, mode);
+        state.grinderMemEditOpen = false;
+        persistState(); markDirtyExcept('recipe'); renderRecipeParams(c);
+        toast('Zapisano aktualną pozycję młynka!', 'ok', 1800); return;
+      }
+      if (e.target.closest('#btnGrindMemReset')) {
+        resetGrinderMemoryToLastBrew();
+        state.grinderMemEditOpen = false;
+        persistState(); markDirtyExcept('recipe'); renderRecipeParams(c);
+        toast('Przywrócono pozycję młynka z ostatniego parzenia.', 'info', 2000); return;
       }
       const snapAi = e.target.closest('[data-snap-ai]');
       if (snapAi) {
@@ -12566,6 +12963,7 @@ input[type="range"].rng::-moz-range-thumb {
         brewTimeSec: entry.brewTimeSec, plannedTimeSec: entry.plannedTimeSec,
         manualMode: entry.manualMode, manualSplitsSummary: entry.manualSplitsSummary, savedLogId: entry.id,
       });
+      recordGrinderMemoryFromBrew(state.lastBrew, { source: 'log' });
       if (state.saveAsDialed) c.dialedIn = buildDialedFromLog(entry);
       if (pendingFix) c.suggestedFix = null;
       else if (c.suggestedFix) c.suggestedFix.forNextBrew = false;
@@ -13236,6 +13634,10 @@ input[type="range"].rng::-moz-range-thumb {
     window.addEventListener('pagehide', flushLocalState);
   }
 
+  function bindEvents() {
+    bindCoreEvents();
+    bindTabAndSettingsEvents();
+  }
   function bindTabSwipe() {
     const shell = $('appShell');
     if (!shell) return;
