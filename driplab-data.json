@@ -1527,7 +1527,7 @@
         "1798374855168": 1798374880913
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798706849893
+      "updatedAt": 1798706861166
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2995,11 +2995,22 @@
     }
   ],
   "grinderMemory": {
-    "c3s": null,
+    "c3s": {
+      "mode": "c3s",
+      "clicks": 22,
+      "grindUm": 940,
+      "label": "22 kl. C3S",
+      "updatedAt": 1798706861165,
+      "source": "manual",
+      "coffeeId": null,
+      "coffeeName": null,
+      "profileId": "p-default",
+      "profileName": "Paweł"
+    },
     "kg79": null,
     "um": null
   },
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798706849893
+  "updatedAt": 1798706861166
 }
