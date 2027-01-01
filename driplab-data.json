@@ -1444,19 +1444,19 @@
         "c-1796407985956": {
           "params": {
             "dose": 14,
-            "ratio": 16.7,
-            "exactWater": 234,
+            "ratio": 15.3,
+            "exactWater": null,
             "tempC": 86,
             "grindUm": 900,
             "profile": "single_pour",
-            "grinder": "3 kliki od COARSE",
+            "grinder": "",
             "milkType": "cow",
             "milkMl": 100
           },
           "dialedIn": null,
           "suggestedFix": null,
           "isFavorite": false,
-          "updatedAt": 1798822794261
+          "updatedAt": 1798822796135
         },
         "c-1796490194808": {
           "params": {
@@ -1593,7 +1593,7 @@
         "1798374855168": 1798374880913
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798822794075
+      "updatedAt": 1798822795949
     },
     {
       "id": "p-1795976872885-a6c",
@@ -3078,5 +3078,5 @@
   },
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798822794075
+  "updatedAt": 1798822795949
 }
