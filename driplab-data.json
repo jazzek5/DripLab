@@ -32,6 +32,34 @@
       "activeCoffeeId": "c-1797013469238",
       "logs": [
         {
+          "id": "1798797779530",
+          "createdAt": 1798707188089,
+          "coffeeId": "c-1797013469238",
+          "coffeeName": "Dark Moon",
+          "roaster": "Podkawa",
+          "date": "31.12, 09:53",
+          "dose": 20,
+          "water": 300,
+          "ratio": 15,
+          "temp": 87,
+          "grindUm": 940,
+          "grinderClicks": "22 kl. C3S",
+          "pourProfile": "single_pour",
+          "milkType": "cow",
+          "milkMl": 100,
+          "plannedWater": 300,
+          "brewTimeSec": 162,
+          "plannedTimeSec": 130,
+          "caffeineMg": 304,
+          "sharePct": 100,
+          "rating": 5,
+          "notes": "",
+          "suggestedFixSummary": null,
+          "fixResult": null,
+          "manualMode": true,
+          "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie ciągłe: 0:58 (plan 0:55) · Przelanie: 1:08 (plan 0:40) · Dolej mleko: 0:21 (plan 0:15)"
+        },
+        {
           "id": "1798660582386",
           "createdAt": 1798659920677,
           "coffeeId": "c-1797445803094",
@@ -1204,22 +1232,10 @@
           "label": "Praca",
           "caffeineMg": 115,
           "createdAt": 1796214939366
-        },
-        {
-          "id": "cx-1796195394437-vep",
-          "label": "Praca",
-          "caffeineMg": 115,
-          "createdAt": 1796195394437
-        },
-        {
-          "id": "cx-1796123284748-o18",
-          "label": "Praca",
-          "caffeineMg": 115,
-          "createdAt": 1796123284748
         }
       ],
       "lastBrew": {
-        "id": "1798707188091",
+        "id": "1798797779530",
         "finishedAt": 1798707188089,
         "coffeeId": "c-1797013469238",
         "coffeeName": "Dark Moon",
@@ -1228,20 +1244,20 @@
         "water": 300,
         "ratio": 15,
         "temp": 87,
-        "grindUm": 920,
+        "grindUm": 940,
         "grinderClicks": "22 kl. C3S",
         "pourProfile": "single_pour",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": null,
+        "kg79Clicks": 15,
         "brewTimeSec": 162,
         "plannedTimeSec": 130,
         "caffeineMg": 304,
         "sharePct": 100,
         "manualMode": true,
         "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie ciągłe: 0:58 (plan 0:55) · Przelanie: 1:08 (plan 0:40) · Dolej mleko: 0:21 (plan 0:15)",
-        "savedLogId": null
+        "savedLogId": "1798797779530"
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1527,7 +1543,7 @@
         "1798374855168": 1798374880913
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798707224545
+      "updatedAt": 1798797779535
     },
     {
       "id": "p-1795976872885-a6c",
@@ -2307,12 +2323,12 @@
       "id": "c-1797013469238",
       "scope": "shared",
       "metaUpdatedAt": 1797013845236,
-      "bagUpdatedAt": 1797432024347,
+      "bagUpdatedAt": 1798797779534,
       "isFavorite": false,
       "isArchived": false,
       "roastDate": "2026-11-26",
       "bagGrams": 250,
-      "remainingGrams": 131,
+      "remainingGrams": 111,
       "bagColor": "auto",
       "bagLabelStyle": "classic",
       "shelfOrder": null,
@@ -3001,7 +3017,7 @@
       "grindUm": 940,
       "label": "22 kl. C3S",
       "updatedAt": 1798707188089,
-      "source": "brew",
+      "source": "log",
       "coffeeId": "c-1797013469238",
       "coffeeName": "Dark Moon",
       "profileId": "p-default",
@@ -3012,5 +3028,5 @@
   },
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798707224545
+  "updatedAt": 1798797779535
 }
