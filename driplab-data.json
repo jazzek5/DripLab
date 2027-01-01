@@ -1235,8 +1235,8 @@
         }
       ],
       "lastBrew": {
-        "id": "1798797779530",
-        "finishedAt": 1798707188089,
+        "id": "1798798156119",
+        "finishedAt": 1798798156113,
         "coffeeId": "c-1797013469238",
         "coffeeName": "Dark Moon",
         "roaster": "Podkawa",
@@ -1244,20 +1244,20 @@
         "water": 300,
         "ratio": 15,
         "temp": 87,
-        "grindUm": 940,
+        "grindUm": 920,
         "grinderClicks": "22 kl. C3S",
         "pourProfile": "single_pour",
         "milkType": "cow",
         "milkMl": 100,
         "plannedWater": 300,
-        "kg79Clicks": 15,
-        "brewTimeSec": 162,
+        "kg79Clicks": null,
+        "brewTimeSec": 177,
         "plannedTimeSec": 130,
         "caffeineMg": 304,
         "sharePct": 100,
         "manualMode": true,
-        "manualSplitsSummary": "Blooming: 0:36 (plan 0:35) · Zalanie ciągłe: 0:58 (plan 0:55) · Przelanie: 1:08 (plan 0:40) · Dolej mleko: 0:21 (plan 0:15)",
-        "savedLogId": "1798797779530"
+        "manualSplitsSummary": "Blooming: 0:37 (plan 0:35) · Zalanie ciągłe: 2:04 (plan 0:55) · Przelanie: 0:17 (plan 0:40) · Dolej mleko: 0:23 (plan 0:15)",
+        "savedLogId": null
       },
       "ownCoffees": [],
       "coffeePrefs": {
@@ -1543,7 +1543,7 @@
         "1798374855168": 1798374880913
       },
       "createdAt": 1795967313554,
-      "updatedAt": 1798797779535
+      "updatedAt": 1798798156124
     },
     {
       "id": "p-1795976872885-a6c",
@@ -3016,8 +3016,8 @@
       "clicks": 22,
       "grindUm": 940,
       "label": "22 kl. C3S",
-      "updatedAt": 1798707188089,
-      "source": "log",
+      "updatedAt": 1798798156113,
+      "source": "brew",
       "coffeeId": "c-1797013469238",
       "coffeeName": "Dark Moon",
       "profileId": "p-default",
@@ -3028,5 +3028,5 @@
   },
   "deletedSharedCoffeeIds": {},
   "deletedProfileIds": {},
-  "updatedAt": 1798797779535
+  "updatedAt": 1798798156124
 }
